@@ -1,4 +1,5 @@
 import {
+  catchUpAlert,
   activeFields,
   addDays,
   fireInstant,
@@ -195,6 +196,8 @@ export default function ItemForm() {
       const local = instantToLocal(at, tz);
       return `${date(local.date)} · ${local.time} · ${t(`level.${rule.level}`)}`;
     });
+    // A new item whose early reminders have all passed still gets one heads-up soon after saving.
+    if (!existing && catchUpAlert(next, draft.alertRules, tz, now)) lines.unshift(t('form.catchUp'));
     return lines.length > 0 || draft.alertRules.length === 0 ? lines : 'passed';
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [raw, lang, loudness, earlier]);

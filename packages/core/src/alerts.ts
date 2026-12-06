@@ -71,9 +71,39 @@ export function fireInstant(
   return localToInstant(date, time, tz) + (rule.offset.minutes ?? 0) * MINUTE;
 }
 
+/** How long after creation a catch-up alert fires. */
+export const CATCH_UP_MINUTES = 15;
+
+/**
+ * Something added close to its date (a passport expiring in 20 days, with alerts at -270, -180 and -30 days)
+ * would otherwise get no early reminder at all. When every early alert (a negative day offset) for the first
+ * occurrence after `created` was already past at creation, one Notify fires shortly after creation instead.
+ * Returns that instant and the rule index it stands in for, or undefined.
+ */
+export function catchUpAlert(
+  occurrence: Occurrence,
+  rules: readonly AlertRule[],
+  tz: string,
+  created: number,
+  defaultAt: LocalTime = DEFAULT_ALERT_TIME,
+): { fire: number; ruleIndex: number } | undefined {
+  const early = rules
+    .map((rule, index) => ({ rule, index }))
+    .filter(({ rule }) => rule.level !== 'quiet' && (rule.offset.days ?? 0) < 0);
+  if (early.length === 0) return undefined;
+  const fires = early.map(({ rule, index }) => ({ index, at: fireInstant(occurrence, rule, tz, defaultAt) }));
+  if (fires.some((f) => f.at > created)) return undefined;
+  const fire = created + CATCH_UP_MINUTES * MINUTE;
+  const day = localToInstant(occurrence.on, occurrence.at ?? defaultAt, tz);
+  if (fire >= day) return undefined;
+  // Stands in for the early alert closest to the day; that rule's own key is free, since it never booked.
+  const last = fires.reduce((a, b) => (b.at > a.at ? b : a));
+  return { fire, ruleIndex: last.index };
+}
+
 /** Alerts that should be booked for one item right now. Quiet rules are never booked. */
 export function planAlerts(
-  item: { id: string; schedule: Schedule; alertRules: AlertRule[] },
+  item: { id: string; schedule: Schedule; alertRules: AlertRule[]; createdAt?: string },
   options: PlanOptions,
 ): PlannedAlert[] {
   const { now } = options;
@@ -96,7 +126,26 @@ export function planAlerts(
   const to = addDays(lastDay, -Math.min(0, ...reach) + 1);
 
   const out: PlannedAlert[] = [];
+  const created = item.createdAt ? Date.parse(item.createdAt) : NaN;
+  // Only an item made in the last few minutes can still have a catch-up ahead.
+  let firstAfterCreation = created + CATCH_UP_MINUTES * MINUTE > now;
   for (const occ of occurrences(item.schedule, from, to)) {
+    if (
+      firstAfterCreation &&
+      localToInstant(occ.on, occ.at ?? options.defaultAt ?? DEFAULT_ALERT_TIME, tz) > created
+    ) {
+      firstAfterCreation = false;
+      const c = catchUpAlert(occ, item.alertRules, tz, created, options.defaultAt);
+      if (c && c.fire > now && c.fire <= windowEnd)
+        out.push({
+          key: alertKey(item.id, occ.on, c.ruleIndex),
+          itemId: item.id,
+          occurrenceOn: occ.on,
+          ruleIndex: c.ruleIndex,
+          fireAt: toIso(c.fire),
+          level: 'notify',
+        });
+    }
     for (const { rule, index } of rules) {
       const fire = fireInstant(occ, rule, tz, options.defaultAt);
       if (fire > now && fire <= windowEnd) {

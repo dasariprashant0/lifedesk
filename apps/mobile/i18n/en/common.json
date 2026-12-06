@@ -131,7 +131,8 @@
     "clear": "Clear",
     "discardTitle": "Leave without saving?",
     "keepEditing": "Keep editing",
-    "discard": "Leave"
+    "discard": "Leave",
+    "catchUp": "In about 15 minutes · Notify (the early reminders have already passed)"
   },
   "level": {
     "quiet": "Quiet",
