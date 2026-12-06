@@ -8,12 +8,15 @@ import { Screen } from '@/components/Screen';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { nativeAlarms } from '@/services/alarms';
+import { date, deviceTimeZone } from '@/lib/format';
 import { lastAlarmError, replan } from '@/services/planner';
+import { instantToLocal } from '@munshi/core';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 /** Reminder health: is the native module there, what is allowed, what is booked, and a test ring. */
 export default function AlarmCheckScreen() {
   const { t } = useTranslation('you');
+  const { t: tc } = useTranslation();
   const theme = useTheme();
   const { db } = useSettings();
   const health = useAlarmHealth();
@@ -26,7 +29,11 @@ export default function AlarmCheckScreen() {
     await health.reload();
   };
 
-  const when = (ms: number) => new Date(ms).toLocaleString();
+  // The app's own date format and language, not the system locale's 12/6/2026, 4:37:25 PM.
+  const when = (ms: number) => {
+    const local = instantToLocal(ms, deviceTimeZone());
+    return `${date(local.date)} · ${local.time}`;
+  };
 
   return (
     <Screen title={t('alarmCheck.title')} onBack={() => router.back()}>
@@ -79,7 +86,7 @@ export default function AlarmCheckScreen() {
                     key={a.requestCode}
                     title={a.title || a.key}
                     meta={when(Date.parse(a.fireAt))}
-                    trailing={a.level}
+                    trailing={tc(`level.${a.level}`)}
                   />
                 ))
             )}
