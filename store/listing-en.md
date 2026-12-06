@@ -38,10 +38,12 @@ Lifedesk is free and open source: github.com/dasariprashant0/lifedesk
 ## Screenshot captions (lead with Today and reliability)
 
 1. Today: everything due, in one list
-2. Reminders that ring, even months ahead
+2. Light or dark, it follows your phone
 3. Alarm check: fix what blocks your reminders
-4. Bills and EMIs: due, paid, overdue
-5. Home help: attendance and salary worked out
+4. Bills, home help and money owed to you
+5. Your month at a glance
 6. Salary plan: know what's left
 7. Add anything from 60+ templates
-8. Your data stays on your phone
+8. Backups you control. Your data stays on your phone
+
+Images, in order: `store/screenshots/01-today.png` to `08-backup.png` (1080 × 2400, from `.github/workflows/screens.yml`).
