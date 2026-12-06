@@ -30,3 +30,19 @@ describe('locked backups', () => {
     expect(await unlockBackup(JSON.parse(plain), 'x')).toEqual({ ok: false, error: 'not_a_backup' });
   });
 });
+
+describe('locked backups without TextEncoder (older Hermes)', () => {
+  it('still round-trips Hindi and ₹', async () => {
+    const { TextEncoder: E, TextDecoder: D } = globalThis;
+    try {
+      // @ts-expect-error simulating a runtime without them
+      delete globalThis.TextEncoder;
+      // @ts-expect-error simulating a runtime without them
+      delete globalThis.TextDecoder;
+      const file = await lockBackup(plain, 'पासवर्ड बहुत लंबा', random);
+      expect(await unlockBackup(JSON.parse(file), 'पासवर्ड बहुत लंबा')).toEqual({ ok: true, value: plain });
+    } finally {
+      Object.assign(globalThis, { TextEncoder: E, TextDecoder: D });
+    }
+  });
+});

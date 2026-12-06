@@ -23,14 +23,23 @@ type Locked = {
 
 export type UnlockError = 'wrong_passphrase' | 'not_a_backup' | 'newer_version';
 
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+// Hermes may lack TextEncoder/TextDecoder; fall back to the URI round trip, which is UTF-8.
+const utf8 = (text: string): Uint8Array =>
+  typeof TextEncoder === 'function'
+    ? new TextEncoder().encode(text)
+    : Uint8Array.from(unescape(encodeURIComponent(text)), (c) => c.charCodeAt(0));
+const fromUtf8 = (bytes: Uint8Array): string =>
+  typeof TextDecoder === 'function'
+    ? new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+    : decodeURIComponent(escape(binary(bytes)));
 
-function toBase64(bytes: Uint8Array): string {
+function binary(bytes: Uint8Array): string {
   let s = '';
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(s);
+  return s;
 }
+
+const toBase64 = (bytes: Uint8Array): string => btoa(binary(bytes));
 
 function fromBase64(text: string): Uint8Array {
   const s = atob(text);
@@ -40,7 +49,7 @@ function fromBase64(text: string): Uint8Array {
 }
 
 const deriveKey = (passphrase: string, salt: Uint8Array, k: { N: number; r: number; p: number }) =>
-  scryptAsync(enc.encode(passphrase.normalize('NFKC')), salt, { ...k, dkLen: 32, maxmem: 2 ** 27 });
+  scryptAsync(utf8(passphrase.normalize('NFKC')), salt, { ...k, dkLen: 32, maxmem: 2 ** 27 });
 
 export function isLocked(data: unknown): boolean {
   return (data as { format?: unknown } | null)?.format === LOCKED_FORMAT;
@@ -55,7 +64,7 @@ export async function lockBackup(
   const salt = random(16);
   const nonce = random(12);
   const key = await deriveKey(passphrase, salt, SCRYPT);
-  const sealed = gcm(key, nonce).encrypt(enc.encode(plain));
+  const sealed = gcm(key, nonce).encrypt(utf8(plain));
   const file: Locked = {
     format: LOCKED_FORMAT,
     version: LOCKED_VERSION,
@@ -82,7 +91,7 @@ export async function unlockBackup(
   if (N > 2 ** 16 || r > 8 || p > 4) return { ok: false, error: 'not_a_backup' };
   try {
     const key = await deriveKey(passphrase, fromBase64(salt), { N, r, p });
-    return { ok: true, value: dec.decode(gcm(key, fromBase64(f.nonce)).decrypt(fromBase64(f.data))) };
+    return { ok: true, value: fromUtf8(gcm(key, fromBase64(f.nonce)).decrypt(fromBase64(f.data))) };
   } catch {
     return { ok: false, error: 'wrong_passphrase' };
   }
