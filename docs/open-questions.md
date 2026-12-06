@@ -8,7 +8,7 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Found in M1
 
-- **Items added close to their date get no early alerts.** A passport expiring in 20 days with alerts at -270, -180 and -30 days books nothing, because every rule is already in the past. _Recommendation: when every early alert is already past at creation, book one catch-up Notify within the hour and say so on the form._
+- ~~**Items added close to their date get no early alerts.**~~ Done 6 Dec 2026 as recommended: when every early alert is past at creation, one Notify fires 15 minutes after saving, and the form says so (`catchUpAlert` in `packages/core/src/alerts.ts`).
 
 ## Needed before the screens are built (M3, M4)
 

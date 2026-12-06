@@ -8,13 +8,13 @@ These can't be changed, or are painful to change, afterwards.
 - [ ] Production package id in `app.config.ts` is `com.prashantdasari.munshi` (decided; permanent from this upload).
 - [ ] Google Play developer account ($25 one-time). Personal accounts created after 13 Nov 2023 must run a closed test with at least 12 testers opted in for 14 consecutive days before production access.
 - [ ] Play App Signing on; EAS manages the upload key. Store the EAS credentials backup somewhere safe.
-- [ ] App icon (512 px), feature graphic (1024 × 500), 4 to 8 screenshots with captions in English and Hindi, leading with Today and reliability.
-- [ ] Short and full description in English and Hindi. State: no ads, data stays on your phone, reminders built to survive battery savers.
-- [ ] Privacy policy and terms (English and Hindi, DPDP-style consent, export, deletion) at `lifedesk.prashantdasari.com` on Cloudflare Pages (needs a CNAME on prashantdasari.com). Support email that someone reads.
-- [ ] Privacy policy covers speech recognition (on-device by default) and both backup modes.
-- [ ] Data safety form: data collected only if opted in (crash logs, app interactions, device model); nothing shared; encrypted in transit; deletion available.
-- [ ] Permissions declarations: `USE_EXACT_ALARM` and `USE_FULL_SCREEN_INTENT` with the justification "core function is alarms and reminders the user sets for specific dates". Re-read Play's current policy text first; it changes.
-- [ ] Content rating questionnaire, target audience (18+), ads declaration (no ads).
+- [ ] App icon (512 px) and feature graphic (1024 × 500) are in `apps/mobile/assets/store/`. 4 to 8 screenshots in `store/screenshots/`, captions in `store/listing-*.md`, leading with Today and reliability.
+- [ ] Short and full description in English and Hindi: `store/listing-en.md`, `store/listing-hi.md`.
+- [ ] Privacy policy and terms (English and Hindi) are in `site/public/`, served at https://lifedesk.prashantdasari.com/ by the `lifedesk-site` Cloudflare Worker (`npx wrangler deploy` in `site/`; the custom domain route creates the DNS record). Support email that someone reads, entered in Play Console.
+- [ ] Privacy policy matches the build: no network calls, file backups with optional passphrase (ADR 0019). Update it before shipping voice input or any opt-in telemetry.
+- [ ] Data safety form: answers in `store/data-safety.md` (v1.0.0: no data collected or shared).
+- [ ] Permissions declarations (`USE_EXACT_ALARM`, `USE_FULL_SCREEN_INTENT`, the systemExempted foreground service with a video): text and fallbacks in `store/declarations.md`. Re-read Play's current policy text first; it changes.
+- [ ] Content rating, target audience (18+), ads (none), financial features and health declarations: `store/declarations.md`.
 - [ ] Account deletion URL (required once accounts exist in v1.1).
 
 ## Every release

@@ -1,0 +1,11 @@
+// Privacy policy, terms and landing page at lifedesk.prashantdasari.com, served as static assets by a
+// Cloudflare Worker (free plan). The custom domain route creates its DNS record on deploy.
+// Deploy from this folder: npx wrangler deploy
+{
+  "name": "lifedesk-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" },
+  "routes": [{ "pattern": "lifedesk.prashantdasari.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+}

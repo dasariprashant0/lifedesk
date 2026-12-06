@@ -452,3 +452,39 @@ describe('tuneAlerts', () => {
     expect(tuneAlerts(rules, { earlierDays: 2 })).toHaveLength(2);
   });
 });
+
+describe('catch-up alert for things added close to their date', () => {
+  const expiry: Schedule = { kind: 'once', on: '2026-12-22', tz };
+  const rules: AlertRule[] = [
+    { offset: { days: -270 }, level: 'notify' },
+    { offset: { days: -30 }, level: 'notify' },
+    { offset: {}, level: 'ring' },
+  ];
+  const created = toIso(now - 60_000);
+
+  it('books one Notify 15 minutes after creation when every early alert has passed', () => {
+    const planned = planAlerts(
+      { id: 'pp', schedule: expiry, alertRules: rules, createdAt: created },
+      { now },
+    );
+    expect(planned.map((a) => [a.key, a.fireAt, a.level])).toEqual([
+      ['pp:2026-12-22:1', toIso(now - 60_000 + 15 * 60_000), 'notify'],
+      ['pp:2026-12-22:2', '2026-12-22T03:30:00.000Z', 'ring'],
+    ]);
+  });
+
+  it('adds nothing when an early alert is still ahead, the item is old, or the day is too close', () => {
+    const roomy: Schedule = { kind: 'once', on: '2027-02-20', tz };
+    expect(
+      planAlerts({ id: 'a', schedule: roomy, alertRules: rules, createdAt: created }, { now }),
+    ).toHaveLength(0);
+    const old = toIso(now - 3_600_000);
+    expect(
+      planAlerts({ id: 'b', schedule: expiry, alertRules: rules, createdAt: old }, { now }),
+    ).toHaveLength(1);
+    const soon: Schedule = { kind: 'once', on: '2026-12-02', at: '10:10', tz };
+    expect(
+      planAlerts({ id: 'c', schedule: soon, alertRules: rules, createdAt: created }, { now }),
+    ).toHaveLength(1);
+  });
+});

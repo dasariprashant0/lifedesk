@@ -32,6 +32,8 @@ for mode in light dark; do
   sleep 2
   for route in "" things money you plan expense add add/quick backup alarm-check; do
     open_route "$route"
+    # Add focuses its search box; hide the keyboard so the shot shows the list.
+    if [ "$route" = add ]; then adb shell input keyevent 111; sleep 1; fi
     name=${route:-today}
     shot "$mode-${name//\//-}"
   done

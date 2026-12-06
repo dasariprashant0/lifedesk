@@ -73,7 +73,8 @@
       "not_a_backup": "That file isn’t a Lifedesk backup.",
       "newer_version": "That backup is from a newer Lifedesk. Update the app first.",
       "unreadable": "Couldn’t read that file.",
-      "afterRestore": "Restored, but setting the alarms failed. Open the alarm check."
+      "afterRestore": "Restored, but setting the alarms failed. Open the alarm check.",
+      "wrong_passphrase": "Wrong passphrase, or the file was changed."
     },
     "dangerTitle": "Delete",
     "delete": "Delete all my data",
@@ -83,7 +84,20 @@
     "deleted": "Everything is deleted.",
     "csv": "Export history as a spreadsheet (CSV)",
     "undo": "Put back what was here on {{date}}",
-    "alarmsFailed": "Deleted, but some alarms may still be booked. Open the alarm check to fix them."
+    "alarmsFailed": "Deleted, but some alarms may still be booked. Open the alarm check to fix them.",
+    "lock": {
+      "toggle": "Lock with a passphrase",
+      "warning": "Without this passphrase the backup can’t be opened, by you or anyone. There is no reset. Write it down somewhere safe.",
+      "passphrase": "Passphrase",
+      "again": "Type it again",
+      "tooShort_one": "Use at least {{count}} character.",
+      "tooShort_other": "Use at least {{count}} characters.",
+      "mismatch": "The two don’t match.",
+      "working": "Working on it, this takes a few seconds…",
+      "shared": "Locked backup ready. Keep the passphrase safe; it can’t be recovered.",
+      "enter": "This backup is locked. Enter its passphrase.",
+      "unlock": "Unlock"
+    }
   },
   "lock": {
     "title": "App lock",

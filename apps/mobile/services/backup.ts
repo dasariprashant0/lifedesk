@@ -6,12 +6,17 @@ import {
   exportBackup,
   exportCsv,
   getSettings,
+  isLocked,
+  lockBackup,
   readBackup,
   restoreBackup,
   type Backup,
   type BackupError,
+  type UnlockError,
+  unlockBackup,
 } from '@munshi/db';
 import Constants from 'expo-constants';
+import { getRandomBytes } from 'expo-crypto';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -26,15 +31,19 @@ function backupJson({ db, ctx }: AppDb, now: number): string {
   return JSON.stringify({ ...backup, app: Constants.expoConfig?.version ?? null });
 }
 
-/** Writes the backup to the cache and opens the share sheet. The copy left in the cache is removed after. */
-export async function shareBackup(appDb: AppDb): Promise<void> {
+/**
+ * Writes the backup to the cache and opens the share sheet. The copy left in the cache is removed after.
+ * With a passphrase the file is encrypted (ADR 0019) and can't be restored without it.
+ */
+export async function shareBackup(appDb: AppDb, passphrase?: string): Promise<void> {
   const now = Date.now();
   const stamp = new Date(now).toISOString().slice(0, 10);
   const file = new File(Paths.cache, `lifedesk-backup-${stamp}.json`);
   if (file.exists) file.delete();
   file.create();
   try {
-    await file.write(backupJson(appDb, now));
+    const json = backupJson(appDb, now);
+    await file.write(passphrase ? await lockBackup(json, passphrase, (n) => getRandomBytes(n)) : json);
     await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
   } finally {
     if (file.exists) file.delete();
@@ -98,7 +107,20 @@ export async function shareCsv({ db }: AppDb): Promise<void> {
 
 export type PickedBackup =
   | { ok: true; restore: () => Promise<number>; items: number; exportedAt: string }
-  | { ok: false; error: BackupError | 'canceled' | 'unreadable' };
+  | { ok: 'locked'; unlock: (passphrase: string) => Promise<PickedBackup> }
+  | { ok: false; error: BackupError | UnlockError | 'canceled' | 'unreadable' };
+
+function checkBackup(appDb: AppDb, data: unknown): PickedBackup {
+  const read = readBackup(data);
+  if (!read.ok) return read;
+  const backup = read.value;
+  return {
+    ok: true,
+    items: backup.tables.items.length,
+    exportedAt: backup.exportedAt,
+    restore: () => applyBackup(appDb, backup, true),
+  };
+}
 
 /** Lets the user pick a file and checks it. Nothing is replaced until `restore` is called. */
 export async function pickBackup(appDb: AppDb): Promise<PickedBackup> {
@@ -113,14 +135,18 @@ export async function pickBackup(appDb: AppDb): Promise<PickedBackup> {
   } catch {
     return { ok: false, error: 'unreadable' };
   }
-  const read = readBackup(data);
-  if (!read.ok) return read;
-  const backup = read.value;
+  if (!isLocked(data)) return checkBackup(appDb, data);
   return {
-    ok: true,
-    items: backup.tables.items.length,
-    exportedAt: backup.exportedAt,
-    restore: () => applyBackup(appDb, backup, true),
+    ok: 'locked',
+    unlock: async (passphrase) => {
+      const opened = await unlockBackup(data, passphrase);
+      if (!opened.ok) return opened;
+      try {
+        return checkBackup(appDb, JSON.parse(opened.value));
+      } catch {
+        return { ok: false, error: 'unreadable' };
+      }
+    },
   };
 }
 
