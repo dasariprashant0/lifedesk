@@ -11,4 +11,4 @@ Everything the Play Console asks for, ready to paste. Copy is kept here so it is
 
 Graphics: `apps/mobile/assets/store/play-icon-512.png` (app icon) and `apps/mobile/assets/store/feature-graphic.png` (1024 × 500).
 
-Privacy policy URL: https://dasariprashant0.github.io/lifedesk/privacy.html (published from `site/` by `.github/workflows/pages.yml`).
+Privacy policy URL: https://lifedesk.prashantdasari.com/privacy.html (published from `site/` by `.github/workflows/pages.yml`).

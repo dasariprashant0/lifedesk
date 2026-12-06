@@ -33,7 +33,7 @@ Lifedesk is free and open source: github.com/dasariprashant0/lifedesk
 
 **Category:** Productivity. **Tags:** Reminders, Personal finance, Calendar.
 
-**Contact details:** website `https://dasariprashant0.github.io/lifedesk/`, email: the support address you choose (Play shows it publicly).
+**Contact details:** website `https://lifedesk.prashantdasari.com/`, email: the support address you choose (Play shows it publicly).
 
 ## Screenshot captions (lead with Today and reliability)
 
