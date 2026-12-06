@@ -8,5 +8,6 @@ export { acknowledgeMissed, applyAlarmEvents, missedAlerts, type AlarmEvent } fr
 export * from './money';
 export * from './settings';
 export * from './backup';
+export * from './backup-lock';
 export * from './csv';
 export * from './budget';
