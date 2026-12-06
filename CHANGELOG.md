@@ -11,7 +11,7 @@ First public release candidate. Everything below under 1.0.0 is what ships.
 ### Added
 - Backups can be locked with a passphrase (ADR 0019).
 - Something added after its early reminders have passed gets one heads-up 15 minutes after saving.
-- Privacy policy and terms, store listing text and Play declarations in `store/`.
+- Privacy policy and terms (English and Hindi) at lifedesk.prashantdasari.com, store listing text and Play declarations in `store/`.
 
 ### Earlier work in 1.0.0
 
