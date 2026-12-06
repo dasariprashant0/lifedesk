@@ -4,6 +4,17 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First public release candidate. Everything below under 1.0.0 is what ships.
+
+### Added
+- Backups can be locked with a passphrase (ADR 0019).
+- Something added after its early reminders have passed gets one heads-up 15 minutes after saving.
+- Privacy policy and terms, store listing text and Play declarations in `store/`.
+
+### Earlier work in 1.0.0
+
 ### Added
 - Project docs: product spec, screen inventory, architecture, data model, templates, alarm reliability, design system, conventions, config, roadmap, release checklist, ADRs and open questions.
 - `app.config.ts` with development, preview and production variants; `eas.json`; `.env.example`; `.nvmrc`; `.editorconfig`.

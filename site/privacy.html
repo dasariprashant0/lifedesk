@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · Lifedesk</title>
+    <meta name="description" content="How Lifedesk handles your data: it stays on your phone." />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icon.png" alt="" /><a href="index.html">Lifedesk</a>
+        <nav><a href="privacy-hi.html">हिन्दी</a></nav>
+      </header>
+      <h1>Privacy policy</h1>
+      <p class="muted">
+        Effective 6 December 2026 · Applies to the Lifedesk Android app (package com.prashantdasari.munshi)
+      </p>
+
+      <h2>The short version</h2>
+      <p>
+        Lifedesk has no account, no server, no analytics, no advertising and no tracking. What you enter is
+        stored only on your phone. We, the developers, never receive it and cannot see it.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        Lifedesk is an open-source app published by Prashant Dasari (the "developer", "we"). The source code
+        is public at
+        <a href="https://github.com/dasariprashant0/lifedesk">github.com/dasariprashant0/lifedesk</a>, so
+        anyone can check what this policy says.
+      </p>
+
+      <h2>What the app stores, and where</h2>
+      <p>
+        Things you add (titles, dates, amounts, notes, people's names, phone numbers and UPI ids you type in),
+        the payments and attendance you mark, and your settings are kept in a database inside the app's
+        private storage on your phone. Other apps cannot read it.
+      </p>
+
+      <h2>When data leaves your phone</h2>
+      <p>Only when you do something that sends it, or when Android does so under your own settings:</p>
+      <ul>
+        <li>
+          <strong>Backups and spreadsheets you share.</strong> "Back up now" and "Export history" create a
+          file and open Android's share sheet. The file goes wherever you choose (Files, Google Drive,
+          WhatsApp and so on), under that service's own policy. You can lock a backup with a passphrase; a
+          locked file can't be opened without it, and we can't recover it.
+        </li>
+        <li>
+          <strong>Android's own backup.</strong> If backup is on in your phone's settings, Android copies app
+          data to your Google account. Google encrypts it, and on Android 9 and later it is protected by your
+          screen lock. You can turn this off in Android Settings.
+        </li>
+        <li>
+          <strong>Links you tap.</strong> Reminders to someone who owes you money open WhatsApp or a UPI app
+          with a message you can see and edit before sending.
+        </li>
+      </ul>
+      <p>Lifedesk itself makes no network requests.</p>
+
+      <h2>Permissions</h2>
+      <table>
+        <tr>
+          <th>Permission</th>
+          <th>Why</th>
+        </tr>
+        <tr>
+          <td>Notifications</td>
+          <td>To show your reminders.</td>
+        </tr>
+        <tr>
+          <td>Alarms and reminders (exact alarms)</td>
+          <td>So a reminder fires at the minute you set, even months ahead.</td>
+        </tr>
+        <tr>
+          <td>Full-screen alerts</td>
+          <td>So an item you set to ring can show over the lock screen, like an alarm clock.</td>
+        </tr>
+        <tr>
+          <td>Run at start-up</td>
+          <td>To book your reminders again after the phone restarts or the time zone changes.</td>
+        </tr>
+        <tr>
+          <td>Foreground service, wake lock, vibrate, Do Not Disturb access</td>
+          <td>
+            To keep a ringing reminder going until you stop it, and to let it sound when you allow that.
+          </td>
+        </tr>
+        <tr>
+          <td>Fingerprint or face</td>
+          <td>
+            Only if you turn on App lock. The check happens in Android; Lifedesk never sees your fingerprint.
+          </td>
+        </tr>
+      </table>
+
+      <h2>Your choices and rights</h2>
+      <ul>
+        <li>
+          <strong>See and export:</strong> everything is visible in the app; "Back up now" gives you a
+          complete copy, and "Export history" a spreadsheet.
+        </li>
+        <li><strong>Correct:</strong> edit any item at any time.</li>
+        <li>
+          <strong>Delete:</strong> You → Backup and restore → "Delete all my data" removes everything and
+          cancels its alarms. Uninstalling the app also deletes it from the phone. Copies you shared
+          elsewhere, and Android's backup in your Google account, are under your control there.
+        </li>
+      </ul>
+      <p>Because we hold no personal data, there is nothing for us to export or delete on our side.</p>
+
+      <h2>Children</h2>
+      <p>Lifedesk is meant for adults managing a household and is not directed at children under 18.</p>
+
+      <h2>Security</h2>
+      <p>
+        Data is protected by Android's app sandbox. App lock adds a fingerprint or PIN check, hides reminder
+        text on the lock screen and blocks screenshots. Locked backups use AES-256-GCM with a key derived from
+        your passphrase (scrypt).
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If a future version adds anything that sends data off the phone (for example, optional family sharing
+        or crash reports), it will be off until you turn it on, and this policy will be updated first, with
+        the date above changed. The history of this page is public in the source repository.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or requests:
+        <a href="https://github.com/dasariprashant0/lifedesk/issues">open an issue on GitHub</a>, or use the
+        support email shown on the app's Google Play page.
+      </p>
+      <footer>
+        Lifedesk is open source under the MIT licence.
+        <a href="https://github.com/dasariprashant0/lifedesk">Source code</a> ·
+        <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+      </footer>
+    </main>
+  </body>
+</html>
