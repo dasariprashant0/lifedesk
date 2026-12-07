@@ -2,6 +2,7 @@
 # every page for agents, sitemap.xml and llms.txt in site/public.
 # Run: python3 scripts/build-landing.py site/public
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -286,6 +287,10 @@ for lang, m in META.items():
     if lang == 'hi':
         check_hindi(page)
     page = page.replace('<!--HEAD-->', head(lang, m, page))
+    # version the shared assets so a new deploy never pairs new HTML with yesterday's cached CSS or JS
+    for asset in ('landing.css', 'landing.js', 'mode.js'):
+        v = hashlib.sha256(open(f'{OUT}/{asset}', 'rb').read()).hexdigest()[:10]
+        page = re.sub(rf'(href|src)="/?{re.escape(asset)}"', rf'\1="/{asset}?v={v}"', page)
     with open(f'{OUT}/{m["file"]}', 'w') as f:
         f.write(page)
     with open(f'{OUT}/{m["md"]}', 'w') as f:
