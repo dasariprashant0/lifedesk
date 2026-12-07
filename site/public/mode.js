@@ -42,14 +42,20 @@
         location.href = robot.href;
         return;
       }
+      view.hidden = true;
     }
-    main.hidden = robots;
-    if (view) view.hidden = !robots;
-    const [on, off] = robots ? [robot, human] : [human, robot];
-    on.setAttribute('aria-current', 'true');
-    off.removeAttribute('aria-current');
-    document.documentElement.classList.toggle('robots', robots);
-    history.replaceState(null, '', robots ? '#robots' : location.pathname + location.search);
+    const swap = () => {
+      main.hidden = robots;
+      if (view) view.hidden = !robots;
+      const [on, off] = robots ? [robot, human] : [human, robot];
+      on.setAttribute('aria-current', 'true');
+      off.removeAttribute('aria-current');
+      document.documentElement.classList.toggle('robots', robots);
+      history.replaceState(null, '', robots ? '#robots' : location.pathname + location.search);
+    };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still && main.hidden !== robots) document.startViewTransition(swap);
+    else swap();
   };
 
   robot.addEventListener('click', (e) => {

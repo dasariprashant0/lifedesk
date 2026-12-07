@@ -486,7 +486,7 @@ ul {
   display: flex;
   gap: 1.2em;
 }
-.num span + span {
+.num > span + span {
   font: 400 12px var(--f-body);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1843,6 +1843,221 @@ ul {
     }
   }
 }
+/* =========================================================
+   Reveal layer. Same vocabulary as the sort: text is printed in,
+   rows are written in from the left, paper is set down on the desk,
+   numbers roll. Only with JS and only without reduced motion.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* printed: a soft edge runs down the block, like paper leaving a printer */
+  .js :is(.sec .body, .sec .h3, .board__foot, .closer__cta .small, .foot > *) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    transform: translateY(10px);
+  }
+  .js :is(.sec .body, .sec .h3, .board__foot, .closer__cta .small, .foot > *).is-set {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transform: none;
+    transition:
+      -webkit-mask-position 1100ms var(--ease-draw),
+      mask-position 1100ms var(--ease-draw),
+      transform 1100ms var(--ease-set);
+    transition-delay: calc(var(--i, 0) * 80ms + 120ms);
+  }
+  .js :is(.sec .body, .sec .h3, .board__foot, .closer__cta .small, .foot > *).is-done {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* written in: each row is ruled from the left, one after another */
+  .js :is(.perm, .notes, .phrases, .qa__form, .calc, .links, .kicker) > * {
+    clip-path: inset(-2px 100% -2px -6px);
+  }
+  .js :is(.perm, .notes, .phrases, .qa__form, .calc, .links, .kicker).is-set > * {
+    clip-path: inset(-2px -6px -2px -6px);
+    transition: clip-path 700ms var(--ease-draw);
+    transition-delay: calc(var(--i, 0) * 70ms + 150ms);
+  }
+  .js :is(.perm, .notes, .phrases, .qa__form, .calc, .links, .kicker).is-done > * {
+    clip-path: none;
+  }
+  .js .kicker[data-set] {
+    opacity: 1;
+    transform: none;
+  }
+  /* the OK marks are stamped once their row is written */
+  .js .perm b {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  .js .perm.is-set b {
+    transform: none;
+    opacity: 1;
+    transition:
+      transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 120ms;
+    transition-delay: calc(var(--i, 0) * 70ms + 650ms);
+  }
+
+  /* set down: figures arrive like paper dropped on the desk, slightly askew, then square up */
+  .js :is(.fig, .plate) {
+    opacity: 0;
+    transform: translateY(40px) rotate(var(--drop, -4deg)) scale(0.96);
+  }
+  .js .plate--env {
+    --drop: 5deg;
+  }
+  .js :is(.fig, .plate).is-set {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 300ms,
+      transform 1200ms cubic-bezier(0.2, 1.15, 0.35, 1);
+    transition-delay: 200ms;
+  }
+  .js :is(.fig, .plate) figcaption {
+    opacity: 0;
+  }
+  .js :is(.fig, .plate).is-set figcaption {
+    opacity: 1;
+    transition: opacity 500ms 1000ms;
+  }
+
+  /* the calendar fills corner to corner, then the days off are struck */
+  .js .cal__grid > * {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  .js .cal.is-set .cal__grid > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 300ms,
+      transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    transition-delay: calc(var(--d, 0) * 40ms + 100ms);
+  }
+  .js .cal:not(.is-set) .cal__grid button[aria-pressed='true']::after {
+    transform: rotate(-35deg) scaleX(0);
+  }
+  .js .cal.is-set .cal__grid button[aria-pressed='true']::after {
+    transition: transform 450ms var(--ease-draw) 900ms;
+  }
+  .js .cal.is-done .cal__grid > *,
+  .js .cal.is-done .cal__grid button::after {
+    transition-delay: 0ms;
+  }
+
+  /* the closing button slides in under the last line */
+  .js .closer__cta .btn {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .closer__cta.is-set .btn {
+    clip-path: inset(0);
+    transition: clip-path 800ms var(--ease-draw) 450ms;
+  }
+  .js .closer__cta.is-done .btn {
+    clip-path: none;
+  }
+
+  .btn span[aria-hidden] {
+    display: inline-block;
+    transition: transform 300ms var(--ease-set);
+  }
+  .btn:hover span[aria-hidden] {
+    transform: translateY(3px);
+  }
+
+  /* the masthead rule is drawn on load */
+  .js .mast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--paper);
+    transform-origin: right;
+    animation: unrule 1100ms var(--ease-draw) 150ms both;
+    pointer-events: none;
+  }
+  @keyframes unrule {
+    to {
+      transform: scaleX(0);
+    }
+  }
+  .js .mast__in > * {
+    animation: mast-in 700ms var(--ease-set) both;
+  }
+  .js .mast__in > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .js .mast__in > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  @keyframes mast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* reading progress: the red pencil runs along the masthead rule */
+  @supports (animation-timeline: scroll()) {
+    .mast::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--signal);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+    @keyframes progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* page to page (English, Hindi, privacy, terms): the old page lifts, the new one is printed in */
+  @view-transition {
+    navigation: auto;
+  }
+  .mast {
+    view-transition-name: mast;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 380ms var(--ease-draw) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 700ms var(--ease-set) both;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
+  @keyframes vt-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1935,7 +2150,7 @@ ul {
 :lang(hi) .dateline,
 :lang(hi) .kicker,
 :lang(hi) .board__head > span,
-:lang(hi) .num span + span,
+:lang(hi) .num > span + span,
 :lang(hi) .stage__bar,
 :lang(hi) .ledger__head,
 :lang(hi) .lgrp,

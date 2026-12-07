@@ -63,24 +63,39 @@
       ? new IntersectionObserver(
           (es) => {
             es.forEach((e) => {
-              if (!e.isIntersecting) return;
-              e.target.classList.add('is-set');
-              io.unobserve(e.target);
-              const fn = onSet.get(e.target);
-              if (fn) fn();
+              if (e.isIntersecting) set(e.target);
             });
           },
           { rootMargin: '0px 0px -12% 0px', threshold: 0.15 },
         )
       : null;
+  const pending = new Set();
+  function set(el) {
+    if (!pending.delete(el)) return;
+    el.classList.add('is-set');
+    if (io) io.unobserve(el);
+    const fn = onSet.get(el);
+    if (fn) fn();
+  }
   function watch(el, fn) {
     if (fn) onSet.set(el, fn);
+    if (pending.has(el) || el.classList.contains('is-set')) return;
+    pending.add(el);
     if (io) io.observe(el);
-    else {
-      el.classList.add('is-set');
-      if (fn) fn();
-    }
+    else set(el);
   }
+  // the last lines of the page never reach the trigger line, so set whatever is on screen at the bottom
+  if (io)
+    addEventListener(
+      'scroll',
+      () => {
+        if (innerHeight + scrollY < document.documentElement.scrollHeight - 8) return;
+        pending.forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) set(el);
+        });
+      },
+      { passive: true },
+    );
 
   /* ---------- hero board: days until each item ---------- */
   const board = $('.board');
@@ -385,6 +400,39 @@
   }
 
   /* ---------- the rest just sets on entry ---------- */
+  /* ---------- reveal layer: printed text, written rows, paper set down, numbers rolled ---------- */
+  const ROWS = '.perm, .notes, .phrases, .qa__form, .calc, .links, .kicker';
+  const PRINT = '.sec .body, .sec .h3, .board__foot, .closer__cta .small, .foot > *';
+  const done = (el, ms) => setTimeout(() => el.classList.add('is-done'), ms);
+  $$(ROWS).forEach((c) => {
+    const kids = Array.from(c.children);
+    kids.forEach((k, i) => k.style.setProperty('--i', i));
+    watch(c, () => done(c, 150 + kids.length * 70 + 900));
+  });
+  $$(PRINT).forEach((el) => {
+    const sib = Array.from(el.parentNode.children).filter((k) => k.matches(PRINT));
+    el.style.setProperty('--i', sib.indexOf(el));
+    watch(el, () => done(el, 1500 + sib.indexOf(el) * 80));
+  });
+  $$('.fig, .plate').forEach((el) => watch(el));
+  const calEl = $('.cal');
+  if (calEl) {
+    Array.from($('.cal__grid', calEl).children).forEach((k, i) =>
+      k.style.setProperty('--d', (i % 7) + Math.floor(i / 7)),
+    );
+    watch(calEl, () => done(calEl, 1600));
+  }
+  const cta = $('.closer__cta');
+  if (cta) watch(cta, () => done(cta, 1400));
+  // section numbers roll up from 00 when their section is set
+  $$('.sec__hd').forEach((hd) => {
+    const n = $('.num span', hd);
+    if (!n || reduce) return;
+    const v = n.textContent.trim();
+    odo(n, v.replace(/\d/g, '0'));
+    onSet.set(hd, () => setTimeout(() => odo(n, v), 200));
+  });
+
   $$('[data-set], .sec__hd').forEach((el) => {
     if (el !== board) watch(el);
   });
