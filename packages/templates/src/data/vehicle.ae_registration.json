@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.ae_registration",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle registration renewal (Mulkiya)",
+    "hi": "गाड़ी के पंजीकरण का नवीनीकरण (Mulkiya)"
+  },
+  "keywords": {
+    "en": ["Mulkiya", "vehicle registration", "registration renewal", "RTA", "car registration", "car"],
+    "hi": ["गाड़ी", "पंजीकरण", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "Dubai A 12345"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Registration expires on",
+        "hi": "पंजीकरण की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Registration · {vehicle}",
+    "hi": "पंजीकरण · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renew every year with valid insurance. In Dubai you can renew up to 150 days early, with a 30-day grace period",
+    "hi": "{expiresOn:date} को समाप्त। हर साल वैध बीमे के साथ नवीनीकरण करें। दुबई में 150 दिन पहले से नवीनीकरण हो सकता है, और समाप्ति के बाद 30 दिन की छूट मिलती है"
+  },
+  "regions": ["AE"]
+}

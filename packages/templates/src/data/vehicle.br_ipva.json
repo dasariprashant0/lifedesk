@@ -1,0 +1,82 @@
+{
+  "id": "vehicle.br_ipva",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle tax (IPVA)",
+    "hi": "गाड़ी कर (IPVA)"
+  },
+  "keywords": {
+    "en": ["ipva", "imposto veículo", "cota única", "parcela", "vehicle tax", "car tax"],
+    "hi": ["गाड़ी", "कर", "किस्त"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date (single payment or first instalment)",
+        "hi": "आख़िरी तारीख़ (एकमुश्त या पहली किस्त)"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "IPVA · {vehicle}",
+    "hi": "IPVA · {vehicle}"
+  },
+  "summary": {
+    "en": "State tax paid early each year; your state sets the dates, often by the last digit of the plate, and it can often be split into instalments",
+    "hi": "हर साल की शुरुआत में देय राज्य कर; तारीख़ें आपका राज्य तय करता है, अक्सर नंबर प्लेट के आख़िरी अंक से, और अक्सर किस्तों में भी भरा जा सकता है"
+  },
+  "regions": ["BR"]
+}

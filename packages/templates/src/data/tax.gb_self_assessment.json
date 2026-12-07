@@ -1,0 +1,58 @@
+{
+  "id": "tax.gb_self_assessment",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Self Assessment tax return",
+    "hi": "Self Assessment कर विवरणी"
+  },
+  "keywords": {
+    "en": ["self assessment", "tax return", "hmrc", "sa100", "income tax", "31 january"],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Self Assessment · {name}",
+    "hi": "Self Assessment कर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Online return and tax due 31 January every year (paper returns: 31 October)",
+    "hi": "ऑनलाइन विवरणी और बकाया कर हर साल 31 जनवरी तक (काग़ज़ी विवरणी: 31 अक्टूबर तक)"
+  },
+  "regions": ["GB"]
+}

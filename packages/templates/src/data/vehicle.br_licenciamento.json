@@ -1,0 +1,70 @@
+{
+  "id": "vehicle.br_licenciamento",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Annual vehicle licensing (CRLV)",
+    "hi": "गाड़ी का वार्षिक लाइसेंस (CRLV)"
+  },
+  "keywords": {
+    "en": ["licenciamento", "licenciamento anual", "crlv", "crlv-e", "detran", "vehicle licence"],
+    "hi": ["लाइसेंस", "नवीनीकरण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Deadline this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Licenciamento · {vehicle}",
+    "hi": "Licenciamento · {vehicle}"
+  },
+  "summary": {
+    "en": "Every year; your state DETRAN sets the deadline by the last digit of the plate. IPVA, the licensing fee and any fines must be paid first",
+    "hi": "हर साल; आख़िरी तारीख़ आपके राज्य का DETRAN नंबर प्लेट के आख़िरी अंक से तय करता है। पहले IPVA, लाइसेंस शुल्क और जुर्माने चुकाने होते हैं"
+  },
+  "regions": ["BR"]
+}

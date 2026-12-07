@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.de_hauptuntersuchung",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "TÜV inspection (HU)",
+    "hi": "TÜV जाँच (HU)"
+  },
+  "keywords": {
+    "en": ["tüv", "tuev", "hu", "hauptuntersuchung", "plakette", "car inspection"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "B-AB 1234"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "HU due (month on the sticker)",
+        "hi": "HU की तारीख़ (स्टिकर पर लिखा महीना)"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "TÜV/HU · {vehicle}",
+    "hi": "TÜV/HU · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. New cars: first HU after 36 months, then every 24 months.",
+    "hi": "{dueOn:date} तक। नई कारों की पहली HU 36 महीने बाद, फिर हर 24 महीने।"
+  },
+  "regions": ["DE"]
+}

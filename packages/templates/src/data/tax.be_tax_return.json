@@ -1,0 +1,77 @@
+{
+  "id": "tax.be_tax_return",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (MyMinfin / Tax-on-web)",
+    "hi": "आयकर विवरणी (MyMinfin / Tax-on-web)"
+  },
+  "keywords": {
+    "en": [
+      "déclaration d'impôt",
+      "declaration impot",
+      "belastingaangifte",
+      "tax-on-web",
+      "myminfin",
+      "spf finances",
+      "fod financiën"
+    ],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "This year's deadline",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Tax return · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Usually 15 July online (MyMinfin) or 30 June on paper; dates are set each year.",
+    "hi": "{dueOn:date} तक। आम तौर पर ऑनलाइन (MyMinfin) 15 जुलाई या काग़ज़ पर 30 जून; तारीख़ें हर साल तय होती हैं।"
+  },
+  "regions": ["BE"]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "vehicle.jp_shaken",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle inspection (shaken)",
+    "hi": "गाड़ी की जाँच (shaken)"
+  },
+  "keywords": {
+    "en": ["shaken", "車検", "しゃけん", "vehicle inspection", "inspection certificate"],
+    "hi": ["जाँच", "गाड़ी", "प्रमाण पत्र"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Shaken expires on",
+        "hi": "shaken समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Shaken · {vehicle}",
+    "hi": "Shaken · {vehicle}"
+  },
+  "summary": {
+    "en": "Private cars and kei passenger cars: first after 3 years, then every 2 years. Expires {expiresOn:date}",
+    "hi": "निजी कारें और kei यात्री कारें: पहली जाँच 3 साल बाद, फिर हर 2 साल। {expiresOn:date} को समाप्त"
+  },
+  "regions": ["JP"]
+}
