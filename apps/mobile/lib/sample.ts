@@ -42,20 +42,25 @@ export async function loadSample(db: Db, ctx: WriteContext): Promise<void> {
     createItem(db, ctx, draft.value);
   };
 
-  add('bills.credit_card', { card: 'HDFC Millennia', firstDue: day(-1), amount: 18_450_00 });
-  add('bills.rent', { firstDue: day(3), amount: 25_000_00 });
-  add('bills.electricity', { board: 'BESCOM', firstDue: day(6), amount: 1_840_00 });
-  add('bills.sip', { fund: 'Nifty 50 index', firstDue: day(10), amount: 5_000_00 });
+  add('bills.credit_card', { card: 'Visa card', firstDue: day(-1), amount: 1_845_00 });
+  add('bills.rent', { firstDue: day(2), amount: 2_500_00 });
+  add('bills.electricity', { board: 'City Power', firstDue: day(5), amount: 184_00 });
+  add('bills.ott_subscription', {
+    service: 'Music',
+    firstDue: day(10),
+    often: 'FREQ=MONTHLY',
+    amount: 11_99,
+  });
   add('documents.passport', { holder: 'Me', expiresOn: day(200) });
-  add('dates.birthday', { name: 'Amma', date: day(2) });
-  add('dates.alarm', { label: 'Flight to Delhi', on: day(45), at: '05:30' });
+  add('dates.birthday', { name: 'Maya', date: day(1) });
+  add('dates.alarm', { label: 'Flight to Lisbon', on: day(45), at: '05:30' });
   add('health.medicine', { medicine: 'Vitamin D', at: '09:00', startOn: today });
-  add('health.doctor_visit', { doctor: 'Dr. Rao', on: day(4), at: '18:30' });
+  add('health.doctor_visit', { doctor: 'Dr. Hart', on: day(4), at: '18:30' });
   add('home.warranty', { product: 'Fridge', expiresOn: day(25) });
-  add('home_help.maid', { person: 'Lakshmi', salary: 6_000_00, at: '07:30' }, 'Lakshmi');
-  add('lent.money_lent', { person: 'Rahul', amount: 3_000_00, dueOn: day(-2) }, 'Rahul');
+  add('home_help.nanny', { person: 'Ana', salary: 3_100_00, at: '08:00' }, 'Ana');
+  add('lent.money_lent', { person: 'Sam', amount: 300_00, dueOn: day(-2) }, 'Sam');
 
-  const budget = saveIncome(db, ctx, { incomePaise: 90_000_00, payDay: 1 });
+  const budget = saveIncome(db, ctx, { incomePaise: 6_000_00, payDay: 1 });
   const parts = [
     { name: 'Rent and bills', role: 'needs', percentBp: 4000 },
     { name: 'Groceries', role: 'needs', percentBp: 1500 },
@@ -64,28 +69,28 @@ export async function loadSample(db: Db, ctx: WriteContext): Promise<void> {
   ] as const;
   const made = parts.map((p) => addPart(db, ctx, budget.id, { ...p, share: 'percent', amountPaise: null }));
   const trip = addPart(db, ctx, budget.id, {
-    name: 'Goa trip',
+    name: 'Summer trip',
     role: 'savings',
     share: 'amount',
-    amountPaise: 10_000_00,
+    amountPaise: 500_00,
     percentBp: null,
-    targetPaise: 60_000_00,
+    targetPaise: 3_000_00,
     targetOn: day(180),
   });
   const now = Date.now();
   addExpense(db, ctx, {
     partId: made[1]!.id,
-    amountPaise: 4_250_00,
+    amountPaise: 142_50,
     occurredAt: toIso(now),
     note: 'Weekly groceries',
   });
   addExpense(db, ctx, {
     partId: made[2]!.id,
-    amountPaise: 1_200_00,
+    amountPaise: 64_00,
     occurredAt: toIso(now),
     note: 'Dinner out',
   });
-  addExpense(db, ctx, { partId: trip.id, amountPaise: 10_000_00, occurredAt: toIso(now), note: null });
+  addExpense(db, ctx, { partId: trip.id, amountPaise: 500_00, occurredAt: toIso(now), note: null });
 
   setKv(db, 'onboarded', true);
   await replan(db).catch(() => undefined);

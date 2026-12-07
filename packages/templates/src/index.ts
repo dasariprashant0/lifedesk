@@ -150,5 +150,11 @@ const byId = new Map(templates.map((t) => [t.id, t]));
 
 export const getTemplate = (id: string): Template | undefined => byId.get(id);
 
-export const onboardingChips = (): Template[] =>
-  templates.filter((t) => t.onboarding?.chip).sort((a, b) => a.onboarding!.order - b.onboarding!.order);
+/** Templates offered in a country (ISO 3166 code). Region-only templates stay hidden when it's unknown. */
+export const templatesFor = (region: string | undefined): Template[] =>
+  templates.filter((t) => !t.regions || (region !== undefined && t.regions.includes(region)));
+
+export const onboardingChips = (region?: string): Template[] =>
+  templatesFor(region)
+    .filter((t) => t.onboarding?.chip)
+    .sort((a, b) => a.onboarding!.order - b.onboarding!.order);

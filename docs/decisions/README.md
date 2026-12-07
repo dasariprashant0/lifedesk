@@ -18,8 +18,9 @@
 | [0014](0014-backup-encryption.md)       | Backup encryption: the user chooses               | amended by 0019          |
 | [0015](0015-quick-add-voice-hindi.md)   | Quick add in English and Hindi, with voice, in v1 | accepted                 |
 | [0016](0016-dates-without-temporal.md)  | Dates and recurrence without a Temporal polyfill  | accepted                 |
-| [0017](0017-audience-beyond-india.md)   | Built for households anywhere, India first        | accepted                 |
+| [0017](0017-audience-beyond-india.md)   | Built for households anywhere, India first        | amended by 0020          |
 | [0018](0018-salary-plan.md)             | Salary plan and spending against it               | accepted                 |
 | [0019](0019-passphrase-backup-files.md) | Backup files can be locked with a passphrase      | accepted                 |
+| [0020](0020-region-templates.md)        | Region templates follow the phone's country       | accepted                 |
 
 New decision: copy [0000-template.md](0000-template.md).

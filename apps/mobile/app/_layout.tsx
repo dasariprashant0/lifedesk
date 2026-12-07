@@ -8,11 +8,11 @@ import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
-import { DbContext, openAppDb, type AppDb } from '@/db';
-import { applySettings } from '@/lib/format';
+import { DbContext, getKv, openAppDb, type AppDb } from '@/db';
+import { applySettings, deviceCurrency } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { startWatchdog } from '@/services/watchdog';
-import { getSettings } from '@munshi/db';
+import { getSettings, setSetting } from '@munshi/db';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
 
 export { ErrorBoundary } from 'expo-router';
@@ -22,6 +22,9 @@ SplashScreen.preventAutoHideAsync();
 function open(): AppDb | Error {
   try {
     const appDb = openAppDb();
+    // A fresh install starts in the phone's currency instead of a fixed one.
+    if (!getKv(appDb.db, 'onboarded') && getKv(appDb.db, 'setting.currency') === undefined)
+      setSetting(appDb.db, 'currency', deviceCurrency());
     applySettings(getSettings(appDb.db));
     return appDb;
   } catch (e) {

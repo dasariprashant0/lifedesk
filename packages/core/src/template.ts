@@ -71,4 +71,6 @@ export type Template = {
   title: Localized;
   summary?: Localized;
   onboarding?: { chip: boolean; order: number };
+  /** ISO 3166 country codes where this template is offered. Missing means everywhere. */
+  regions?: string[];
 };

@@ -1,6 +1,6 @@
 {
   "id": "dates.travel",
-  "version": 1,
+  "version": 2,
   "pack": "dates",
   "name": { "en": "Travel", "hi": "यात्रा" },
   "keywords": {
@@ -26,7 +26,7 @@
     {
       "key": "pnr",
       "type": "text",
-      "label": { "en": "PNR or booking number", "hi": "पीएनआर या बुकिंग नंबर" },
+      "label": { "en": "PNR or booking number", "hi": "पीएनआर या टिकट नंबर" },
       "role": "reference"
     }
   ],

@@ -1,6 +1,6 @@
 {
   "id": "home_help.water_can",
-  "version": 1,
+  "version": 2,
   "pack": "home_help",
   "name": { "en": "Water can", "hi": "पानी की कैन" },
   "keywords": {
@@ -30,5 +30,6 @@
   "action": "checkin",
   "checkin": { "options": ["delivered", "skipped"] },
   "title": { "en": "Water can", "hi": "पानी की कैन" },
-  "summary": { "en": "{rate:money} a can", "hi": "{rate:money} प्रति कैन" }
+  "summary": { "en": "{rate:money} a can", "hi": "{rate:money} प्रति कैन" },
+  "regions": ["IN"]
 }

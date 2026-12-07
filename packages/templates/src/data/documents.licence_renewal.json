@@ -1,11 +1,11 @@
 {
   "id": "documents.licence_renewal",
-  "version": 1,
+  "version": 2,
   "pack": "documents",
-  "name": { "en": "Licence or registration renewal", "hi": "लाइसेंस या रजिस्ट्रेशन रिन्यूअल" },
+  "name": { "en": "Licence or registration renewal", "hi": "लाइसेंस या पंजीकरण का नवीनीकरण" },
   "keywords": {
     "en": ["domain", "software", "licence", "license", "subscription", "renewal", "ssl"],
-    "hi": ["डोमेन", "सॉफ़्टवेयर", "लाइसेंस", "रिन्यूअल"]
+    "hi": ["डोमेन", "सॉफ़्टवेयर", "लाइसेंस", "रिन्यूअल", "नवीनीकरण", "पंजीकरण"]
   },
   "fields": [
     {
@@ -13,7 +13,7 @@
       "type": "text",
       "label": { "en": "Domain or software", "hi": "डोमेन या सॉफ़्टवेयर" },
       "required": true,
-      "placeholder": "example.in"
+      "placeholder": "example.com"
     },
     {
       "key": "expiresOn",
@@ -25,27 +25,18 @@
     {
       "key": "amount",
       "type": "money",
-      "label": { "en": "Renewal cost", "hi": "रिन्यूअल का ख़र्च" },
+      "label": { "en": "Renewal cost", "hi": "नवीनीकरण का ख़र्च" },
       "role": "amount"
     }
   ],
   "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 12 },
   "alerts": [
-    {
-      "offset": { "days": -30 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -7 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -1 },
-      "level": "nag"
-    }
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "renew",
-  "title": { "en": "{what} renewal", "hi": "{what} रिन्यूअल" },
+  "title": { "en": "{what} renewal", "hi": "{what} का नवीनीकरण" },
   "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" }
 }

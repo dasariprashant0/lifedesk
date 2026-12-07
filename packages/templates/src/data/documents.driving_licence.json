@@ -1,6 +1,6 @@
 {
   "id": "documents.driving_licence",
-  "version": 1,
+  "version": 2,
   "pack": "documents",
   "name": { "en": "Driving licence", "hi": "ड्राइविंग लाइसेंस" },
   "keywords": {
@@ -21,7 +21,12 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "number", "type": "text", "label": { "en": "DL number", "hi": "डीएल नंबर" }, "role": "reference" }
+    {
+      "key": "number",
+      "type": "text",
+      "label": { "en": "DL number", "hi": "लाइसेंस नंबर" },
+      "role": "reference"
+    }
   ],
   "schedule": { "kind": "expiry", "from": "expiresOn" },
   "alerts": [

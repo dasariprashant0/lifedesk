@@ -1,12 +1,12 @@
 import type { Template } from '@munshi/core';
-import { packs, templates } from '@munshi/templates';
+import { packs, templatesFor } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
-import { locale } from '@/lib/format';
+import { deviceRegion, locale } from '@/lib/format';
 import { Field, Row, Text, useTheme } from '@munshi/ui';
 
 // A whole phrase rarely matches; any word of three letters or more that a name or keyword contains does.
@@ -24,9 +24,10 @@ export default function AddPicker() {
   const { q: initial } = useLocalSearchParams<{ q?: string }>();
   const [query, setQuery] = useState(initial ?? '');
   const lang = locale();
+  const templates = useMemo(() => templatesFor(deviceRegion()), []);
 
   const q = query.trim().toLowerCase();
-  const found = useMemo(() => (q ? templates.filter((tpl) => matches(tpl, q)) : []), [q]);
+  const found = useMemo(() => (q ? templates.filter((tpl) => matches(tpl, q)) : []), [q, templates]);
 
   const row = (tpl: Template) => (
     <Row key={tpl.id} title={tpl.name[lang]} onPress={() => router.replace(`/add/${tpl.id}`)} />

@@ -1,11 +1,11 @@
 {
   "id": "home_help.nanny",
-  "version": 1,
+  "version": 2,
   "pack": "home_help",
   "name": { "en": "Nanny", "hi": "आया" },
   "keywords": {
     "en": ["nanny", "babysitter", "ayah", "attendance", "salary"],
-    "hi": ["आया", "दीदी", "बच्चों की देखभाल", "हाज़िरी", "तनख़्वाह"]
+    "hi": ["आया", "दीदी", "बच्चों की देखभाल", "हाज़िरी", "तनख़्वाह", "वेतन"]
   },
   "fields": [
     {
@@ -18,7 +18,7 @@
     {
       "key": "salary",
       "type": "money",
-      "label": { "en": "Monthly salary", "hi": "महीने की तनख़्वाह" },
+      "label": { "en": "Monthly salary", "hi": "महीने का वेतन" },
       "required": true,
       "role": "amount"
     },

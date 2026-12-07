@@ -1,11 +1,11 @@
 {
   "id": "tax.fd_maturity",
-  "version": 1,
+  "version": 2,
   "pack": "tax",
-  "name": { "en": "FD maturity", "hi": "एफ़डी मैच्योरिटी" },
+  "name": { "en": "Fixed deposit maturity", "hi": "सावधि जमा पूरी होना" },
   "keywords": {
     "en": ["fd", "fixed deposit", "maturity", "deposit"],
-    "hi": ["एफ़डी", "फ़िक्स्ड डिपॉज़िट", "मैच्योरिटी"]
+    "hi": ["एफ़डी", "फ़िक्स्ड डिपॉज़िट", "मैच्योरिटी", "सावधि जमा"]
   },
   "fields": [
     {
@@ -13,19 +13,19 @@
       "type": "text",
       "label": { "en": "Bank", "hi": "बैंक" },
       "required": true,
-      "placeholder": "SBI"
+      "placeholder": "My bank"
     },
     {
       "key": "maturesOn",
       "type": "date",
-      "label": { "en": "Matures on", "hi": "मैच्योर होने की तारीख़" },
+      "label": { "en": "Matures on", "hi": "पूरी होने की तारीख़" },
       "required": true,
       "role": "primaryDate"
     },
     {
       "key": "amount",
       "type": "money",
-      "label": { "en": "Maturity amount", "hi": "मैच्योरिटी राशि" },
+      "label": { "en": "Maturity amount", "hi": "पूरी होने पर राशि" },
       "role": "amount"
     },
     { "key": "fdNo", "type": "text", "label": { "en": "FD number", "hi": "एफ़डी नंबर" }, "role": "reference" }
@@ -37,6 +37,6 @@
   ],
   "money": { "direction": "receive", "from": "amount" },
   "action": "done",
-  "title": { "en": "FD · {bank}", "hi": "एफ़डी · {bank}" },
-  "summary": { "en": "Matures {maturesOn:date}", "hi": "{maturesOn:date} को मैच्योर" }
+  "title": { "en": "Deposit · {bank}", "hi": "सावधि जमा · {bank}" },
+  "summary": { "en": "Matures {maturesOn:date}", "hi": "{maturesOn:date} को पूरी" }
 }

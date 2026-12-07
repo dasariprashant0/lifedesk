@@ -1,8 +1,8 @@
 {
   "id": "bills.school_fees",
-  "version": 2,
+  "version": 3,
   "pack": "bills",
-  "name": { "en": "School or tuition fees", "hi": "स्कूल या ट्यूशन फ़ीस" },
+  "name": { "en": "School or tuition fees", "hi": "स्कूल या ट्यूशन की फ़ीस" },
   "keywords": {
     "en": ["school", "fees", "tuition", "college", "term fee"],
     "hi": ["स्कूल", "फ़ीस", "ट्यूशन", "कॉलेज"]
@@ -11,7 +11,7 @@
     {
       "key": "child",
       "type": "text",
-      "label": { "en": "Child or course", "hi": "बच्चा या कोर्स" },
+      "label": { "en": "Child or course", "hi": "बच्चा या पाठ्यक्रम" },
       "required": true
     },
     {
@@ -26,34 +26,14 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=MONTHLY",
-          "label": { "en": "Every month", "hi": "हर महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=2",
-          "label": { "en": "Every 2 months", "hi": "हर 2 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=6",
-          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
-        },
-        {
-          "value": "FREQ=YEARLY",
-          "label": { "en": "Every year", "hi": "हर साल" }
-        }
+        { "value": "FREQ=MONTHLY", "label": { "en": "Every month", "hi": "हर महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=2", "label": { "en": "Every 2 months", "hi": "हर 2 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=6", "label": { "en": "Every 6 months", "hi": "हर 6 महीने" } },
+        { "value": "FREQ=YEARLY", "label": { "en": "Every year", "hi": "हर साल" } }
       ]
     },
-    {
-      "key": "amount",
-      "type": "money",
-      "label": { "en": "Amount", "hi": "राशि" },
-      "role": "amount"
-    }
+    { "key": "amount", "type": "money", "label": { "en": "Amount", "hi": "राशि" }, "role": "amount" }
   ],
   "schedule": {
     "kind": "repeat",
@@ -62,16 +42,8 @@
     "startFrom": "firstDue"
   },
   "alerts": [
-    {
-      "offset": { "days": -7 },
-      "at": "10:00",
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -1 },
-      "at": "10:00",
-      "level": "nag"
-    }
+    { "offset": { "days": -7 }, "at": "10:00", "level": "notify" },
+    { "offset": { "days": -1 }, "at": "10:00", "level": "nag" }
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",

@@ -1,6 +1,6 @@
 {
   "id": "bills.electricity",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
   "name": { "en": "Electricity bill", "hi": "बिजली का बिल" },
   "keywords": {
@@ -12,7 +12,7 @@
       "key": "board",
       "type": "text",
       "label": { "en": "Electricity company", "hi": "बिजली कंपनी" },
-      "placeholder": "BESCOM"
+      "placeholder": "City Power"
     },
     {
       "key": "firstDue",

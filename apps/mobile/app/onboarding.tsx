@@ -9,7 +9,7 @@ import { Screen } from '@/components/Screen';
 import { setKv, useDb } from '@/db';
 import { useItems } from '@/db/hooks';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
-import { locale } from '@/lib/format';
+import { deviceRegion, locale } from '@/lib/format';
 import { nativeAlarms, requestAlarmPermission } from '@/services/alarms';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
@@ -26,7 +26,7 @@ export default function Onboarding() {
   const [step, setStep] = useState<Step>('welcome');
   const [picked, setPicked] = useState<string[]>([]);
   const lang = locale();
-  const chips = onboardingChips();
+  const chips = onboardingChips(deviceRegion());
 
   const added = useMemo(() => new Set(items.map((i) => i.templateId)), [items]);
   const ready = picked.filter((id) => added.has(id)).length;

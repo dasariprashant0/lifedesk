@@ -8,7 +8,15 @@ import {
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { checkTemplate, getTemplate, onboardingChips, packs, templates, templateSchema } from './index';
+import {
+  checkTemplate,
+  getTemplate,
+  onboardingChips,
+  packs,
+  templates,
+  templatesFor,
+  templateSchema,
+} from './index';
 
 const packIds = new Set(packs.map((p) => p.id));
 const now = Date.parse('2026-12-02T04:30:00Z');
@@ -84,6 +92,16 @@ describe('bundled templates', () => {
     expect(chips.map((c) => c.onboarding!.order)).toEqual(
       [...chips.map((c) => c.onboarding!.order)].sort((a, b) => a - b),
     );
+  });
+});
+
+describe('region templates', () => {
+  it('offers region-only templates only in their countries', () => {
+    const everywhere = templatesFor(undefined);
+    expect(everywhere.some((t) => t.regions)).toBe(false);
+    expect(templatesFor('GB').map((t) => t.id)).not.toContain('tax.itr_due');
+    expect(templatesFor('IN').map((t) => t.id)).toContain('tax.itr_due');
+    expect(onboardingChips('US').map((c) => c.id)).not.toContain('vehicle.puc');
   });
 });
 
