@@ -101,6 +101,10 @@ export const templateSchema = z
     title: localized,
     summary: localized.optional(),
     onboarding: z.object({ chip: z.boolean(), order: z.number().int() }).strict().optional(),
+    regions: z
+      .array(z.string().regex(/^[A-Z]{2}$/))
+      .min(1)
+      .optional(),
   })
   .strict();
 

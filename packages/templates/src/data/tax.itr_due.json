@@ -1,6 +1,6 @@
 {
   "id": "tax.itr_due",
-  "version": 1,
+  "version": 2,
   "pack": "tax",
   "name": { "en": "ITR due date", "hi": "आईटीआर की आख़िरी तारीख़" },
   "keywords": {
@@ -19,6 +19,7 @@
   "title": { "en": "ITR due · {name}", "hi": "आईटीआर की आख़िरी तारीख़ · {name}" },
   "summary": {
     "en": "31 Jul every year, unless extended or audited",
-    "hi": "हर साल 31 जुलाई, जब तक बढ़ाई न जाए या ऑडिट न हो"
-  }
+    "hi": "हर साल 31 जुलाई, जब तक तारीख़ बढ़ाई न जाए या लेखा-परीक्षा न होनी हो"
+  },
+  "regions": ["IN"]
 }

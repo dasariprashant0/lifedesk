@@ -1,0 +1,90 @@
+{
+  "id": "vehicle.us_registration",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle registration renewal",
+    "hi": "गाड़ी पंजीकरण का नवीनीकरण"
+  },
+  "keywords": {
+    "en": ["registration", "vehicle registration", "dmv", "tags", "plates", "sticker", "renewal"],
+    "hi": ["पंजीकरण", "नवीनीकरण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "state",
+      "type": "text",
+      "label": {
+        "en": "State",
+        "hi": "राज्य"
+      },
+      "placeholder": "CA"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Expires on",
+        "hi": "समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Registration · {vehicle}",
+    "hi": "पंजीकरण · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renewal period and rules vary by state; check your state DMV",
+    "hi": "{expiresOn:date} को समाप्त। नवीनीकरण की अवधि और नियम हर राज्य में अलग हैं; अपने राज्य का DMV देखें"
+  },
+  "regions": ["US"]
+}

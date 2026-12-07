@@ -1,0 +1,58 @@
+{
+  "id": "tax.pt_irs",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "IRS tax return",
+    "hi": "IRS आयकर विवरणी"
+  },
+  "keywords": {
+    "en": ["irs", "declaração de irs", "declaracao irs", "modelo 3", "portal das finanças", "irs automático"],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "IRS · {name}",
+    "hi": "IRS विवरणी · {name}"
+  },
+  "summary": {
+    "en": "File between 1 April and 30 June every year for the previous year's income",
+    "hi": "पिछले साल की आय की विवरणी हर साल 1 अप्रैल से 30 जून के बीच भरें"
+  },
+  "regions": ["PT"]
+}

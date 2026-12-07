@@ -1,16 +1,16 @@
 {
   "id": "vehicle.puc",
-  "version": 1,
+  "version": 2,
   "pack": "vehicle",
-  "name": { "en": "PUC certificate", "hi": "पीयूसी सर्टिफिकेट" },
-  "keywords": { "en": ["puc", "pollution", "car", "bike"], "hi": ["प्रदूषण", "गाड़ी"] },
+  "name": { "en": "PUC certificate", "hi": "पीयूसी प्रमाण पत्र" },
+  "keywords": { "en": ["puc", "pollution", "car", "bike"], "hi": ["प्रदूषण", "गाड़ी", "पीयूसी", "प्रमाण पत्र"] },
   "fields": [
     {
       "key": "vehicle",
       "type": "text",
       "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
       "required": true,
-      "placeholder": "KA 05 MN 4821"
+      "placeholder": "AB12 CDE"
     },
     {
       "key": "expiresOn",
@@ -22,7 +22,7 @@
     {
       "key": "photo",
       "type": "photo",
-      "label": { "en": "Photo of the certificate", "hi": "सर्टिफिकेट की फोटो" },
+      "label": { "en": "Photo of the certificate", "hi": "प्रमाण पत्र की तस्वीर" },
       "since": "1.1"
     }
   ],
@@ -35,5 +35,6 @@
   "action": "renew",
   "title": { "en": "PUC · {vehicle}", "hi": "पीयूसी · {vehicle}" },
   "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" },
-  "onboarding": { "chip": true, "order": 40 }
+  "onboarding": { "chip": true, "order": 40 },
+  "regions": ["IN"]
 }

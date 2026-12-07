@@ -1,0 +1,73 @@
+{
+  "id": "bills.ie_tv_licence",
+  "version": 1,
+  "pack": "bills",
+  "name": {
+    "en": "TV licence",
+    "hi": "टीवी लाइसेंस"
+  },
+  "keywords": {
+    "en": ["tv licence", "tv license", "an post", "licence fee"],
+    "hi": ["टीवी लाइसेंस", "लाइसेंस शुल्क", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Licence expires on",
+        "hi": "लाइसेंस की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Licence fee",
+        "hi": "लाइसेंस शुल्क"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "TV licence",
+    "hi": "टीवी लाइसेंस"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renewals last 12 months and start when the old licence expires, even if you pay late.",
+    "hi": "{expiresOn:date} को समाप्त। नवीनीकरण 12 महीने के लिए होता है और पुराने लाइसेंस की समाप्ति से ही शुरू होता है, चाहे भुगतान देर से हो।"
+  },
+  "regions": ["IE"]
+}

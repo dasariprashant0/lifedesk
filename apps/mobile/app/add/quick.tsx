@@ -2,7 +2,7 @@
 // tap a line to fix it in the template form, or save straight away.
 
 import { instantToLocal, itemFromTemplate, parseQuickAdd, type FieldValue } from '@munshi/core';
-import { getTemplate, templates } from '@munshi/templates';
+import { getTemplate, templatesFor } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ import { Alert, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { date, deviceTimeZone, locale, rupees } from '@/lib/format';
+import { date, deviceRegion, deviceTimeZone, locale, rupees } from '@/lib/format';
 import { saveItem } from '@/lib/saveItem';
 import { useNow } from '@/lib/useNow';
 import { Button, Field, Row, Text, useTheme } from '@munshi/ui';
@@ -34,7 +34,14 @@ export default function QuickAdd() {
 
   const result = useMemo(
     () =>
-      phrase.trim() ? parseQuickAdd(phrase, { today: local.date, now: local.time, tz, templates }) : null,
+      phrase.trim()
+        ? parseQuickAdd(phrase, {
+            today: local.date,
+            now: local.time,
+            tz,
+            templates: templatesFor(deviceRegion()),
+          })
+        : null,
     [phrase, local.date, local.time, tz],
   );
   const template = result?.templateId ? getTemplate(result.templateId) : undefined;

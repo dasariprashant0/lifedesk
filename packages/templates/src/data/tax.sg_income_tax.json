@@ -1,0 +1,58 @@
+{
+  "id": "tax.sg_income_tax",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax filing (IRAS)",
+    "hi": "आयकर विवरणी (IRAS)"
+  },
+  "keywords": {
+    "en": ["iras", "income tax", "tax filing", "mytax portal", "form b1", "form b", "e-filing"],
+    "hi": ["आयकर", "विवरणी", "कर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=18"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Income tax filing · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "18 April every year, unless IRAS has put you on the No-Filing Service",
+    "hi": "हर साल 18 अप्रैल, जब तक IRAS ने आपको No-Filing Service में न रखा हो"
+  },
+  "regions": ["SG"]
+}

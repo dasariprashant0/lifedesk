@@ -1,6 +1,6 @@
 {
   "id": "bills.rent_received",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
   "name": { "en": "Rent or money I receive", "hi": "किराया या मिलने वाला पैसा" },
   "keywords": {
@@ -27,22 +27,10 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=WEEKLY",
-          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
-        },
-        {
-          "value": "FREQ=MONTHLY",
-          "label": { "en": "Every month", "hi": "हर महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=YEARLY",
-          "label": { "en": "Every year", "hi": "हर साल" }
-        }
+        { "value": "FREQ=WEEKLY", "label": { "en": "Every week", "hi": "हर हफ़्ते" } },
+        { "value": "FREQ=MONTHLY", "label": { "en": "Every month", "hi": "हर महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=YEARLY", "label": { "en": "Every year", "hi": "हर साल" } }
       ]
     },
     {
@@ -55,20 +43,14 @@
     {
       "key": "phone",
       "type": "phone",
-      "label": { "en": "Their WhatsApp number", "hi": "उनका व्हाट्सऐप नंबर" },
-      "placeholder": "98765 43210"
+      "label": { "en": "Their WhatsApp number", "hi": "उनका WhatsApp नंबर" },
+      "placeholder": "+1 202 555 0143"
     }
   ],
   "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "rruleFrom": "often", "startFrom": "firstDue" },
   "alerts": [
-    {
-      "offset": {},
-      "level": "notify"
-    },
-    {
-      "offset": { "days": 3 },
-      "level": "notify"
-    }
+    { "offset": {}, "level": "notify" },
+    { "offset": { "days": 3 }, "level": "notify" }
   ],
   "money": { "direction": "receive", "from": "amount" },
   "action": "paid",

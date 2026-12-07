@@ -1,6 +1,6 @@
 {
   "id": "vehicle.service",
-  "version": 2,
+  "version": 3,
   "pack": "vehicle",
   "name": { "en": "Vehicle service", "hi": "गाड़ी की सर्विस" },
   "keywords": {
@@ -13,7 +13,7 @@
       "type": "text",
       "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
       "required": true,
-      "placeholder": "KA 05 MN 4821"
+      "placeholder": "AB12 CDE"
     },
     {
       "key": "dueOn",
@@ -27,29 +27,13 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=4",
-          "label": { "en": "Every 4 months", "hi": "हर 4 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=6",
-          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
-        },
-        {
-          "value": "FREQ=YEARLY",
-          "label": { "en": "Every year", "hi": "हर साल" }
-        }
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=4", "label": { "en": "Every 4 months", "hi": "हर 4 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=6", "label": { "en": "Every 6 months", "hi": "हर 6 महीने" } },
+        { "value": "FREQ=YEARLY", "label": { "en": "Every year", "hi": "हर साल" } }
       ]
     },
-    {
-      "key": "centre",
-      "type": "phone",
-      "label": { "en": "Service centre number", "hi": "सर्विस सेंटर नंबर" }
-    },
+    { "key": "centre", "type": "phone", "label": { "en": "Service centre number", "hi": "सर्विस सेंटर नंबर" } },
     {
       "key": "odometer",
       "type": "odometer",
@@ -64,14 +48,8 @@
     "startFrom": "dueOn"
   },
   "alerts": [
-    {
-      "offset": { "days": -7 },
-      "level": "notify"
-    },
-    {
-      "offset": {},
-      "level": "notify"
-    }
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": {}, "level": "notify" }
   ],
   "money": null,
   "action": "done",

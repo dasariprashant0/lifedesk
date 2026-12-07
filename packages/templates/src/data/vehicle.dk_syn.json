@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.dk_syn",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle inspection (syn)",
+    "hi": "गाड़ी की जाँच (syn)"
+  },
+  "keywords": {
+    "en": ["syn", "bilsyn", "periodisk syn", "synshal", "vehicle inspection", "car"],
+    "hi": ["गाड़ी", "जाँच", "कार"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "AB 12 345"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Syn · {vehicle}",
+    "hi": "Syn · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Cars: first 4 years after first registration, then every 2 years",
+    "hi": "{dueOn:date} तक। कार: पहले पंजीकरण के 4 साल बाद पहली जाँच, फिर हर 2 साल"
+  },
+  "regions": ["DK"]
+}

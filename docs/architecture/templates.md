@@ -61,6 +61,7 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
 | `action`                               | Main button: `done`, `paid`, `renew`, `checkin`, `remind_person`, `none`                                                |
 | `checkin`                              | For daily services: `{ "options": ["came", "half_day", "leave", "holiday"] }` or `["delivered", "skipped"]`             |
 | `onboarding`                           | Whether it appears as a first-run chip and in what order                                                                |
+| `regions`                              | Optional ISO 3166 country codes. The template is offered only on phones in those countries (ADR 0020)                   |
 
 ### Template schedules
 
