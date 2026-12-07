@@ -3,40 +3,399 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lifedesk</title>
+    <title>Lifedesk: reminders, bills and renewals that never slip</title>
     <meta
       name="description"
-      content="Reminders, bills, renewals and home help in one app. Your data stays on your phone." />
+      content="Lifedesk keeps track of renewals, bills, EMIs, home help and alarms months ahead. Reminders that actually ring. No account, no ads, data stays on your phone." />
+    <link rel="canonical" href="https://lifedesk.prashantdasari.com/" />
+    <link rel="alternate" hreflang="en" href="https://lifedesk.prashantdasari.com/" />
+    <link rel="alternate" hreflang="hi" href="https://lifedesk.prashantdasari.com/index-hi" />
+    <meta property="og:title" content="Lifedesk: reminders, bills and renewals that never slip" />
+    <meta
+      property="og:description"
+      content="Lifedesk keeps track of renewals, bills, EMIs, home help and alarms months ahead. Reminders that actually ring. No account, no ads, data stays on your phone." />
+    <meta property="og:image" content="https://lifedesk.prashantdasari.com/og.png" />
+    <meta property="og:url" content="https://lifedesk.prashantdasari.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FF4500" />
     <link rel="icon" href="icon.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Mono:wght@700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="landing.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Lifedesk",
+        "operatingSystem": "Android",
+        "applicationCategory": "ProductivityApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "url": "https://lifedesk.prashantdasari.com/",
+        "author": { "@type": "Person", "name": "Prashant Dasari", "url": "https://www.prashantdasari.com/" }
+      }
+    </script>
   </head>
   <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32" />Lifedesk</a>
+        <nav>
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#private">Privacy</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="index-hi" lang="hi">हिन्दी</a>
+          <a class="btn small solid" href="#get">Get the app</a>
+        </nav>
+      </div>
+    </header>
     <main>
-      <header>
-        <img src="icon.png" alt="" /><a href="index.html">Lifedesk</a>
-        <nav><a href="index-hi.html">हिन्दी</a></nav>
-      </header>
-      <h1>Lifedesk</h1>
-      <p class="muted">Life admin for your household, on Android.</p>
-      <p>
-        Lifedesk keeps track of anything with a date, an amount or a daily routine: passport and insurance
-        renewals, bills and EMIs, home help attendance and salary, money lent, birthdays, and alarms set for
-        any date months ahead.
-      </p>
-      <ul>
-        <li>Reminders are booked as real alarms and built to survive battery savers.</li>
-        <li>No account, no ads, no tracking. Everything stays on your phone.</li>
-        <li>English and Hindi.</li>
-      </ul>
-      <p>
-        <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> ·
-        <a href="https://github.com/dasariprashant0/lifedesk/issues">Help and feedback</a>
-      </p>
-      <footer>
-        Lifedesk is open source under the MIT licence.
-        <a href="https://github.com/dasariprashant0/lifedesk">Source code</a> ·
-        <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
-      </footer>
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Life admin for your household · <b>Android</b></p>
+            <h1>Nothing due <em>slips</em> past you.</h1>
+            <p class="lede">
+              Passport renewals, credit card bills, the maid’s salary, Amma’s birthday, an alarm for a flight
+              six months away. Lifedesk keeps all of it in one list and reminds you before it’s late.
+            </p>
+            <div class="ctas">
+              <span class="btn solid soon">Google Play <span class="tag">Coming soon</span></span>
+              <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases"
+                >Try the preview APK</a
+              >
+            </div>
+            <ul class="facts">
+              <li>Free</li>
+              <li>No account</li>
+              <li>No ads</li>
+              <li>English and हिन्दी</li>
+            </ul>
+          </div>
+          <div class="phones">
+            <div class="phone p1">
+              <img src="shots/01-today.webp" width="540" height="1104" alt="" decoding="async" />
+            </div>
+            <div class="phone p2">
+              <img src="shots/03-alarm-check.webp" width="540" height="1104" alt="" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div class="track">
+          <span>Passport renewal</span><span>Rent on the 1st</span><span>Maid salary</span
+          ><span>Car insurance</span><span>Amma’s birthday</span><span>SIP on the 16th</span
+          ><span>Electricity bill</span><span>Lent ₹3,000 to Rahul</span><span>Vitamin D at 9</span
+          ><span>Flight at 06:00</span><span>School fees</span><span>Fridge warranty</span><span>Diwali</span
+          ><span>Milk bill</span><span>PUC renewal</span><span>Passport renewal</span
+          ><span>Rent on the 1st</span><span>Maid salary</span><span>Car insurance</span
+          ><span>Amma’s birthday</span><span>SIP on the 16th</span><span>Electricity bill</span
+          ><span>Lent ₹3,000 to Rahul</span><span>Vitamin D at 9</span><span>Flight at 06:00</span
+          ><span>School fees</span><span>Fridge warranty</span><span>Diwali</span><span>Milk bill</span
+          ><span>PUC renewal</span>
+        </div>
+      </div>
+
+      <section class="feature" id="features">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">01 / Add</span>
+            <h2>Add anything in seconds</h2>
+            <p>
+              Pick from over 60 ready-made templates, or just type it the way you’d say it: “electricity bill
+              on the 5th”, “kal subah 7 baje”. Each template knows what to ask and when to remind you.
+            </p>
+            <ul class="chips">
+              <li>Dates and alarms</li>
+              <li>Bills and EMIs</li>
+              <li>Documents</li>
+              <li>Vehicle</li>
+              <li>Home</li>
+              <li>Home help</li>
+              <li>Lent and borrowed</li>
+              <li>Health</li>
+              <li>Tax dates</li>
+            </ul>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img src="shots/07-add.webp" width="540" height="1104" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature flip">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">02 / Remind</span>
+            <h2>Reminders that actually ring</h2>
+            <p>
+              Every reminder is booked as a real alarm, months ahead if you like. Choose how loud each one is.
+              If your phone’s battery saver is blocking them, the Alarm check says so and shows how to fix it.
+            </p>
+            <ul class="levels">
+              <li><b>Quiet</b><span>On the list, no sound</span></li>
+              <li><b>Notify</b><span>A normal notification</span></li>
+              <li><b>Nag until done</b><span>Repeats every 30 minutes until you tick it off</span></li>
+              <li><b>Ring</b><span>Full screen, like an alarm clock</span></li>
+            </ul>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img
+                src="shots/03-alarm-check.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">03 / Money</span>
+            <h2>Money, without the spreadsheet</h2>
+            <p>
+              See what’s due, paid and overdue this month. Mark the maid’s attendance and get her salary
+              worked out after leaves and advances. Split your salary into a plan and see what’s left in each
+              part. Remind whoever owes you with a WhatsApp message and a UPI link.
+            </p>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img
+                src="shots/04-bills-home-help.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="phone">
+              <img
+                src="shots/06-salary-plan.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="private" id="private">
+        <div class="wrap reveal">
+          <span class="num">04 / Private</span>
+          <h2>Your data stays on your phone</h2>
+          <p>
+            There is no Lifedesk server. Nothing you type is uploaded, tracked or sold, and the code is open
+            for anyone to check.
+          </p>
+          <div class="grid">
+            <div>
+              <b>No account</b>
+              <p>Open the app and start. No email, no phone number.</p>
+            </div>
+            <div>
+              <b>No tracking</b>
+              <p>No analytics, no ads, no network calls from the app.</p>
+            </div>
+            <div>
+              <b>Your backups</b>
+              <p>One file you keep, optionally locked with a passphrase.</p>
+            </div>
+            <div>
+              <b>Open source</b>
+              <p>MIT licensed. <a href="https://github.com/dasariprashant0/lifedesk">Read the code</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <div class="wrap"><h2 class="reveal">Every screen, light and dark</h2></div>
+        <div class="strip">
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/01-today.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Today: everything due, in one list</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/02-today-dark.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Light or dark, it follows your phone</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/03-alarm-check.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Alarm check</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/04-bills-home-help.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Bills, home help and money owed to you</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/05-money-month.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Your month at a glance</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/06-salary-plan.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Salary plan</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img src="shots/07-add.webp" width="540" height="1104" alt="" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Add from 60+ templates</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/08-backup.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>Backups you control</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>Questions</h2>
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes. No ads, no subscription, no in-app purchases.</p>
+          </details>
+          <details>
+            <summary>Will it work on Xiaomi, Vivo, iQOO, OnePlus or Samsung?</summary>
+            <p>
+              Yes. These phones are known for stopping reminders to save battery, which is why Lifedesk has an
+              Alarm check. It shows which switch is off and takes you to it.
+            </p>
+          </details>
+          <details>
+            <summary>What if I change phones?</summary>
+            <p>
+              Tap Back up now, save the file to Drive or WhatsApp it to yourself, and restore it on the new
+              phone. Every alarm is booked again.
+            </p>
+          </details>
+          <details>
+            <summary>Does it read my SMS or bank accounts?</summary>
+            <p>
+              No. Lifedesk only knows what you add. It asks for notification and alarm permissions, nothing
+              else.
+            </p>
+          </details>
+          <details>
+            <summary>Is there an iPhone version?</summary>
+            <p>Not yet. Lifedesk is Android only for now.</p>
+          </details>
+          <details>
+            <summary>Is it only for India?</summary>
+            <p>No. It starts in English and Hindi with rupees and UPI, and you can switch the currency.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closer" id="get">
+        <div class="wrap">
+          <h2>Stop keeping it all in your head.</h2>
+          <p>Free, private and built to ring on time.</p>
+          <div class="ctas">
+            <span class="btn solid soon">Google Play <span class="tag">Coming soon</span></span>
+            <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">Try the preview APK</a>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer class="site">
+      <div class="wrap">
+        <span>Made by Prashant Dasari. Open source under the MIT licence.</span>
+        <nav>
+          <a href="privacy">Privacy</a><a href="terms">Terms</a
+          ><a href="https://github.com/dasariprashant0/lifedesk">Source code</a
+          ><a href="https://github.com/dasariprashant0/lifedesk/issues">Help</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((e) => e.classList.add('in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        els.forEach((e) => io.observe(e));
+      })();
+    </script>
   </body>
 </html>

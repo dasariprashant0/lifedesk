@@ -3,40 +3,393 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lifedesk</title>
+    <title>Lifedesk: याद, बिल और रिन्यूअल जो कभी न छूटें</title>
     <meta
       name="description"
-      content="याद दिलाने, बिल, रिन्यूअल और घर के काम वालों का हिसाब एक ऐप में। आपका डेटा आपके फ़ोन पर रहता है।" />
+      content="Lifedesk रिन्यूअल, बिल, EMI, घर के काम वालों और महीनों आगे के अलार्म का ध्यान रखता है। याद जो सच में बजे। न अकाउंट, न विज्ञापन, डेटा आपके फ़ोन पर।" />
+    <link rel="canonical" href="https://lifedesk.prashantdasari.com/index-hi" />
+    <link rel="alternate" hreflang="en" href="https://lifedesk.prashantdasari.com/" />
+    <link rel="alternate" hreflang="hi" href="https://lifedesk.prashantdasari.com/index-hi" />
+    <meta property="og:title" content="Lifedesk: याद, बिल और रिन्यूअल जो कभी न छूटें" />
+    <meta
+      property="og:description"
+      content="Lifedesk रिन्यूअल, बिल, EMI, घर के काम वालों और महीनों आगे के अलार्म का ध्यान रखता है। याद जो सच में बजे। न अकाउंट, न विज्ञापन, डेटा आपके फ़ोन पर।" />
+    <meta property="og:image" content="https://lifedesk.prashantdasari.com/og.png" />
+    <meta property="og:url" content="https://lifedesk.prashantdasari.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FF4500" />
     <link rel="icon" href="icon.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Mono:wght@700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="landing.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Lifedesk",
+        "operatingSystem": "Android",
+        "applicationCategory": "ProductivityApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "url": "https://lifedesk.prashantdasari.com/",
+        "author": { "@type": "Person", "name": "Prashant Dasari", "url": "https://www.prashantdasari.com/" }
+      }
+    </script>
   </head>
   <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="index-hi"><img src="icon.png" alt="" width="32" height="32" />Lifedesk</a>
+        <nav>
+          <a class="hide-sm" href="#features">खूबियाँ</a>
+          <a class="hide-sm" href="#private">गोपनीयता</a>
+          <a class="hide-sm" href="#faq">सवाल</a>
+          <a href="./" lang="en">English</a>
+          <a class="btn small solid" href="#get">ऐप पाएँ</a>
+        </nav>
+      </div>
+    </header>
     <main>
-      <header>
-        <img src="icon.png" alt="" /><a href="index-hi.html">Lifedesk</a>
-        <nav><a href="index.html">English</a></nav>
-      </header>
-      <h1>Lifedesk</h1>
-      <p class="muted">घर के कामकाज का हिसाब, Android पर।</p>
-      <p>
-        Lifedesk हर उस चीज़ का ध्यान रखता है जिसकी कोई तारीख, रकम या रोज़ का नियम हो: पासपोर्ट और बीमा का रिन्यूअल,
-        बिल और EMI, घर के काम वालों की हाज़िरी और तनख्वाह, उधार दिए पैसे, जन्मदिन, और महीनों आगे की किसी भी तारीख का
-        अलार्म।
-      </p>
-      <ul>
-        <li>याद दिलाने के लिए असली अलार्म लगते हैं, जो बैटरी सेवर में भी काम करें, ऐसे बनाए गए हैं।</li>
-        <li>न अकाउंट, न विज्ञापन, न ट्रैकिंग। सब कुछ आपके फ़ोन पर रहता है।</li>
-        <li>हिन्दी और English में।</li>
-      </ul>
-      <p>
-        <a href="privacy-hi.html">गोपनीयता नीति</a> · <a href="terms-hi.html">उपयोग की शर्तें</a> ·
-        <a href="https://github.com/dasariprashant0/lifedesk/issues">मदद और सुझाव</a>
-      </p>
-      <footer>
-        Lifedesk MIT लाइसेंस के तहत ओपन सोर्स है।
-        <a href="https://github.com/dasariprashant0/lifedesk">सोर्स कोड</a> ·
-        <a href="privacy-hi.html">गोपनीयता</a> · <a href="terms-hi.html">शर्तें</a>
-      </footer>
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">घर के कामकाज का हिसाब · <b>Android</b></p>
+            <h1>कोई भी काम अब <em>छूटेगा</em> नहीं।</h1>
+            <p class="lede">
+              पासपोर्ट का रिन्यूअल, क्रेडिट कार्ड का बिल, बाई की तनख्वाह, अम्मा का जन्मदिन, छह महीने बाद की फ़्लाइट का
+              अलार्म। Lifedesk सब कुछ एक सूची में रखता है और देर होने से पहले याद दिलाता है।
+            </p>
+            <div class="ctas">
+              <span class="btn solid soon">Google Play <span class="tag">जल्द आ रहा है</span></span>
+              <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">प्रीव्यू APK आज़माएँ</a>
+            </div>
+            <ul class="facts">
+              <li>मुफ़्त</li>
+              <li>न अकाउंट</li>
+              <li>न विज्ञापन</li>
+              <li>हिन्दी और English</li>
+            </ul>
+          </div>
+          <div class="phones">
+            <div class="phone p1">
+              <img src="shots/01-today.webp" width="540" height="1104" alt="" decoding="async" />
+            </div>
+            <div class="phone p2">
+              <img src="shots/03-alarm-check.webp" width="540" height="1104" alt="" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div class="track">
+          <span>पासपोर्ट रिन्यूअल</span><span>1 तारीख को किराया</span><span>बाई की तनख्वाह</span
+          ><span>गाड़ी का बीमा</span><span>अम्मा का जन्मदिन</span><span>16 को SIP</span><span>बिजली का बिल</span
+          ><span>राहुल को ₹3,000 उधार</span><span>9 बजे विटामिन D</span><span>सुबह 6 बजे की फ़्लाइट</span
+          ><span>स्कूल फ़ीस</span><span>फ़्रिज की वारंटी</span><span>दिवाली</span><span>दूध का बिल</span
+          ><span>PUC रिन्यूअल</span><span>पासपोर्ट रिन्यूअल</span><span>1 तारीख को किराया</span
+          ><span>बाई की तनख्वाह</span><span>गाड़ी का बीमा</span><span>अम्मा का जन्मदिन</span><span>16 को SIP</span
+          ><span>बिजली का बिल</span><span>राहुल को ₹3,000 उधार</span><span>9 बजे विटामिन D</span
+          ><span>सुबह 6 बजे की फ़्लाइट</span><span>स्कूल फ़ीस</span><span>फ़्रिज की वारंटी</span><span>दिवाली</span
+          ><span>दूध का बिल</span><span>PUC रिन्यूअल</span>
+        </div>
+      </div>
+
+      <section class="feature" id="features">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">01 / जोड़ें</span>
+            <h2>सेकंडों में कुछ भी जोड़ें</h2>
+            <p>
+              60 से ज़्यादा तैयार टेम्पलेट में से चुनें, या जैसे बोलते हैं वैसे लिख दें: “बिजली का बिल 5 तारीख”, “कल सुबह 7 बजे”। हर
+              टेम्पलेट जानता है क्या पूछना है और कब याद दिलाना है।
+            </p>
+            <ul class="chips">
+              <li>तारीख और अलार्म</li>
+              <li>बिल और EMI</li>
+              <li>दस्तावेज़</li>
+              <li>गाड़ी</li>
+              <li>घर</li>
+              <li>घर के काम वाले</li>
+              <li>उधार लेन-देन</li>
+              <li>सेहत</li>
+              <li>टैक्स की तारीखें</li>
+            </ul>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img src="shots/07-add.webp" width="540" height="1104" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature flip">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">02 / याद</span>
+            <h2>याद जो सच में बजे</h2>
+            <p>
+              हर याद एक असली अलार्म की तरह लगती है, चाहे महीनों आगे की हो। हर चीज़ के लिए आवाज़ आप चुनें। अगर फ़ोन का बैटरी
+              सेवर उन्हें रोक रहा है, तो अलार्म जाँच बताती है और ठीक करने का तरीका दिखाती है।
+            </p>
+            <ul class="levels">
+              <li><b>चुपचाप</b><span>सूची में, बिना आवाज़</span></li>
+              <li><b>सूचना</b><span>आम नोटिफ़िकेशन</span></li>
+              <li><b>काम होने तक</b><span>हर 30 मिनट पर, जब तक आप टिक न करें</span></li>
+              <li><b>घंटी</b><span>पूरी स्क्रीन पर, अलार्म घड़ी की तरह</span></li>
+            </ul>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img
+                src="shots/03-alarm-check.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="wrap">
+          <div class="copy reveal">
+            <span class="num">03 / पैसा</span>
+            <h2>पैसों का हिसाब, बिना स्प्रेडशीट</h2>
+            <p>
+              इस महीने क्या बाकी है, क्या चुका और क्या देर से है, एक नज़र में। बाई की हाज़िरी लगाएँ और छुट्टी व एडवांस के बाद
+              तनख्वाह अपने आप निकलवाएँ। तनख्वाह को हिस्सों में बाँटें और देखें हर हिस्से में कितना बचा। उधार लेने वाले को WhatsApp
+              संदेश और UPI लिंक से याद दिलाएँ।
+            </p>
+          </div>
+          <div class="shot reveal">
+            <div class="phone">
+              <img
+                src="shots/04-bills-home-help.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="phone">
+              <img
+                src="shots/06-salary-plan.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="private" id="private">
+        <div class="wrap reveal">
+          <span class="num">04 / निजी</span>
+          <h2>आपका डेटा आपके फ़ोन पर</h2>
+          <p>
+            Lifedesk का कोई सर्वर नहीं है। आप जो लिखते हैं वह न अपलोड होता है, न ट्रैक होता है, न बिकता है, और कोड कोई भी
+            जाँच सकता है।
+          </p>
+          <div class="grid">
+            <div>
+              <b>न अकाउंट</b>
+              <p>ऐप खोलें और शुरू करें। न ईमेल, न फ़ोन नंबर।</p>
+            </div>
+            <div>
+              <b>न ट्रैकिंग</b>
+              <p>न एनालिटिक्स, न विज्ञापन, ऐप से कोई नेटवर्क कॉल नहीं।</p>
+            </div>
+            <div>
+              <b>आपका बैकअप</b>
+              <p>एक फ़ाइल जो आप रखते हैं, चाहें तो पासफ़्रेज़ से लॉक।</p>
+            </div>
+            <div>
+              <b>ओपन सोर्स</b>
+              <p>MIT लाइसेंस। <a href="https://github.com/dasariprashant0/lifedesk">कोड पढ़ें</a>।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <div class="wrap"><h2 class="reveal">हर स्क्रीन, लाइट और डार्क</h2></div>
+        <div class="strip">
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/01-today.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>आज: जो भी बाकी है, एक सूची में</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/02-today-dark.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>लाइट या डार्क, फ़ोन के हिसाब से</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/03-alarm-check.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>अलार्म जाँच</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/04-bills-home-help.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>बिल, घर के काम वाले और उधार</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/05-money-month.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>पूरा महीना एक नज़र में</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/06-salary-plan.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>तनख्वाह का प्लान</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img src="shots/07-add.webp" width="540" height="1104" alt="" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>60+ टेम्पलेट से जोड़ें</figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <img
+                src="shots/08-backup.webp"
+                width="540"
+                height="1104"
+                alt=""
+                loading="lazy"
+                decoding="async" />
+            </div>
+            <figcaption>बैकअप आपके हाथ में</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <h2>सवाल</h2>
+          <details>
+            <summary>क्या यह मुफ़्त है?</summary>
+            <p>हाँ। न विज्ञापन, न सब्सक्रिप्शन, न ऐप में खरीदारी।</p>
+          </details>
+          <details>
+            <summary>क्या यह Xiaomi, Vivo, iQOO, OnePlus या Samsung पर चलेगा?</summary>
+            <p>
+              हाँ। ये फ़ोन बैटरी बचाने के लिए याद रोक देते हैं, इसीलिए Lifedesk में अलार्म जाँच है। वह बताती है कौन सा स्विच बंद
+              है और आपको वहाँ ले जाती है।
+            </p>
+          </details>
+          <details>
+            <summary>फ़ोन बदलूँ तो?</summary>
+            <p>
+              अभी बैकअप लें दबाएँ, फ़ाइल Drive में रखें या खुद को WhatsApp करें, और नए फ़ोन पर रीस्टोर करें। सारे अलार्म फिर से
+              लग जाते हैं।
+            </p>
+          </details>
+          <details>
+            <summary>क्या यह मेरे SMS या बैंक खाते पढ़ता है?</summary>
+            <p>नहीं। Lifedesk सिर्फ़ वही जानता है जो आप जोड़ते हैं। यह सिर्फ़ सूचना और अलार्म की अनुमति माँगता है।</p>
+          </details>
+          <details>
+            <summary>क्या iPhone पर है?</summary>
+            <p>अभी नहीं। फ़िलहाल Lifedesk सिर्फ़ Android पर है।</p>
+          </details>
+          <details>
+            <summary>क्या यह सिर्फ़ भारत के लिए है?</summary>
+            <p>नहीं। यह हिन्दी और English, रुपये और UPI से शुरू होता है, और आप मुद्रा बदल सकते हैं।</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closer" id="get">
+        <div class="wrap">
+          <h2>सब कुछ दिमाग में रखना बंद करें।</h2>
+          <p>मुफ़्त, निजी, और समय पर बजने के लिए बना।</p>
+          <div class="ctas">
+            <span class="btn solid soon">Google Play <span class="tag">जल्द आ रहा है</span></span>
+            <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">प्रीव्यू APK आज़माएँ</a>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer class="site">
+      <div class="wrap">
+        <span>प्रशांत दसारी ने बनाया। MIT लाइसेंस के तहत ओपन सोर्स।</span>
+        <nav>
+          <a href="privacy-hi">गोपनीयता</a><a href="terms-hi">शर्तें</a
+          ><a href="https://github.com/dasariprashant0/lifedesk">सोर्स कोड</a
+          ><a href="https://github.com/dasariprashant0/lifedesk/issues">मदद</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((e) => e.classList.add('in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        els.forEach((e) => io.observe(e));
+      })();
+    </script>
   </body>
 </html>
