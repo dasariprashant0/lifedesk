@@ -34,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: v.name,
   slug: 'munshi',
   owner: process.env.EXPO_OWNER || 'dasariprashant0',
-  version: '1.0.0',
+  version: '1.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: v.scheme,
@@ -55,6 +55,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Alarm permissions, receivers, the ring service and activity come from packages/alarms'
     // AndroidManifest.xml through manifest merging (docs/architecture/alarms.md#permissions).
     permissions: [],
+    // The app never goes online (ADR 0003, ADR 0013), so release builds don't even ask for it:
+    // libraries declare INTERNET and old storage permissions that nothing here uses. Development builds
+    // keep INTERNET for the Metro connection.
+    blockedPermissions:
+      VARIANT === 'development'
+        ? []
+        : [
+            'android.permission.INTERNET',
+            'android.permission.READ_EXTERNAL_STORAGE',
+            'android.permission.WRITE_EXTERNAL_STORAGE',
+          ],
   },
   plugins: [
     'expo-router',

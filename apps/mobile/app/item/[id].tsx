@@ -187,7 +187,7 @@ export default function ItemDetail() {
           [
             ...kinds.map((kind) => ({
               text: t(`log.${kind}`),
-              onPress: () => void answer(db, ctx, logEntryFor(item, on, kind)),
+              onPress: () => void answer(db, ctx, logEntryFor(item, on, kind)).catch(() => undefined),
             })),
             { text: t('common.cancel'), style: 'cancel' as const },
           ],

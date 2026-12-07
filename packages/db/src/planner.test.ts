@@ -3,7 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 
 import { deleteItem, getItem, updateItem } from './items';
-import { answerOccurrence, handleFired, runPlanner } from './planner';
+import { answerOccurrence, handleFired, MAX_PLANNED_ALARMS, PlannerApplyError, runPlanner } from './planner';
 import { alerts, fireLog } from './schema';
 import { addFromTemplate, setup, START } from './test/fixtures';
 
@@ -169,6 +169,60 @@ describe('planner', () => {
     const diff = await runPlanner(db, alarms, { now: clock.now });
     expect(diff.book.length).toBeGreaterThan(300);
     expect(performance.now() - t).toBeLessThan(1000);
+  });
+});
+
+describe('the OS alarm cap', () => {
+  const manyItems = (
+    db: Parameters<typeof addFromTemplate>[0],
+    ctx: Parameters<typeof addFromTemplate>[1],
+  ) => {
+    for (let i = 0; i < 300; i++)
+      addFromTemplate(db, ctx, 'dates.birthday', { name: `P${i}`, date: '1990-12-20' });
+    for (let i = 0; i < 300; i++)
+      addFromTemplate(db, ctx, 'bills.credit_card', { card: `C${i}`, firstDue: '2026-12-12' });
+  };
+
+  it('books at most MAX_PLANNED_ALARMS, soonest first', async () => {
+    const { db, ctx, clock, alarms } = setup();
+    manyItems(db, ctx);
+    const diff = await runPlanner(db, alarms, { now: clock.now });
+    const booked = await alarms.list();
+    expect(booked).toHaveLength(MAX_PLANNED_ALARMS);
+    expect(diff.book).toHaveLength(MAX_PLANNED_ALARMS);
+    // The card alerts (7 and 11 Dec) come before the birthday alerts (20 Dec), so all 600 card alerts
+    // would not fit, and every booked one is no later than any skipped one.
+    const latest = booked
+      .map((a) => a.fireAt)
+      .sort()
+      .at(-1)!;
+    expect(latest <= '2026-12-11T03:30:00.000Z').toBe(true);
+  });
+
+  it('keeps booking the rest when the OS refuses one, and records only what was booked', async () => {
+    const { db, ctx, clock, alarms } = setup();
+    addFromTemplate(db, ctx, 'bills.credit_card', { card: 'A', firstDue: '2026-12-12' });
+    addFromTemplate(db, ctx, 'bills.credit_card', { card: 'B', firstDue: '2026-12-13' });
+    let calls = 0;
+    const flaky = {
+      ...alarms,
+      book: async (a: Parameters<typeof alarms.book>[0]) => {
+        if (calls++ === 0) throw new Error('Maximum limit of concurrent alarms 500 reached');
+        return alarms.book(a);
+      },
+    };
+    await expect(runPlanner(db, flaky, { now: clock.now })).rejects.toBeInstanceOf(PlannerApplyError);
+    expect(await alarms.list()).toHaveLength(3);
+    const recorded = db
+      .select()
+      .from(alerts)
+      .all()
+      .filter((a) => a.state === 'booked');
+    expect(recorded).toHaveLength(3);
+    // The next run books the one that failed.
+    const again = await runPlanner(db, alarms, { now: clock.now });
+    expect(again.book).toHaveLength(1);
+    expect(await alarms.list()).toHaveLength(4);
   });
 });
 

@@ -40,12 +40,16 @@ const alertText: NonNullable<PlannerOptions['text']> = (item, alert) => ({
   }),
 });
 
+/**
+ * Never rejects: a screen that just saved something must not get stuck on an alarm the OS refused. The
+ * failure goes to `lastAlarmError`, which the alarm check screen and Today's reliability card show.
+ */
 export function replan(db: Db): Promise<void> {
   const next = running.then(() => runPlanner(db, alarms, { now: Date.now(), text: alertText }));
   running = next.then(() => {
     lastAlarmError = null;
   }, fail('planner failed'));
-  return next.then(() => undefined);
+  return running.then(() => undefined);
 }
 
 /** Marks an occurrence done, paid, came and so on, then replans. */
@@ -75,7 +79,9 @@ export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
       await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents(), alertText);
   });
   running = next.catch(fail('alarm events failed'));
-  return next.then(() => replan(db));
+  // Replans even if applying events failed, and never rejects: callers fire and forget, and the failure
+  // is already on the alarm check screen.
+  return running.then(() => replan(db)).catch(() => undefined);
 }
 
 /** After travel, items set in the old home zone ring at the same wall-clock time in the new one. */

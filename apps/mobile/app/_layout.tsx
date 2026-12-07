@@ -57,7 +57,7 @@ export default function RootLayout() {
   // Replan on language change so notification text follows the app language.
   useEffect(() => {
     if (appDb instanceof Error) return;
-    const onChange = () => void replan(appDb.db);
+    const onChange = () => void replan(appDb.db).catch(() => undefined);
     i18n.on('languageChanged', onChange);
     return () => i18n.off('languageChanged', onChange);
   }, [appDb, i18n]);

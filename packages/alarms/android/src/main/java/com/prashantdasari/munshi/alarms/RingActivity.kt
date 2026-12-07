@@ -1,7 +1,6 @@
 package com.prashantdasari.munshi.alarms
 
 import android.app.Activity
-import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -34,17 +33,27 @@ class RingActivity : Activity() {
     setContentView(buildView())
   }
 
+  // singleInstance: a second Ring while this screen is up arrives here. Show the newer one, so Stop,
+  // Snooze and Done act on the alarm that is actually ringing.
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    val next = intent.getStringExtra("alarm")?.let { Alarm.fromJson(JSONObject(it)) } ?: return
+    setIntent(intent)
+    alarm = next
+    setContentView(buildView())
+  }
+
   private fun showOverLockScreen() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+      // Shown over the lock screen without dismissing it: on a phone with a PIN, dismissing would put the
+      // PIN pad over Stop, so the alarm couldn't be silenced without unlocking.
       setShowWhenLocked(true)
       setTurnScreenOn(true)
-      getSystemService(KeyguardManager::class.java)?.requestDismissKeyguard(this, null)
     } else {
       @Suppress("DEPRECATION")
       window.addFlags(
         WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-          WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
-          WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD,
+          WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON,
       )
     }
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

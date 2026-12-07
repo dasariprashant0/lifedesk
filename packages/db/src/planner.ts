@@ -64,10 +64,44 @@ function recordBooked(db: Db, booked: AlarmRequest[], cancelled: AlarmRequest[],
   });
 }
 
-/** Cancels first, then books, so a request code freed by a cancel can be reused safely. */
+/**
+ * Android holds at most 500 alarms per app and throws past that. The planner books at most this many,
+ * soonest first, leaving room for nag repeats, snoozes and the test ring. Later ones are booked by the
+ * next run (app open or the twice-daily watchdog) as earlier ones fire.
+ */
+export const MAX_PLANNED_ALARMS = 400;
+
+export class PlannerApplyError extends Error {
+  constructor(readonly failed: { key: string; error: unknown }[]) {
+    super(`${failed.length} alarm(s) could not be booked or cancelled: ${String(failed[0]?.error)}`);
+  }
+}
+
+/**
+ * Cancels first, then books, so a request code freed by a cancel can be reused safely. One refusal never
+ * stops the rest: every other alarm is still booked, and only what the OS accepted is recorded.
+ */
 async function apply(port: AlarmsPort, diff: AlarmDiff) {
-  for (const a of diff.cancel) await port.cancel(a.requestCode);
-  for (const a of diff.book) await port.book(a);
+  const failed: { key: string; error: unknown }[] = [];
+  const cancelled: AlarmRequest[] = [];
+  const booked: AlarmRequest[] = [];
+  for (const a of diff.cancel) {
+    try {
+      await port.cancel(a.requestCode);
+      cancelled.push(a);
+    } catch (error) {
+      failed.push({ key: a.key, error });
+    }
+  }
+  for (const a of diff.book) {
+    try {
+      await port.book(a);
+      booked.push(a);
+    } catch (error) {
+      failed.push({ key: a.key, error });
+    }
+  }
+  return { booked, cancelled, failed };
 }
 
 export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptions): Promise<AlarmDiff> {
@@ -83,7 +117,9 @@ export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptio
     .flatMap((item) =>
       planAlerts(item, { now: options.now, windowDays: options.windowDays, defaultAt: options.defaultAt }),
     )
-    .filter((a) => !answered.has(`${a.itemId}:${a.occurrenceOn}`));
+    .filter((a) => !answered.has(`${a.itemId}:${a.occurrenceOn}`))
+    .sort((a, b) => (a.fireAt < b.fireAt ? -1 : a.fireAt > b.fireAt ? 1 : 0))
+    .slice(0, MAX_PLANNED_ALARMS);
   const booked = await port.list();
   const requests = toRequests(planned, (a) => text(byId.get(a.itemId)!, a), booked);
   const diff = diffAlarms(requests, booked, liveIds);
@@ -92,14 +128,15 @@ export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptio
   diff.cancel.push(...diff.keep.filter(isAnswered));
   diff.keep = diff.keep.filter((a) => !isAnswered(a));
 
-  await apply(port, diff);
-  recordBooked(db, diff.book, diff.cancel, at, reason);
+  const applied = await apply(port, diff);
+  recordBooked(db, applied.booked, applied.cancelled, at, reason);
 
   // next_due_on is derived on each device, so it is written without an HLC bump or change log entry.
   for (const item of live) {
     const next = nextOpenOccurrence(item, instantToLocal(options.now, item.schedule.tz).date, answered);
     if (next !== item.nextDueOn) db.update(items).set({ nextDueOn: next }).where(eq(items.id, item.id)).run();
   }
+  if (applied.failed.length) throw new PlannerApplyError(applied.failed);
   return diff;
 }
 

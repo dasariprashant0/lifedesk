@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-07
+
+### Added
+- Templates for the phone's country: India-only templates show only on phones set to India, plus 58 templates for 25 other countries (ADR 0020).
+- Fresh installs start in the phone's currency and number format.
+
+### Fixed
+- The planner books at most 400 alarms, soonest first, so a long list never hits Android's 500-alarm limit; an alarm the OS refuses no longer stops the rest from being booked.
+- The ring screen no longer brings up the PIN pad on a locked phone, so Stop works without unlocking.
+- A second Ring while the ring screen is open now shows the newer alarm, so its buttons act on the right one.
+- Backup and history files stay readable until the app you shared them to has finished copying.
+- Saving, answering and changing language can't get stuck on an alarm the OS refused; the error shows on Alarm check.
+- The boot and time-change receiver ignores broadcasts that aren't from the system.
+
+### Changed
+- Release builds no longer request the internet or storage permissions. The app never goes online.
+- Sample data and copy are neutral, not tied to one country.
+
 ## [1.0.0] - 2026-12-06
 
 First public release candidate. Everything below under 1.0.0 is what ships.

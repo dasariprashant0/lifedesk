@@ -11,10 +11,23 @@ import android.content.Intent
  */
 class RebookReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
+    // Exported for the system broadcasts below; anything else sent straight to this receiver is ignored.
+    if (intent.action !in ACTIONS) return
     rebookAll(context, System.currentTimeMillis())
   }
 
   companion object {
+    private val ACTIONS = setOf(
+      Intent.ACTION_BOOT_COMPLETED,
+      Intent.ACTION_LOCKED_BOOT_COMPLETED,
+      Intent.ACTION_MY_PACKAGE_REPLACED,
+      Intent.ACTION_TIME_CHANGED,
+      Intent.ACTION_TIMEZONE_CHANGED,
+      "android.intent.action.QUICKBOOT_POWERON",
+      "com.htc.intent.action.QUICKBOOT_POWERON",
+      "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED",
+    )
+
     private const val LATE_GRACE_MS = 15 * 60 * 1000L
     private const val LATE_DELAY_MS = 5 * 1000L
 

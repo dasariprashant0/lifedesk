@@ -57,6 +57,8 @@
     "banner_other": "{{count}} switches are off. Alarms may not ring."
   },
   "backup": {
+    "shareTitle": "Lifedesk backup",
+    "csvTitle": "Lifedesk history",
     "title": "Backup and restore",
     "linkHelp": "Save everything to a file, or restore on a new phone.",
     "intro": "A backup is one file with everything you added. Save it to Files, Google Drive or WhatsApp to yourself. Restoring on a new phone sets every alarm again.",
