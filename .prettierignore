@@ -11,3 +11,5 @@ packages/db/src/migrations.generated.ts
 site/public/index.html
 site/public/index-hi.html
 site/public/*.md
+site/concepts/
+site/public/concepts/
