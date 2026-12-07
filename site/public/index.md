@@ -3,108 +3,129 @@ url: https://lifedesk.prashantdasari.com/
 lang: en
 ---
 
-# Lifedesk: a household ledger that rings on time
+# Lifedesk: a ledger that rings
 
-> Renewals, bills, household staff and alarms months ahead, in one list that reminds you before it’s late. Android. No account, no ads, your data stays on your phone.
+> Renewals, bills, loans, staff pay, birthdays, medicine and alarms months ahead, in one list on your Android phone. Free, open source, no account, no server.
 
-**Nothing due *slips* past you.**
+Android Free MIT licence No account
 
-Rent on the 1st. The nanny’s pay. Maya’s birthday. An alarm for a flight six months away. Write it down once; Lifedesk rings before it’s late.
+# A ledger that rings.
 
-- [Download the preview APK](https://github.com/dasariprashant0/lifedesk/releases)
-- On Google Play soon
-- Free · No account · No ads · Open source · Any currency
+Renewals, bills, loans, staff pay, birthdays, medicine and alarms booked months ahead. One list on your phone. It rings before anything is late.
 
-## Today
+[Download the preview APK](https://github.com/dasariprashant0/lifedesk/releases) Google Play after two weeks of closed testing.
 
-- 2 days ago: Loan to Sam, 300.00
-- Yesterday: Credit card bill, 1,845.00
-- Today · 09:00: Vitamin D
-- In 2 days: Rent, 2,500.00
-- In 5 days: Electricity, 184.00
+- 001 Maya’s birthday 8 Dec Notify
+- 029 Electricity 184.00 The 5th Notify
+- 097 Car insurance renews 14 Mar Nag
+- 189 Alarm: flight, 05:30 14 Jun Ring
+- 258 Passport expires 22 Aug Notify
 
-Still due: 4,529.00 · Owed to you: 300.00
+Sample list. Days counted from today.
 
-## Write it the way you’d say it.
+## Empty the drawer.
 
-No forms to fill first. Type one line and Lifedesk works out what it is, when it’s due and how to remind you.
+The passport that runs out in August. The bill due on the 5th. Maya’s birthday, the nanny’s pay, a tablet at nine. Each becomes one line, sorted by when.
 
-Examples:
+Tick a line when it’s done and it is struck through, like a pencil through a ledger. The sum at the bottom works itself out.
 
-- "electricity bill on the 5th": What: Electricity bill; When: Every month on the 5th; Reminds: 3 days before, then the day before
-- "alarm tomorrow at 7am": What: Alarm; When: Tomorrow, 07:00; Reminds: Rings like an alarm clock
-- "car insurance renews 14 March": What: Car insurance; When: 14 March, every year; Reminds: 30, 7 and 1 day before
-- "Maya’s birthday 8 December": What: Birthday · Maya; When: Every 8 December; Reminds: The evening before, and that morning
-- "vitamin D tablet daily at 9am": What: Medicine · Vitamin D; When: Daily, 09:00; Reminds: Every 15 minutes until you tick it
+Fig. 1 What’s in the drawer
 
-Or start from over 50 templates for dates and alarms, bills and loans, documents, vehicles, home, household staff, money lent and borrowed, health, tax dates.
+- 05 Electricity Monthly 184.00
+- 08 Maya’s birthday Every year
+- 12 Car loan Monthly 420.00
+- Daily Vitamin D tablet 09:00 · nags until ticked
+- 28 Ana’s pay Nanny · after 2 days off 2,400.00
+- 30 Sam owes you Lent in October +300.00
+- 14 Mar Car insurance renews Every year · Nag
+- 14 Jun Alarm: flight, 05:30 Once · Ring
+- 22 Aug Passport expires Notify
 
-## You choose how loud.
+Still due in December 3,004.00 Owed to you 300.00
 
-Every reminder is booked as a real alarm with Android, months ahead if you like. Many phones silence apps to save battery; the Alarm check shows which setting is off and takes you to it.
+## Type it the way you would say it.
 
-- **Quiet**: On the list. No sound.
-- **Notify**: A normal notification.
-- **Nag until done**: Again every 30 minutes until you tick it off.
-- **Ring**: Full screen over the lock screen, like an alarm clock.
+One line fills the form: what it is, when, how often. It works offline, on the phone. Or start from over 50 templates, plus local ones for your country, like tax returns and vehicle inspections.
 
-## The nanny’s pay, worked out.
+electricity bill on the 5th
+- What: Electricity bill
+- When: The 5th
+- Repeats: Every month
 
-Mark a day off when it happens. At the end of the month Lifedesk takes off the days missed and any advance, so you pay the right amount.
+## Four volumes. You pick per item.
 
-| Monthly pay | 3,100.00 |
-| --- | ---: |
-| Days off: 2 | −200.00 |
-| Advance taken | −500.00 |
-| **To pay** | **2,400.00** |
+Every reminder is booked with Android as a real exact alarm, months ahead if you like. A birthday can whisper. A renewal can nag. A 05:30 flight should ring.
 
-The same tab splits your own income into a plan, shows what’s due this month, and sends a friendly reminder to anyone who owes you.
+- 1 Quiet On the list. No sound.
+- 2 Notify A normal notification.
+- 3 Nag Again every 30 minutes until you tick it.
+- 4 Ring Full screen over the lock screen, like an alarm clock.
 
-## There is no server
+Fig. 2 05:30, flight day
 
-- Account needed: None
-- Data sent from the app: 0 bytes
+### Phones like to silence apps to save battery.
+
+The Alarm check screen says which setting is in the way and opens it for you. You can test a ring in ten seconds, with the phone locked.
+
+- Notifications **OK**
+- Alarms and reminders **OK**
+- Full-screen alarm **OK**
+- Battery: no restrictions **Fix**
+
+Fig. 3 Alarm check, in the app
+
+## The sum, worked out.
+
+Mark a day off when it happens. At month end Lifedesk takes off the days missed and any advance, so Ana gets the right amount and nobody argues over a calculator.
+
+Tap a day to mark it off. ANA · DECEMBER PAY 2,400.00 28TH
+
+Fig. 4 The envelope, filled from the sum
+
+December Ana, nanny
+- Monthly pay: 3,100.00
+- Days off × 2: 200.00
+- Advance taken: 500.00
+- To pay: 2,400.00
+
+### Split your income into a plan.
+
+See what is due this month, set aside the rest, and send a polite reminder to whoever owes you. Any currency. **3,200.00**Home **2,400.00**Staff **1,800.00**Savings **1,600.00**The rest
+
+## There is no server.
+- Accounts: 0
+- Servers: 0
 - Ads: 0
-- Trackers and analytics: 0
-- **What we know about you: Nothing**
+- Analytics: 0
 
-Everything lives on your phone. Back up to a file you keep, locked with a passphrase if you like. [Read the code](https://github.com/dasariprashant0/lifedesk).
+Fig. 5 A backup, locked with a passphrase
 
-## Questions
+Your list lives on your phone and nowhere else. A backup is a file you keep, locked with a passphrase if you want. Moving phones? Restore the file and your alarms come with it. The code is MIT-licensed and public, so you don’t have to take our word for any of this.
 
-### Is it free?
+[Read the source](https://github.com/dasariprashant0/lifedesk) [Privacy policy](https://lifedesk.prashantdasari.com/privacy)
 
-Yes. No ads, no subscription, no in-app purchases.
+## Notes.
 
-### Will reminders work on my phone?
+### Why a download, not Google Play?
 
-Many phones stop apps in the background to save battery, which is why Lifedesk has an Alarm check. It shows which setting is off and takes you straight to it.
+Google asks new apps for two weeks of closed testing before listing. Until then, a preview APK is on GitHub releases.
 
-### What if I change phones?
+### What does it cost?
 
-Tap Back up now, save the file somewhere you keep, and restore it on the new phone. Every alarm is booked again.
+Nothing. No ads, no subscription, no account. It is open source under the MIT licence.
 
-### Which currencies does it use?
+### Will the reminders actually fire?
 
-Pick yours in settings. Amounts are kept exactly, to the smallest unit, never rounded.
+They are booked as exact alarms. If a phone setting blocks them, Alarm check says which one.
 
-### Does it read my messages or bank accounts?
+### Which currency?
 
-No. Lifedesk only knows what you add. It asks for notification and alarm permissions, nothing else.
+Any. Amounts are shown in the currency you pick.
 
-### Why is it a download and not on Google Play yet?
+### Languages and phones?
 
-Google requires two weeks of closed testing before a new app can be listed. The preview APK on GitHub is a test build of the same app; it installs as “Lifedesk (Preview)”, separately from the Play version.
+English and Hindi. Android only for now.
 
-### Is there an iPhone version?
+## Write it once. Forget it until it rings.
 
-Not yet. Lifedesk is Android only for now.
-
-## Links
-
-- [Privacy](https://lifedesk.prashantdasari.com/privacy)
-- [Terms](https://lifedesk.prashantdasari.com/terms)
-- [Source code](https://github.com/dasariprashant0/lifedesk)
-- [Help](https://github.com/dasariprashant0/lifedesk/issues)
-
-Write it once. Forget it until it rings.
+[Download the preview APK](https://github.com/dasariprashant0/lifedesk/releases) Android · Free · From GitHub releases

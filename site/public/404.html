@@ -5,34 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found · Lifedesk</title>
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FAFAF5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16120E" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Mono:wght@700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" />
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&family=Noto+Sans+Devanagari:wght@400;500&display=swap" />
     <link rel="stylesheet" href="/landing.css" />
   </head>
   <body>
-    <header class="bar">
-      <div class="wrap">
-        <a class="brand" href="/"><img src="/icon.png" alt="" width="28" height="28" />Lifedesk</a>
+    <header class="mast">
+      <div class="mast__in">
+        <a class="mark" href="/" aria-label="Lifedesk, home"
+          ><img src="/icon.png" alt="" width="24" height="24" /><span>Lifedesk</span></a
+        >
       </div>
     </header>
-    <main>
-      <section class="hero ruled nf">
-        <div class="wrap">
-          <p class="label">404</p>
-          <h1>Not in the <em>ledger</em>.</h1>
-          <p class="lede">This page doesn’t exist, or it moved. Everything Lifedesk has is one click away.</p>
-          <p class="lede" lang="hi">यह पृष्ठ नहीं मिला। शायद इसका पता बदल गया है।</p>
-          <ul class="nf-links">
-            <li><a href="/">Home</a> · <a href="/index-hi" lang="hi">मुखपृष्ठ</a></li>
-            <li><a href="/privacy">Privacy</a> · <a href="/privacy-hi" lang="hi">निजता</a></li>
-            <li><a href="/terms">Terms</a> · <a href="/terms-hi" lang="hi">शर्तें</a></li>
-          </ul>
-        </div>
-      </section>
+    <main class="grid nf">
+      <p class="nf__code c-full" aria-hidden="true">404</p>
+      <h1 class="mono-hd h2 c-full">Not in the ledger<span class="dot">.</span></h1>
+      <p class="body c-side">This page doesn’t exist, or it moved.</p>
+      <p class="body c-side" lang="hi">यह पृष्ठ नहीं मिला। शायद इसका पता बदल गया है।</p>
+      <ul class="nf-links c-side">
+        <li><a href="/">Home</a> · <a href="/index-hi" lang="hi">मुखपृष्ठ</a></li>
+        <li><a href="/privacy">Privacy</a> · <a href="/privacy-hi" lang="hi">निजता</a></li>
+        <li><a href="/terms">Terms</a> · <a href="/terms-hi" lang="hi">शर्तें</a></li>
+      </ul>
     </main>
   </body>
 </html>

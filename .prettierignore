@@ -13,3 +13,4 @@ site/public/index-hi.html
 site/public/*.md
 site/concepts/
 site/public/concepts/
+site/src/landing.html
