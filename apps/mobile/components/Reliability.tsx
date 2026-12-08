@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { AUTOSTART_OS, HEALTH_CHECKS, type AlarmHealth } from '@/hooks/useAlarmHealth';
+import { AUTOSTART_OS, HEALTH_CHECKS, LOCK_SCREEN_OS, type AlarmHealth } from '@/hooks/useAlarmHealth';
 import { nativeAlarms } from '@/services/alarms';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
@@ -27,6 +27,14 @@ export function PermissionList({ health }: { health: AlarmHealth }) {
           meta={t('alarmCheck.autostartHelp')}
           trailing={t('alarmCheck.open')}
           onPress={() => void nativeAlarms?.openSettings('autostart')}
+        />
+      ) : null}
+      {oem && LOCK_SCREEN_OS.has(oem.os) ? (
+        <Row
+          title={t('alarmCheck.perm.lockScreen')}
+          meta={t('alarmCheck.lockScreenHelp')}
+          trailing={t('alarmCheck.open')}
+          onPress={() => void nativeAlarms?.openSettings('lockScreen')}
         />
       ) : null}
     </View>

@@ -1,6 +1,8 @@
 package com.prashantdasari.munshi.alarms
 
 import android.annotation.SuppressLint
+import android.app.AppOpsManager
+import android.os.Process
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -39,6 +41,44 @@ object Oem {
     ComponentName("com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity"),
     ComponentName("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
   ).map { Intent().setComponent(it) }
+
+  /**
+   * Xiaomi (MIUI, HyperOS) adds its own switches, "Show on lock screen" and "Display pop-up windows while
+   * running in the background", that are off for apps installed outside its store. With them off the
+   * alarm screen never appears; only the notification does. Other phones have no such switch.
+   */
+  fun canShowOnLockScreen(context: Context): Boolean {
+    if (!isXiaomi()) return true
+    return miuiOpAllowed(context, OP_SHOW_WHEN_LOCKED) && miuiOpAllowed(context, OP_BACKGROUND_START)
+  }
+
+  /** The app's "Other permissions" page on Xiaomi and Vivo, where the lock screen and pop-up switches live. */
+  fun lockScreenIntents(pkg: String): List<Intent> = listOf(
+    Intent("miui.intent.action.APP_PERM_EDITOR")
+      .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.PermissionsEditorActivity")
+      .putExtra("extra_pkgname", pkg),
+    Intent("miui.intent.action.APP_PERM_EDITOR")
+      .setClassName("com.miui.securitycenter", "com.miui.permcenter.permissions.AppPermissionsEditorActivity")
+      .putExtra("extra_pkgname", pkg),
+    Intent().setClassName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.SoftPermissionDetailActivity")
+      .putExtra("packagename", pkg),
+    Intent().setClassName("com.iqoo.secure", "com.iqoo.secure.safeguard.SoftPermissionDetailActivity")
+      .putExtra("packagename", pkg),
+  )
+
+  private fun isXiaomi() = prop("ro.miui.ui.version.name").isNotEmpty() || prop("ro.mi.os.version.name").isNotEmpty()
+
+  private const val OP_SHOW_WHEN_LOCKED = 10020
+  private const val OP_BACKGROUND_START = 10021
+
+  /** MIUI's private app ops. If the check itself fails, assume allowed rather than nag about a switch we can't read. */
+  private fun miuiOpAllowed(context: Context, op: Int): Boolean = try {
+    val ops = context.getSystemService(AppOpsManager::class.java)
+    val m = AppOpsManager::class.java.getMethod("checkOpNoThrow", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType, String::class.java)
+    (m.invoke(ops, op, Process.myUid(), context.packageName) as Int) == AppOpsManager.MODE_ALLOWED
+  } catch (_: Exception) {
+    true
+  }
 
   fun firstResolvable(context: Context, intents: List<Intent>): Intent? =
     intents.firstOrNull { it.resolveActivity(context.packageManager) != null }

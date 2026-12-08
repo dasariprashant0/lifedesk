@@ -54,6 +54,8 @@ function fakeNative() {
       exactAlarm: true,
       fullScreenIntent: true,
       batteryUnrestricted: false,
+      lockScreen: true,
+      alarmVolume: true,
       dndAccess: false,
       ringChannelEnabled: true,
       notifyChannelEnabled: true,

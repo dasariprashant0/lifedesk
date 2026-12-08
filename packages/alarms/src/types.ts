@@ -32,10 +32,22 @@ export type PermissionState = {
   ringChannelEnabled: boolean;
   notifyChannelEnabled: boolean;
   nagChannelEnabled: boolean;
+  /** Xiaomi's own "Show on lock screen" and background pop-up switches; always true on other phones. */
+  lockScreen: boolean;
+  /** The alarm volume is above zero. A ring raises it from zero, but the user should know. */
+  alarmVolume: boolean;
 };
 
 export type PermissionKind =
-  'notifications' | 'ringChannel' | 'exactAlarm' | 'fullScreenIntent' | 'battery' | 'dnd' | 'autostart';
+  | 'notifications'
+  | 'ringChannel'
+  | 'exactAlarm'
+  | 'fullScreenIntent'
+  | 'battery'
+  | 'dnd'
+  | 'autostart'
+  | 'lockScreen'
+  | 'alarmVolume';
 
 export type OemProfile = {
   manufacturer: string;

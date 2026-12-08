@@ -20,6 +20,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - The boot and time-change receiver ignores broadcasts that aren't from the system.
 - After a time zone change, booked alarms move to the same local time in the new zone straight away, instead of ringing at the old home time until the app is next opened.
 - Filter chips and the plan link have a 48dp touch area.
+- A Ring no longer goes silent (vibration only) when the phone hands back an alarm tone the app can't open: it falls back to the system tone, then a tone bundled with the app. A ring with the alarm volume at zero raises it for the ring and puts it back after.
+- The alarm screen is posted on its own high-importance channel instead of a silenced one, which some phones treated as low priority and showed no alarm screen for.
+- Reminder health checks Xiaomi's "Show on lock screen" and background pop-up switches, links Vivo and iQOO to theirs, and flags an alarm volume of zero.
 
 ### Performance
 - The Things list renders lazily, so hundreds of items scroll smoothly on low-end phones.
