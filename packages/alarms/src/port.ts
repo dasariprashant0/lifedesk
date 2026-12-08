@@ -26,6 +26,7 @@ export function fromNative(a: NativeAlarm): AlarmRequest {
     title: a.title,
     body: a.body,
     itemId: a.itemId,
+    ...(a.tz ? { tz: a.tz } : {}),
   };
 }
 

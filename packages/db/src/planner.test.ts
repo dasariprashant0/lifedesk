@@ -2,7 +2,7 @@ import { requestCodeFor } from '@munshi/core';
 import { asc, eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 
-import { deleteItem, getItem, updateItem } from './items';
+import { deleteItem, getItem, moveTimeZone, updateItem } from './items';
 import { answerOccurrence, handleFired, MAX_PLANNED_ALARMS, PlannerApplyError, runPlanner } from './planner';
 import { alerts, fireLog } from './schema';
 import { addFromTemplate, setup, START } from './test/fixtures';
@@ -313,5 +313,23 @@ describe('nag chaining', () => {
     expect(
       await handleFired(db, alarms, { key: `${rent.id}:2026-12-05:1`, firedAt: START }, START),
     ).toBeUndefined();
+  });
+});
+
+describe('time zone on booked alarms', () => {
+  it("books each alarm with its item's zone, and replaces it when the item follows the phone abroad", async () => {
+    const { db, ctx, clock, alarms } = setup();
+    const card = addFromTemplate(db, ctx, 'bills.credit_card', { card: 'A', firstDue: '2026-12-12' });
+    await runPlanner(db, alarms, { now: clock.now });
+    expect((await alarms.list()).map((a) => a.tz)).toEqual([card.schedule.tz, card.schedule.tz]);
+
+    moveTimeZone(db, ctx, card.schedule.tz, 'Europe/London');
+    const diff = await runPlanner(db, alarms, { now: clock.now });
+    expect(diff.book.map((a) => a.tz)).toEqual(['Europe/London', 'Europe/London']);
+    // Same wall-clock time (9 am) in the new zone.
+    expect(diff.book.map((a) => a.fireAt).sort()).toEqual([
+      '2026-12-07T09:00:00.000Z',
+      '2026-12-11T09:00:00.000Z',
+    ]);
   });
 });

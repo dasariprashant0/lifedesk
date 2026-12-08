@@ -121,7 +121,10 @@ export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptio
     .sort((a, b) => (a.fireAt < b.fireAt ? -1 : a.fireAt > b.fireAt ? 1 : 0))
     .slice(0, MAX_PLANNED_ALARMS);
   const booked = await port.list();
-  const requests = toRequests(planned, (a) => text(byId.get(a.itemId)!, a), booked);
+  const requests = toRequests(planned, (a) => text(byId.get(a.itemId)!, a), booked).map((r) => ({
+    ...r,
+    tz: byId.get(r.itemId)!.schedule.tz,
+  }));
   const diff = diffAlarms(requests, booked, liveIds);
   // A nag chain kept for a live item still stops once its occurrence is answered.
   const isAnswered = (a: AlarmRequest) => answered.has(`${a.itemId}:${parseAlertKey(a.key).occurrenceOn}`);
@@ -206,6 +209,7 @@ export async function handleFired(
     title: words.title,
     body: words.body,
     itemId,
+    tz: item.schedule.tz,
   };
   await port.book(request);
   recordBooked(db, [request], [], at, 'planner');

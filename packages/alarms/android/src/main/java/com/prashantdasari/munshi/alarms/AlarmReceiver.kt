@@ -62,6 +62,8 @@ class AlarmReceiver : BroadcastReceiver() {
         fireAt = "",
         fireAtMs = now + SNOOZE_MINUTES * 60_000L,
         level = Alarm.LEVEL_RING,
+        // A snooze is "10 minutes from now", not a wall-clock time, so a zone change must not move it.
+        tz = null,
       )
       store.put(again)
       Scheduler.schedule(context, again)

@@ -12,6 +12,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.functions.Queues
 import android.view.WindowManager
+import java.util.TimeZone
 
 /** JS surface of @munshi/alarms. Spec: docs/architecture/alarms.md. Screens never call this directly. */
 class MunshiAlarmsModule : Module() {
@@ -37,7 +38,10 @@ class MunshiAlarmsModule : Module() {
       // Book with the OS first: if it refuses (the 500-alarm cap), nothing is stored and the planner
       // sees the alarm as missing instead of booked.
       val mode = Scheduler.schedule(context, a)
-      AlarmStore(context).put(a)
+      AlarmStore(context).apply {
+        put(a)
+        deviceZone = TimeZone.getDefault().id
+      }
       mode
     }
 
