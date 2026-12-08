@@ -6,7 +6,7 @@ import { deviceKv, insertRow, migrate, schema, type Db, type WriteContext } from
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { getRandomBytes } from 'expo-crypto';
-import { openDatabaseSync } from 'expo-sqlite';
+import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { createContext, useContext } from 'react';
 
 export type AppDb = { db: Db; ctx: WriteContext };
@@ -25,8 +25,20 @@ export function setKv(db: Db, key: string, value: unknown) {
 }
 
 /** Opens and migrates the database, and creates this device's space, owner and clock on first run. */
+export const DB_NAME = 'munshi.db';
+
 export function openAppDb(): AppDb {
-  const sqlite = openDatabaseSync('munshi.db', { enableChangeListener: true });
+  const sqlite = openDatabaseSync(DB_NAME, { enableChangeListener: true });
+  try {
+    return setUp(sqlite);
+  } catch (e) {
+    // Closed so the recovery screen can copy or move the file and open a new one.
+    sqlite.closeSync();
+    throw e;
+  }
+}
+
+function setUp(sqlite: SQLiteDatabase): AppDb {
   sqlite.execSync('PRAGMA journal_mode = WAL;');
   const db = drizzle(sqlite, { schema }) as unknown as Db;
   migrate(db);

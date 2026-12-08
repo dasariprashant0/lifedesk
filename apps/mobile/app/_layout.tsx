@@ -8,12 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
+import { DbRecovery } from '@/components/DbRecovery';
 import { DbContext, getKv, openAppDb, type AppDb } from '@/db';
 import { applySettings, deviceCurrency } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { startWatchdog } from '@/services/watchdog';
 import { getSettings, setSetting } from '@munshi/db';
-import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
+import { ThemeProvider, themeForScheme } from '@munshi/ui';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -37,7 +38,7 @@ export default function RootLayout() {
   const { i18n } = useTranslation();
   const theme = themeForScheme(scheme);
   // Opening and migrating is synchronous, so the splash only stays up for this first render.
-  const [appDb] = useState(open);
+  const [appDb, setAppDb] = useState(open);
 
   useEffect(() => {
     SplashScreen.hideAsync();
@@ -66,9 +67,7 @@ export default function RootLayout() {
     <ThemeProvider theme={theme.name} script={i18n.language === 'hi' ? 'devanagari' : 'latin'}>
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
       {appDb instanceof Error ? (
-        <Text style={{ padding: theme.values.s5, marginTop: theme.values.s9 }} color="danger">
-          {appDb.message}
-        </Text>
+        <DbRecovery error={appDb} onRetry={() => setAppDb(open())} />
       ) : (
         <DbContext.Provider value={appDb}>
           <AppLockGate>
