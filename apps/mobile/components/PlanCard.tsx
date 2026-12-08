@@ -1,7 +1,7 @@
 import type { Month } from '@munshi/db';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { useBudgetMonth } from '@/hooks/useBudgetMonth';
 import { date, rupees } from '@/lib/format';
@@ -41,9 +41,11 @@ export function PlanCard({ month }: { month: Month }) {
         <Text variant="label" accessibilityRole="header">
           {t('plan.title')}
         </Text>
-        <Text variant="small" color="muted" onPress={() => router.push('/plan')} accessibilityRole="button">
-          {t('plan.edit')}
-        </Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/plan')} hitSlop={12}>
+          <Text variant="small" color="muted">
+            {t('plan.edit')}
+          </Text>
+        </Pressable>
       </View>
       <Row
         title={t('plan.income')}

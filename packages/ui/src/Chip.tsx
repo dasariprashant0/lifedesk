@@ -16,6 +16,8 @@ export function Chip({ label, selected = false, onPress }: Props) {
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
       onPress={onPress}
+      // 36dp to look compact; the touch area reaches the 48dp Android asks for.
+      hitSlop={{ top: 6, bottom: 6 }}
       style={{
         minHeight: v['control-sm'],
         paddingHorizontal: v.s3,

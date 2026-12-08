@@ -9,6 +9,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - Templates for the phone's country: India-only templates show only on phones set to India, plus 58 templates for 25 other countries (ADR 0020).
 - Fresh installs start in the phone's currency and number format.
+- If the app's data file can't be opened, a recovery screen offers Try again, Save a copy of the file, and Start fresh (the old file is kept, not deleted), in English and Hindi.
 
 ### Fixed
 - The planner books at most 400 alarms, soonest first, so a long list never hits Android's 500-alarm limit; an alarm the OS refuses no longer stops the rest from being booked.
@@ -17,6 +18,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Backup and history files stay readable until the app you shared them to has finished copying.
 - Saving, answering and changing language can't get stuck on an alarm the OS refused; the error shows on Alarm check.
 - The boot and time-change receiver ignores broadcasts that aren't from the system.
+- After a time zone change, booked alarms move to the same local time in the new zone straight away, instead of ringing at the old home time until the app is next opened.
+- Filter chips and the plan link have a 48dp touch area.
+
+### Performance
+- The Things list renders lazily, so hundreds of items scroll smoothly on low-end phones.
 
 ### Changed
 - Release builds no longer request the internet or storage permissions. The app never goes online.
