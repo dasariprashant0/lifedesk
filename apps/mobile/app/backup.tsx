@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
-import { useDb } from '@/db';
+import { getKv, useDb } from '@/db';
 import { date } from '@/lib/format';
 import {
   deleteEverything,
@@ -24,6 +24,8 @@ export default function BackupScreen() {
   const { t: tc } = useTranslation();
   const theme = useTheme();
   const appDb = useDb();
+  // Opened from the welcome screen: after a restore, carry on to the permissions step.
+  const [firstRun] = useState(() => !getKv(appDb.db, 'onboarded'));
   const [status, setStatus] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState(snapshotDate);
   const [lockOn, setLockOn] = useState(false);
@@ -54,7 +56,7 @@ export default function BackupScreen() {
       await shareBackup(appDb, lockOn ? pass : undefined);
       setStatus(t(lockOn ? 'backup.lock.shared' : 'backup.shared'));
     } catch (e) {
-      setStatus(String(e));
+      setStatus(t('backup.error.shareFailed', { detail: e instanceof Error ? e.message : String(e) }));
     } finally {
       setBusy(false);
     }
@@ -101,7 +103,7 @@ export default function BackupScreen() {
             void picked.restore().then(
               (n) => {
                 setStatus(t('backup.restored', { count: n }));
-                router.replace('/');
+                router.replace(firstRun ? { pathname: '/onboarding', params: { step: 'reliability' } } : '/');
               },
               // The restore runs in one transaction, so a bad file leaves the phone's data as it was;
               // if only the alarms failed, the data is in and the alarm check shows why.
@@ -185,7 +187,13 @@ export default function BackupScreen() {
         <Button
           variant="ghost"
           label={t('backup.csv')}
-          onPress={() => void shareCsv(appDb).catch((e: unknown) => setStatus(String(e)))}
+          onPress={() =>
+            void shareCsv(appDb).catch((e: unknown) =>
+              setStatus(
+                t('backup.error.shareFailed', { detail: e instanceof Error ? e.message : String(e) }),
+              ),
+            )
+          }
         />
         {status ? <Text variant="small">{status}</Text> : null}
       </View>

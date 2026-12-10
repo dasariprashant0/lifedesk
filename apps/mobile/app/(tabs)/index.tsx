@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -29,10 +29,9 @@ export default function TodayScreen() {
   const now = useNow();
   const today = instantToLocal(now, deviceTimeZone()).date;
 
-  const [month] = useState(() => {
-    const d = new Date();
-    return { year: d.getFullYear(), month: d.getMonth() + 1 };
-  });
+  // Follows the clock, so the money line moves to the new month even if the app stays open.
+  const [year, monthNo] = today.split('-').map(Number) as [number, number];
+  const month = useMemo(() => ({ year, month: monthNo }), [year, monthNo]);
   const money = useMoneyMonth(month).data;
   const budget = useBudgetMonth(month).data;
   const moneyLine = [

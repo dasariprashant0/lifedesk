@@ -117,7 +117,7 @@
     "youPay": "You pay {{amount}}",
     "youGet": "You get {{amount}}",
     "alarmFailedTitle": "Alarm not set",
-    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check.",
+    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You, then Reminder health.",
     "saveFailed": "Couldn't save",
     "passed": "This date has already passed, so there is nothing to remind you about. Pick a later date.",
     "loudness": {
@@ -132,7 +132,8 @@
     "discardTitle": "Leave without saving?",
     "keepEditing": "Keep editing",
     "discard": "Leave",
-    "catchUp": "In about 15 minutes · Notify (the early reminders have already passed)"
+    "catchUp": "In about 15 minutes · Notify (the early reminders have already passed)",
+    "saveFailedBody": "Nothing was changed. Try again. If it keeps happening, send us this: {{detail}}"
   },
   "level": {
     "quiet": "Quiet",
