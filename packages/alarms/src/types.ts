@@ -70,6 +70,7 @@ export interface NativeAlarmsModule {
   stopRinging(): Promise<void>;
   dismissItem(itemId: string): Promise<void>;
   setPrivate(on: boolean): Promise<void>;
+  setWidget(json: string): Promise<void>;
   permissions(): Promise<PermissionState>;
   oemProfile(): Promise<OemProfile>;
   openSettings(kind: PermissionKind): Promise<boolean>;
@@ -90,4 +91,10 @@ export interface Alarms extends AlarmsPort {
   dismissItem(itemId: string): Promise<void>;
   /** App lock: generic text on the lock screen, no screenshots. */
   setPrivate(on: boolean): Promise<void>;
+  /** What the home screen widget shows: the next few things, already in the app's words. */
+  setWidget(data: WidgetData): Promise<void>;
 }
+
+/** One line of the home screen widget. `on` is the local date; the widget words it (Today, In 3 days). */
+export type WidgetRow = { title: string; on: string; at?: string };
+export type WidgetData = { heading: string; empty: string; rows: WidgetRow[] };

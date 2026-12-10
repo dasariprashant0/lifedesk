@@ -15,4 +15,18 @@
   <string name="munshi_private_title">रिमाइंडर</string>
   <string name="munshi_ringing">बज रहा है</string>
   <string name="munshi_app_name" translatable="false">Lifedesk</string>
+  <string name="munshi_widget_label">Lifedesk: आगे क्या है</string>
+  <string name="munshi_widget_heading">आगे क्या है</string>
+  <string name="munshi_widget_description">आपकी अगली तीन चीज़ें</string>
+  <string name="munshi_widget_empty">आगे कुछ नहीं</string>
+  <string name="munshi_widget_today">आज</string>
+  <string name="munshi_widget_tomorrow">कल</string>
+  <plurals name="munshi_widget_in_days">
+    <item quantity="one">%d दिन में</item>
+    <item quantity="other">%d दिन में</item>
+  </plurals>
+  <plurals name="munshi_widget_late">
+    <item quantity="one">%d दिन देर</item>
+    <item quantity="other">%d दिन देर</item>
+  </plurals>
 </resources>

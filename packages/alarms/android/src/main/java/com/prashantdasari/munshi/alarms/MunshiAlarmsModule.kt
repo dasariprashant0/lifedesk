@@ -104,10 +104,15 @@ class MunshiAlarmsModule : Module() {
     /** App lock: hide titles on the lock screen and keep the app out of screenshots and Recents. */
     AsyncFunction("setPrivate") { on: Boolean ->
       AlarmStore(context).private = on
+      Widget.refresh(context)
       val window = appContext.currentActivity?.window ?: return@AsyncFunction
       if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
       else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }.runOnQueue(Queues.MAIN)
+
+    AsyncFunction("setWidget") { json: String ->
+      Widget.save(context, json)
+    }
 
     AsyncFunction("stopRinging") {
       RingService.stop(context)

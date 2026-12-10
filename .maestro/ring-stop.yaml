@@ -1,6 +1,8 @@
 appId: com.prashantdasari.munshi
 ---
 - runFlow: common/dismiss.yaml
-- takeScreenshot: 43-ring-before-stop
-- tapOn: '(?i)stop'
-- takeScreenshot: 44-after-stop
+- takeScreenshot: 43-ring-before-snooze
+- tapOn: 'Snooze'
+- takeScreenshot: 44-snooze-choices
+- tapOn: '10 min'
+- takeScreenshot: 45-after-snooze

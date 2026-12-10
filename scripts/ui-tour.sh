@@ -42,6 +42,8 @@ adb shell dumpsys notification --noredact > "$OUT/ring-notifications.txt"
 sleep 5
 adb exec-out screencap -p > "$OUT/42-ring-locked-later.png"
 flow ring-stop.yaml
+adb shell dumpsys alarm | grep -A3 "com.prashantdasari.munshi" > "$OUT/snooze-alarms.txt" || true
+adb shell dumpsys appwidget > "$OUT/appwidget.txt"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard || true
 

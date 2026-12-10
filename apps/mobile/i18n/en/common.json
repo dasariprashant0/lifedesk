@@ -245,5 +245,9 @@
   },
   "undo": {
     "deleted": "Deleted {{title}}"
+  },
+  "widget": {
+    "heading": "Next up",
+    "empty": "Nothing coming up"
   }
 }

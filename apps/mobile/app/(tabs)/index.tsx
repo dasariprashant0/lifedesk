@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -18,6 +18,7 @@ import { addExample } from '@/lib/sample';
 import { offerUndo } from '@/lib/undo';
 import { date, deviceTimeZone, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
+import { nativeAlarms } from '@/services/alarms';
 import { backupDue, lastBackupAt, quietBackupNudge } from '@/services/backup';
 import { answerWithUndo, replan } from '@/services/planner';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
@@ -126,6 +127,21 @@ export default function TodayScreen() {
       />
     );
   };
+
+  // The home screen widget shows the same next three things, in the app's language.
+  const widgetRows = [...needsYou, ...upcoming, ...later]
+    .slice(0, 3)
+    .map((e) => ({
+      title: e.item.title,
+      on: e.occurrence.on,
+      ...(e.occurrence.at ? { at: e.occurrence.at } : {}),
+    }));
+  const widgetKey = JSON.stringify(widgetRows);
+  useEffect(() => {
+    void nativeAlarms
+      ?.setWidget({ heading: t('widget.heading'), empty: t('widget.empty'), rows: JSON.parse(widgetKey) })
+      .catch(() => undefined);
+  }, [widgetKey, t]);
 
   const [, setQuieted] = useState(0);
   const firstItemAt = items.reduce<string | null>(

@@ -49,6 +49,7 @@ function fakeNative() {
     stopRinging: async () => {},
     dismissItem: async () => {},
     setPrivate: async () => {},
+    setWidget: async () => {},
     permissions: async () => ({
       notifications: true,
       exactAlarm: true,

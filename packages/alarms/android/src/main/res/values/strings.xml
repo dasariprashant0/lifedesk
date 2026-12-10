@@ -15,4 +15,18 @@
   <string name="munshi_private_title">Reminder</string>
   <string name="munshi_ringing">Ringing</string>
   <string name="munshi_app_name" translatable="false">Lifedesk</string>
+  <string name="munshi_widget_label">Lifedesk: next up</string>
+  <string name="munshi_widget_heading">Next up</string>
+  <string name="munshi_widget_description">The next three things you track</string>
+  <string name="munshi_widget_empty">Nothing coming up</string>
+  <string name="munshi_widget_today">Today</string>
+  <string name="munshi_widget_tomorrow">Tomorrow</string>
+  <plurals name="munshi_widget_in_days">
+    <item quantity="one">In %d day</item>
+    <item quantity="other">In %d days</item>
+  </plurals>
+  <plurals name="munshi_widget_late">
+    <item quantity="one">%d day late</item>
+    <item quantity="other">%d days late</item>
+  </plurals>
 </resources>

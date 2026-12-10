@@ -58,5 +58,6 @@ export function createAlarmsPort(native: NativeAlarmsModule): Alarms {
     stopRinging: () => native.stopRinging(),
     dismissItem: (itemId) => native.dismissItem(itemId),
     setPrivate: (on) => native.setPrivate(on),
+    setWidget: (data) => native.setWidget(JSON.stringify(data)),
   };
 }

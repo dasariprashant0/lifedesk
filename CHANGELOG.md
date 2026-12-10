@@ -7,6 +7,13 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## [1.1.0] - 2026-12-07
 
 ### Added
+- Home screen widget with the next three things; it hides titles when app lock is on.
+- Snooze on the ring screen offers 10 min, 1 hour or tomorrow 9 AM.
+- Undo bar after a quick answer or a delete.
+- Add to calendar: any dated item as an .ics file, with its repeat and a reminder the day before.
+- Backup reminder on Today, and the last backup date on Backup and You.
+- Bills without a fixed amount start from last time's payment.
+- Show me an example on an empty Today.
 - Templates for the phone's country: India-only templates show only on phones set to India, plus 58 templates for 25 other countries (ADR 0020).
 - Fresh installs start in the phone's currency and number format.
 - If the app's data file can't be opened, a recovery screen offers Try again, Save a copy of the file, and Start fresh (the old file is kept, not deleted), in English and Hindi.

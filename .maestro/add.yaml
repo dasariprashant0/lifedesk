@@ -23,6 +23,7 @@ appId: com.prashantdasari.munshi
 - takeScreenshot: 24-quick-after
 - launchApp
 - runFlow: common/dismiss.yaml
+- takeScreenshot: 24b-today-later
 - tapOn:
     id: 'tab-things'
 - waitForAnimationToEnd
