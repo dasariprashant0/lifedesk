@@ -11,11 +11,10 @@ import { isAppLockOn, setAppLock } from '@/components/AppLock';
 import { useDb } from '@/db';
 import { useItems } from '@/db/hooks';
 import { lastBackupAt } from '@/services/backup';
-import { date } from '@/lib/format';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { applyAppearance, setCurrency } from '@/lib/format';
+import { applyAppearance, date, setCurrency } from '@/lib/format';
 import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
