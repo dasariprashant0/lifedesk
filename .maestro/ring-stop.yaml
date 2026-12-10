@@ -1,0 +1,5 @@
+appId: com.prashantdasari.munshi
+---
+- takeScreenshot: 43-ring-before-stop
+- tapOn: '(?i)stop'
+- takeScreenshot: 44-after-stop

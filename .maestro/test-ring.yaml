@@ -1,0 +1,8 @@
+appId: com.prashantdasari.munshi
+---
+- launchApp
+- tapOn:
+    id: 'tab-you'
+- tapOn: 'Reminder health'
+- tapOn: 'Test ring in 10 seconds'
+- takeScreenshot: 40-test-booked

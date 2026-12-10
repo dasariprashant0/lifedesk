@@ -1,0 +1,35 @@
+appId: com.prashantdasari.munshi
+---
+- launchApp
+- tapOn: 'Add'
+- waitForAnimationToEnd
+- takeScreenshot: 20-add-list
+- tapOn: 'Birthday'
+- waitForAnimationToEnd
+- takeScreenshot: 21-add-birthday
+- scroll
+- takeScreenshot: 22-add-birthday-scrolled
+- back
+- back
+- tapOn: 'Type it'
+- tapOn: 'Car insurance renews 14 Mar 2027'
+- inputText: 'Car insurance renews 14 Mar 2027 for 12000'
+- hideKeyboard
+- waitForAnimationToEnd
+- takeScreenshot: 23-quick-parsed
+- tapOn:
+    text: 'Save|Fill in the rest'
+- waitForAnimationToEnd
+- takeScreenshot: 24-quick-after
+- launchApp
+- tapOn:
+    id: 'tab-things'
+- waitForAnimationToEnd
+- takeScreenshot: 25-things-with-items
+- tapOn:
+    text: 'Car insurance.*'
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: 26-item-detail
+- scroll
+- takeScreenshot: 27-item-detail-scrolled

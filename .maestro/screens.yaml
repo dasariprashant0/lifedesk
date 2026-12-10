@@ -1,0 +1,24 @@
+appId: com.prashantdasari.munshi
+# Tabs are tapped by testID so the flow works in any language.
+---
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: ${P}-10-today
+- tapOn:
+    id: 'tab-things'
+- waitForAnimationToEnd
+- takeScreenshot: ${P}-11-things
+- tapOn:
+    id: 'tab-money'
+- waitForAnimationToEnd
+- takeScreenshot: ${P}-12-money
+- scroll
+- takeScreenshot: ${P}-13-money-scrolled
+- tapOn:
+    id: 'tab-you'
+- waitForAnimationToEnd
+- takeScreenshot: ${P}-14-you
+- scroll
+- takeScreenshot: ${P}-15-you-scrolled
+- tapOn:
+    id: 'tab-index'

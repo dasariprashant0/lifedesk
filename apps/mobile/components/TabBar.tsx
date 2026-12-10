@@ -70,6 +70,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: TabBarPro
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
             accessibilityLabel={label}
+            testID={`tab-${route.name}`}
             onPress={onPress}
             onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
             style={({ pressed }) => ({
