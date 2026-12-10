@@ -58,6 +58,10 @@ export function moveTimeZone(db: Db, ctx: WriteContext, from: string, to: string
 
 export const deleteItem = (db: Db, ctx: WriteContext, id: string): Item => softDelete(db, ctx, 'items', id);
 
+/** Takes back a delete (the undo bar right after it). */
+export const restoreItem = (db: Db, ctx: WriteContext, id: string): Item =>
+  updateRow(db, ctx, 'items', id, { deletedAt: null });
+
 export const getItem = (db: Db, id: string): Item | undefined =>
   db.select().from(items).where(eq(items.id, id)).get();
 

@@ -12,7 +12,6 @@ import {
 import {
   alerts,
   DELIVERY_TEMPLATES,
-  deleteItem,
   getSettings,
   iouBalance,
   isIou,
@@ -37,7 +36,7 @@ import { logEntryFor, quickActions } from '@/lib/actions';
 import { remindOnWhatsApp } from '@/lib/contact';
 import { date, locale, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
-import { answer, dismiss, replan } from '@/services/planner';
+import { answer, answerWithUndo, deleteWithUndo, replan } from '@/services/planner';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 /** The earliest occurrence nobody has answered: an overdue one first, else the next one ahead. */
@@ -217,9 +216,7 @@ export default function ItemDetail() {
         text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
-          deleteItem(db, ctx, item.id);
-          await dismiss(item.id);
-          await replan(db);
+          await deleteWithUndo(db, ctx, item.id, item.title);
           router.back();
         },
       },
@@ -295,14 +292,16 @@ export default function ItemDetail() {
                 label={t(`log.${a.kind}`)}
                 onPress={() =>
                   iouOpen && (a.kind === 'paid' || a.kind === 'received')
-                    ? answer(db, ctx, {
-                        ...logEntryFor(item, occ.on, a.kind),
-                        amountPaise: iou.outstandingPaise,
-                      })
+                    ? void answerWithUndo(
+                        db,
+                        ctx,
+                        { ...logEntryFor(item, occ.on, a.kind), amountPaise: iou.outstandingPaise },
+                        item.title,
+                      )
                     : !iou && item.amountPaise == null && (a.kind === 'paid' || a.kind === 'received')
                       ? // No usual amount to record: ask how much instead of logging nothing.
                         amountScreen({ kind: a.kind, on: occ.on, blank: '1' })
-                      : answer(db, ctx, logEntryFor(item, occ.on, a.kind))
+                      : void answerWithUndo(db, ctx, logEntryFor(item, occ.on, a.kind), item.title)
                 }
               />
             ))

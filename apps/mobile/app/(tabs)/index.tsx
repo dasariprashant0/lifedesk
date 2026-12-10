@@ -17,7 +17,7 @@ import { logEntryFor, quickActions } from '@/lib/actions';
 import { date, deviceTimeZone, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { backupDue, lastBackupAt, quietBackupNudge } from '@/services/backup';
-import { answer } from '@/services/planner';
+import { answerWithUndo } from '@/services/planner';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
 export default function TodayScreen() {
@@ -108,7 +108,14 @@ export default function TodayScreen() {
           e.daysAway <= 0 && actions.length === 1 ? (
             <Button
               label={t(`log.${actions[0]!.kind}`)}
-              onPress={() => answer(db, ctx, logEntryFor(e.item, e.occurrence.on, actions[0]!.kind))}
+              onPress={() =>
+                void answerWithUndo(
+                  db,
+                  ctx,
+                  logEntryFor(e.item, e.occurrence.on, actions[0]!.kind),
+                  e.item.title,
+                )
+              }
             />
           ) : undefined
         }
@@ -197,7 +204,9 @@ export default function TodayScreen() {
                   <Chip
                     key={a.kind}
                     label={t(`log.${a.kind}`)}
-                    onPress={() => answer(db, ctx, logEntryFor(e.item, e.occurrence.on, a.kind))}
+                    onPress={() =>
+                      void answerWithUndo(db, ctx, logEntryFor(e.item, e.occurrence.on, a.kind), e.item.title)
+                    }
                   />
                 ))}
               </ChipGroup>

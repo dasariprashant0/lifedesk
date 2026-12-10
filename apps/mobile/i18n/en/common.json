@@ -57,7 +57,8 @@
     "delete": "Delete",
     "edit": "Edit",
     "search": "Search",
-    "next": "Next"
+    "next": "Next",
+    "undo": "Undo"
   },
   "when": {
     "today": "Today",
@@ -235,5 +236,8 @@
     "freshConfirm": "Start fresh",
     "freshFailed": "Couldn't move the file. Restart the phone and try again.",
     "detail": "Details: {{message}}"
+  },
+  "undo": {
+    "deleted": "Deleted {{title}}"
   }
 }

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
+import { UndoBar } from '@/components/UndoBar';
 import { DbRecovery } from '@/components/DbRecovery';
 import { DbContext, getKv, openAppDb, type AppDb } from '@/db';
 import { applySettings, deviceCurrency } from '@/lib/format';
@@ -89,6 +90,7 @@ export default function RootLayout() {
               <Stack.Screen name="log-amount" options={{ presentation: 'modal' }} />
               <Stack.Screen name="sample" />
             </Stack>
+            <UndoBar />
           </AppLockGate>
         </DbContext.Provider>
       )}
