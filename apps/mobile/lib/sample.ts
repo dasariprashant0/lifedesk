@@ -95,3 +95,25 @@ export async function loadSample(db: Db, ctx: WriteContext): Promise<void> {
   setKv(db, 'onboarded', true);
   await replan(db).catch(() => undefined);
 }
+
+/**
+ * One example on an empty Today, so a new user sees what a reminder looks like and gets a ring to try.
+ * It is an ordinary item: Done, edit or delete it like any other.
+ */
+export async function addExample(db: Db, ctx: WriteContext, title: string): Promise<string | null> {
+  const template = getTemplate('dates.reminder');
+  if (!template) return null;
+  const tz = deviceTimeZone();
+  const now = Date.now();
+  // Ten minutes from now, on the minute, so the first ring comes while the app is still fresh in mind.
+  const soon = instantToLocal(now + 10 * 60_000, tz);
+  const draft = itemFromTemplate(
+    template,
+    { what: title, on: soon.date, at: soon.time.slice(0, 5) },
+    { tz, locale: locale(), today: instantToLocal(now, tz).date },
+  );
+  if (!draft.ok) return null;
+  const item = createItem(db, ctx, draft.value);
+  await replan(db);
+  return item.id;
+}

@@ -1,5 +1,5 @@
 import { agenda, instantToLocal, type AgendaEntry } from '@munshi/core';
-import { acknowledgeMissed, alerts, type Item } from '@munshi/db';
+import { acknowledgeMissed, alerts, deleteItem, type Item } from '@munshi/db';
 import { eq } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { getTemplate } from '@munshi/templates';
@@ -14,10 +14,12 @@ import { useMoneyMonth } from '@/hooks/useMoneyMonth';
 import { useDb } from '@/db';
 import { useAnswered, useItems } from '@/db/hooks';
 import { logEntryFor, quickActions } from '@/lib/actions';
+import { addExample } from '@/lib/sample';
+import { offerUndo } from '@/lib/undo';
 import { date, deviceTimeZone, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { backupDue, lastBackupAt, quietBackupNudge } from '@/services/backup';
-import { answerWithUndo } from '@/services/planner';
+import { answerWithUndo, replan } from '@/services/planner';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
 export default function TodayScreen() {
@@ -228,7 +230,22 @@ export default function TodayScreen() {
         <View style={{ gap: theme.values.s4 }}>
           <Text color="muted">{items.length === 0 ? t('today.start') : t('today.empty')}</Text>
           {items.length === 0 ? (
-            <Button label={t('today.addFirst')} onPress={() => router.push('/add')} />
+            <>
+              <Button label={t('today.addFirst')} onPress={() => router.push('/add')} />
+              <Button
+                variant="ghost"
+                label={t('today.tryExample')}
+                onPress={() =>
+                  void addExample(db, ctx, t('today.exampleTitle')).then((id) => {
+                    if (!id) return;
+                    offerUndo(t('today.exampleAdded'), async () => {
+                      deleteItem(db, ctx, id);
+                      await replan(db);
+                    });
+                  })
+                }
+              />
+            </>
           ) : null}
         </View>
       ) : null}

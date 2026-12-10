@@ -27,7 +27,10 @@
     "backupNever": "You haven’t made a backup yet.",
     "backupLast": "Last backup {{date}}.",
     "backupNow": "Back up now",
-    "backupLater": "Later"
+    "backupLater": "Later",
+    "tryExample": "Show me an example",
+    "exampleTitle": "Example: tap Done when this goes off",
+    "exampleAdded": "Example added. It goes off in 10 minutes."
   },
   "things": {
     "empty": "Nothing tracked yet.",
