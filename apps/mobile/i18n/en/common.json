@@ -186,7 +186,9 @@
     "salaryFor": "Which month is this for?",
     "thisMonth": "This month",
     "lastMonth": "Last month",
-    "alertLater": "set on the phone about a month before"
+    "alertLater": "set on the phone about a month before",
+    "addToCalendar": "Add to calendar",
+    "calendarTitle": "Add to a calendar"
   },
   "onboarding": {
     "start": "Get started",

@@ -186,7 +186,9 @@
     "salaryFor": "यह किस महीने का है?",
     "thisMonth": "इस महीने",
     "lastMonth": "पिछले महीने",
-    "alertLater": "फ़ोन पर लगभग एक महीना पहले लगेगा"
+    "alertLater": "फ़ोन पर लगभग एक महीना पहले लगेगा",
+    "addToCalendar": "कैलेंडर में जोड़ें",
+    "calendarTitle": "किसी कैलेंडर में जोड़ें"
   },
   "onboarding": {
     "start": "शुरू करें",

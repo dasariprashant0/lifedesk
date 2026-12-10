@@ -19,3 +19,4 @@ export * from './salary';
 export * from './nudge';
 export * from './quick-add';
 export * from './budget';
+export * from './ics';

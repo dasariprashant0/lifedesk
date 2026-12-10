@@ -37,7 +37,7 @@ function backupJson({ db, ctx }: AppDb, now: number): string {
  * chosen app (Drive, Files, WhatsApp) has finished reading, so deleting straight away could hand it a
  * missing file. Older copies are cleared here, at the start of the next share.
  */
-function clearShared(prefix: string): void {
+export function clearShared(prefix: string): void {
   try {
     for (const entry of Paths.cache.list()) {
       if (entry instanceof File && entry.name.startsWith(prefix)) entry.delete();

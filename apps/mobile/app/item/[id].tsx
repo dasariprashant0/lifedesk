@@ -33,6 +33,7 @@ import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
 import { useAnswered, useItem, useItemLog, usePerson } from '@/db/hooks';
 import { logEntryFor, quickActions } from '@/lib/actions';
+import { shareCalendarFile } from '@/lib/calendar';
 import { remindOnWhatsApp } from '@/lib/contact';
 import { date, locale, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
@@ -415,6 +416,13 @@ export default function ItemDetail() {
 
       <View style={{ gap: theme.values.s2 }}>
         <Button variant="line" label={t('item.share')} onPress={share} />
+        {item.schedule.kind !== 'daily_service' ? (
+          <Button
+            variant="line"
+            label={t('item.addToCalendar')}
+            onPress={() => void shareCalendarFile(item).catch(() => undefined)}
+          />
+        ) : null}
         <Button variant="line" label={t(paused ? 'item.resume' : 'item.pause')} onPress={togglePause} />
         <Button variant="danger" label={t('common.delete')} onPress={remove} />
       </View>
