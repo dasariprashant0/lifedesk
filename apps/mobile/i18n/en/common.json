@@ -223,7 +223,8 @@
     "note": "Note (optional)",
     "partPaidTitle": "How much did you pay back?",
     "advanceTitle": "How much advance?",
-    "tooMuch": "That is more than the {{amount}} still owed"
+    "tooMuch": "That is more than the {{amount}} still owed",
+    "last": "Last time {{amount}} on {{date}}"
   },
   "recovery": {
     "title": "Your data didn't open",

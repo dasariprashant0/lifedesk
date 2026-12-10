@@ -223,7 +223,8 @@
     "note": "टिप्पणी (वैकल्पिक)",
     "partPaidTitle": "कितना लौटाया?",
     "advanceTitle": "कितनी पेशगी?",
-    "tooMuch": "यह बाकी {{amount}} से ज़्यादा है"
+    "tooMuch": "यह बाकी {{amount}} से ज़्यादा है",
+    "last": "पिछली बार {{amount}}, {{date}} को"
   },
   "recovery": {
     "title": "आपकी जानकारी नहीं खुली",

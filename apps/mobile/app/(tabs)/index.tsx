@@ -108,14 +108,16 @@ export default function TodayScreen() {
           e.daysAway <= 0 && actions.length === 1 ? (
             <Button
               label={t(`log.${actions[0]!.kind}`)}
-              onPress={() =>
-                void answerWithUndo(
-                  db,
-                  ctx,
-                  logEntryFor(e.item, e.occurrence.on, actions[0]!.kind),
-                  e.item.title,
-                )
-              }
+              onPress={() => {
+                const kind = actions[0]!.kind;
+                // A bill without a fixed amount asks how much, starting from last time's.
+                if ((kind === 'paid' || kind === 'received') && e.item.amountPaise == null)
+                  router.push({
+                    pathname: '/log-amount',
+                    params: { itemId: e.item.id, kind, on: e.occurrence.on, blank: '1' },
+                  });
+                else void answerWithUndo(db, ctx, logEntryFor(e.item, e.occurrence.on, kind), e.item.title);
+              }}
             />
           ) : undefined
         }
