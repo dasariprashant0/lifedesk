@@ -167,7 +167,10 @@ export default function Onboarding() {
       }>
       <Text>
         {health.oem
-          ? t('onboarding.phoneFound', { brand: health.oem.brand, count: health.fixes })
+          ? t('onboarding.phoneFound', {
+              brand: health.oem.brand.charAt(0).toUpperCase() + health.oem.brand.slice(1),
+              count: health.fixes,
+            })
           : t('onboarding.reliableHint')}
       </Text>
       {nativeAlarms ? (

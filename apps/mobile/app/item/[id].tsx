@@ -4,6 +4,7 @@ import {
   instantToLocal,
   isLocalDate,
   occurrences,
+  planAlerts,
   type Occurrence,
   type Paise,
   type Schedule,
@@ -237,7 +238,12 @@ export default function ItemDetail() {
     return Array.isArray(v) ? v.join(', ') : String(v);
   };
 
-  const alert = nextAlert[0];
+  // Android only holds about a month of alarms; later ones are booked as their date comes closer.
+  // Show the one that is planned so a reminder months away doesn't read as missing.
+  const planned = nextAlert[0]
+    ? undefined
+    : planAlerts(item, { now, windowDays: 3700 }).sort((a, b) => a.fireAt.localeCompare(b.fireAt))[0];
+  const alert = nextAlert[0] ?? planned;
   const alertLocal = alert ? instantToLocal(Date.parse(alert.fireAt), tz) : undefined;
 
   return (
@@ -342,7 +348,13 @@ export default function ItemDetail() {
         <Text variant="label">{t('item.nextAlert')}</Text>
         <Row
           title={alert && alertLocal ? `${date(alertLocal.date)} · ${alertLocal.time}` : t('item.noAlert')}
-          meta={alert ? t(`level.${alert.level}`) : undefined}
+          meta={
+            alert
+              ? planned
+                ? `${t(`level.${alert.level}`)} · ${t('item.alertLater')}`
+                : t(`level.${alert.level}`)
+              : undefined
+          }
         />
       </View>
 

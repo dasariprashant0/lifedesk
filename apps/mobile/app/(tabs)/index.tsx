@@ -71,6 +71,14 @@ export default function TodayScreen() {
     const seen = new Set([...overdue, ...due].map((e) => e.item.id));
     return ahead.filter((e) => (seen.has(e.item.id) ? false : (seen.add(e.item.id), true)));
   }, [ahead, overdue, due]);
+  // The next few things past this week, so a renewal months away is still visible on Today.
+  const later = useMemo(() => {
+    const seen = new Set([...overdue, ...due, ...ahead].map((e) => e.item.id));
+    return agenda(live, answered, today, { lookBackDays: 0, aheadDays: 400 })
+      .upcoming.filter((e) => e.daysAway > 7)
+      .filter((e) => (seen.has(e.item.id) ? false : (seen.add(e.item.id), true)))
+      .slice(0, 3);
+  }, [live, answered, today, overdue, due, ahead]);
   const checkins = due.filter((e) => e.item.schedule.kind === 'daily_service');
   const needsYou = [...overdue, ...due.filter((e) => e.item.schedule.kind !== 'daily_service')];
 
@@ -179,6 +187,12 @@ export default function TodayScreen() {
           {items.length === 0 ? (
             <Button label={t('today.addFirst')} onPress={() => router.push('/add')} />
           ) : null}
+        </View>
+      ) : null}
+      {later.length > 0 ? (
+        <View>
+          <Text variant="label">{t('today.later')}</Text>
+          {later.map(row)}
         </View>
       ) : null}
     </Screen>

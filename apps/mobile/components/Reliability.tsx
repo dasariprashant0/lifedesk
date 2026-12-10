@@ -50,11 +50,11 @@ export function TestRing() {
 
   const ring = async () => {
     try {
-      const mode = await nativeAlarms!.testRing(10, {
+      await nativeAlarms!.testRing(10, {
         title: t('alarmCheck.testTitle'),
         body: t('alarmCheck.testBody'),
       });
-      setStatus(t('alarmCheck.testBooked', { mode }));
+      setStatus(t('alarmCheck.testBooked'));
     } catch (e) {
       setStatus(String(e));
     }

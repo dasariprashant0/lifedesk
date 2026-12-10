@@ -29,7 +29,7 @@ appId: com.prashantdasari.munshi
 - waitForAnimationToEnd
 - takeScreenshot: 25-things-with-items
 - tapOn:
-    text: 'Car insurance.*'
+    text: 'Insurance.*'
     optional: true
 - waitForAnimationToEnd
 - takeScreenshot: 26-item-detail

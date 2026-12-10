@@ -34,7 +34,7 @@
     "testHelp": "Lock the phone after tapping. It should ring on the alarm volume.",
     "testTitle": "Test alarm",
     "testBody": "If you hear this, alarms work.",
-    "testBooked": "Booked ({{mode}}). Lock the phone now.",
+    "testBooked": "Booked. Lock the phone now.",
     "permissions": "Permissions",
     "ok": "OK",
     "fix": "Fix",

@@ -40,7 +40,6 @@ export default function AddPicker() {
         placeholder={t('add.searchHint')}
         value={query}
         onChangeText={setQuery}
-        autoFocus
       />
       <Row
         title={t('add.quick')}
