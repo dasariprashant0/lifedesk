@@ -2,9 +2,12 @@ name: UI tour
 
 # Builds the production APK, runs it on an Android 14 emulator and walks every main screen with Maestro
 # (onboarding, tabs, add, quick add, plan, backup, reminder health, a locked-screen test ring, dark mode,
-# 130% text, Hindi). Screenshots and dumps are uploaded as the "tour" artifact. Run by hand.
+# 130% text, Hindi). Screenshots and dumps are uploaded as the "tour" artifact. Run by hand, or by
+# pushing a commit to the ui-tour branch (dispatch only works once this file is on main).
 on:
   workflow_dispatch:
+  push:
+    branches: [ui-tour]
 
 permissions:
   contents: read
