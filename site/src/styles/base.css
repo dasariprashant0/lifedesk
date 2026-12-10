@@ -1,0 +1,122 @@
+/* Reset, element defaults and the few utility classes every page uses. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: 400 15px/1.6 var(--font-body);
+  font-feature-settings: 'tnum' 1;
+}
+
+:lang(hi) body {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--color-signal);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- utilities ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-margin);
+  top: -100px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--color-ink);
+  color: var(--color-page);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.fine-print {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.align-end {
+  text-align: right;
+  justify-self: end;
+}
+
+@media (max-width: 599px) {
+  .hide-on-phone {
+    display: none !important;
+  }
+}
+.paper-sprite {
+  position: absolute;
+}

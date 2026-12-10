@@ -11,4 +11,4 @@ Everything the Play Console asks for, ready to paste. Copy is kept here so it is
 
 Graphics: `apps/mobile/assets/store/play-icon-512.png` (app icon) and `apps/mobile/assets/store/feature-graphic.png` (1024 × 500).
 
-Privacy policy URL: https://lifedesk.prashantdasari.com/privacy.html (served from `site/public/` by the `lifedesk-site` Cloudflare Worker; deploy with `npx wrangler deploy` in `site/`).
+Privacy policy URL: https://lifedesk.prashantdasari.com/privacy (source: `site/src/content/legal/privacy.en.md`, served by the `lifedesk-site` Cloudflare Worker; deploy with `npm run deploy` in `site/`).

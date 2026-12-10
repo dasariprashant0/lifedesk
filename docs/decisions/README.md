@@ -22,5 +22,6 @@
 | [0018](0018-salary-plan.md)             | Salary plan and spending against it               | accepted                 |
 | [0019](0019-passphrase-backup-files.md) | Backup files can be locked with a passphrase      | accepted                 |
 | [0020](0020-region-templates.md)        | Region templates follow the phone's country       | accepted                 |
+| [0021](0021-website-on-astro.md)        | Website built with Astro                          | accepted                 |
 
 New decision: copy [0000-template.md](0000-template.md).

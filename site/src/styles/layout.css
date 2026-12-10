@@ -1,0 +1,229 @@
+/* Page grid, sections and the shared type styles.
+   Grid: 4 columns on phones, 12 columns from 900px. Children span the full width unless they
+   take one of the named column classes below. */
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* :where() keeps this default at zero specificity, so any column class or component rule wins */
+:where(.page-grid) > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* A 12-column grid inside a full-width grid child. */
+@media (min-width: 900px) {
+  .page-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .column-side {
+    grid-column: 1 / span 4;
+  }
+
+  .column-main {
+    grid-column: 6 / -1;
+  }
+
+  .column-half {
+    grid-column: span 6;
+  }
+
+  .inner-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding-top: var(--section-gap);
+  row-gap: var(--space-4);
+}
+
+.section-header {
+  position: relative;
+  margin-bottom: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+/* the heavy rule above every section, drawn in when the section is revealed */
+.section-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-rule);
+  transform-origin: left;
+}
+
+.section-number {
+  display: flex;
+  gap: 1.2em;
+  margin-bottom: var(--space-3);
+  font: 700 13px var(--font-figures);
+}
+
+.section-number__name {
+  padding-top: 1px;
+  font: 400 12px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 900px) {
+  .section {
+    row-gap: var(--space-6);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-number {
+    grid-column: 1 / span 5;
+  }
+
+  .section-title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- type ---------- */
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+/* Each line of a display heading sits in its own clipping box so it can rise into view. */
+.display-heading__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.display-heading__line > span {
+  display: inline-block;
+}
+
+.display-heading__stop {
+  color: var(--color-signal);
+}
+
+.section-title {
+  font-size: clamp(40px, 7.4vw, 120px);
+}
+
+.subheading {
+  max-width: 22ch;
+  margin-bottom: var(--space-2);
+  font: 700 clamp(22px, 2.2vw, 30px)/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.body-text {
+  max-width: 46ch;
+}
+
+.body-text + .body-text {
+  margin-top: var(--space-2);
+}
+
+.body-text--large {
+  max-width: 52ch;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.55;
+}
+
+.muted-text {
+  color: var(--color-ink-muted);
+}
+
+/* Devanagari has no capitals, and tight tracking breaks its headline bar. */
+/* (The hero and closing headlines keep their tight setting, as designed.) */
+:lang(hi) :is(.section-title, .subheading) {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+:lang(hi) .section-number__name {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- figures: a bold "Fig. n" label, then the caption ---------- */
+
+.figure-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.figure-caption__label {
+  margin-right: 0.6em;
+  font-family: var(--font-figures);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border: 0;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font: 700 15px/1 var(--font-figures);
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.button:hover {
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.button--large {
+  padding: 24px 28px;
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+
+.button__arrow {
+  display: inline-block;
+  transition: transform 300ms var(--ease-settle);
+}
+
+.button:hover .button__arrow {
+  transform: translateY(3px);
+}
+
+/* ---------- links in a row ---------- */
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-weight: 500;
+}

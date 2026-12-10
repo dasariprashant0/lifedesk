@@ -1,0 +1,105 @@
+/* The Humans / Robots switch in the header, and the Markdown view it opens. */
+
+.view-mode-switch {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--color-ink);
+  font: 700 11px var(--font-figures);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.view-mode-switch a {
+  padding: 5px 8px;
+  color: var(--color-ink);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.view-mode-switch a[aria-current] {
+  background: var(--color-ink);
+  color: var(--color-page);
+}
+
+.view-mode-switch a:not([aria-current]):hover {
+  background: var(--color-cell-hover);
+}
+
+.view-mode-switch a:focus-visible {
+  outline-offset: 2px;
+}
+
+:lang(hi) .view-mode-switch {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 599px) {
+  .view-mode-switch a {
+    padding: 5px 6px;
+  }
+}
+
+@media (max-width: 339px) {
+  .view-mode-switch a {
+    padding-inline: 4px;
+  }
+}
+
+.markdown-view {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--page-margin) var(--space-8);
+}
+
+.markdown-view__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: var(--space-2);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.markdown-view__note {
+  flex: 1 1 260px;
+}
+
+.markdown-view__copy {
+  padding: 6px 14px;
+  border: 1px solid var(--color-ink);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.markdown-view__copy:hover {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.markdown-view__file-link {
+  color: var(--color-signal-text);
+}
+
+/* ruled like a ledger page, one rule per line of text */
+.markdown-view__text {
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--color-signal);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 23px,
+    var(--color-rule-soft) 23px 24px
+  );
+  font: 400 14px/24px var(--font-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.markdown-view__text:focus-visible {
+  outline-offset: 4px;
+}

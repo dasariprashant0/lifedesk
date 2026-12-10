@@ -1,0 +1,32 @@
+{
+  "name": "lifedesk-site",
+  "private": true,
+  "type": "module",
+  "description": "The Lifedesk website at lifedesk.prashantdasari.com: Astro, served by a Cloudflare Worker.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-hindi-pages.mjs",
+    "preview": "npm run build && wrangler dev",
+    "format": "prettier --write .",
+    "check": "astro check && prettier --check . && npm run build",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "5.3.1",
+    "@fontsource/noto-sans-devanagari": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@fontsource/space-mono": "5.3.1",
+    "astro": "7.5.0",
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "wrangler": "4.173.0"
+  }
+}

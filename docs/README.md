@@ -15,6 +15,7 @@ Start with the product spec, then the architecture overview. Everything here is 
 | [engineering/config.md](engineering/config.md)           | `app.config.ts`, build variants, env vars, EAS profiles, versioning, secrets                      |
 | [roadmap.md](roadmap.md)                                 | Milestones from setup to public v1 and v1.1, with exit criteria                                   |
 | [release/checklist.md](release/checklist.md)             | One-time Play setup and the per-release checklist                                                 |
+| [../site/README.md](../site/README.md)                   | The website: structure, commands, how to change copy, naming, deploying                           |
 | [decisions/](decisions/README.md)                        | Architecture decision records (ADRs)                                                              |
 | [open-questions.md](open-questions.md)                   | Decisions still open, with a recommendation for each                                              |
 

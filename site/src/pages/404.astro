@@ -1,0 +1,44 @@
+---
+// One 404 page for both languages, so it says the same thing in each.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/pages/not-found.css';
+import { pagePath } from '../i18n';
+import { en } from '../i18n/en';
+import { hi } from '../i18n/hi';
+---
+
+<BaseLayout lang="en" title="Page not found · Lifedesk" noindex>
+  <main id="main" class="not-found page-grid">
+    <p class="not-found__code" aria-hidden="true">
+      404
+    </p>
+    <h1 class="section-title display-heading">
+      {en.notFound.title}
+      <span class="display-heading__stop">.</span>
+    </h1>
+    <p class="body-text column-side">{en.notFound.text}</p>
+    <p class="body-text column-side" lang="hi">
+      {hi.notFound.text}
+    </p>
+    <ul class="not-found__links column-side">
+      <li>
+        <a href={pagePath('home', 'en')}>{en.notFound.home}</a> ·
+        <a href={pagePath('home', 'hi')} lang="hi">
+          {hi.notFound.home}
+        </a>
+      </li>
+      <li>
+        <a href={pagePath('privacy', 'en')}>{en.footer.privacy}</a> ·
+        <a href={pagePath('privacy', 'hi')} lang="hi">
+          {hi.footer.privacy}
+        </a>
+      </li>
+      <li>
+        <a href={pagePath('terms', 'en')}>{en.footer.terms}</a> ·
+        <a href={pagePath('terms', 'hi')} lang="hi">
+          {hi.footer.terms}
+        </a>
+      </li>
+    </ul>
+  </main>
+</BaseLayout>

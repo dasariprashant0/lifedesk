@@ -1,0 +1,120 @@
+---
+// 03 Loudness. Four levels set at growing sizes; Ring fills with orange and its clock rings
+// while it is on screen (src/scripts/landing/loudness.ts). Then the Alarm check screen.
+import '../../styles/landing/loudness.css';
+import SectionHeader from './SectionHeader.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { loudness } = t;
+const { levels, alarmCheck } = loudness;
+const nagTimes = ['09:00', '09:30', '10:00', '10:30'];
+---
+
+<section class="section page-grid" id="loudness" aria-labelledby="loudness-title">
+  <SectionHeader id="loudness-title" number={loudness.number} name={loudness.name} lines={loudness.title} />
+  <p class="body-text column-side" data-reveal="print">
+    {loudness.intro}
+  </p>
+
+  <ol class="loudness-scale" data-reveal>
+    <li class="loudness-level loudness-level--quiet">
+      <span class="loudness-level__number">1</span>
+      <span class="loudness-level__name">{levels.quiet.name}</span>
+      <span class="loudness-level__description">{levels.quiet.description}</span>
+      <span class="loudness-level__timeline" aria-hidden="true">
+        <span class="timeline-mark">09:00</span>
+      </span>
+    </li>
+    <li class="loudness-level loudness-level--notify">
+      <span class="loudness-level__number">2</span>
+      <span class="loudness-level__name">{levels.notify.name}</span>
+      <span class="loudness-level__description">{levels.notify.description}</span>
+      <span class="loudness-level__timeline" aria-hidden="true">
+        <span class="timeline-mark timeline-mark--fired">09:00</span>
+      </span>
+    </li>
+    <li class="loudness-level loudness-level--nag">
+      <span class="loudness-level__number">3</span>
+      <span class="loudness-level__name">{levels.nag.name}</span>
+      <span class="loudness-level__description">{levels.nag.description}</span>
+      <span class="loudness-level__timeline" aria-hidden="true">
+        {nagTimes.map((time, i) => (
+          <span class="timeline-mark timeline-mark--fired" style={`--mark-index:${i}`}>
+            {time}
+          </span>
+        ))}
+        <span class="timeline-mark timeline-mark--ticked" style={`--mark-index:${nagTimes.length}`}>
+          {levels.nag.ticked}
+        </span>
+      </span>
+    </li>
+    <li class="loudness-level loudness-level--ring">
+      <span class="loudness-level__number">4</span>
+      <span class="loudness-level__name">{levels.ring.name}</span>
+      <span class="loudness-level__description">{levels.ring.description}</span>
+      <span class="loudness-level__timeline" aria-hidden="true">
+        <span class="timeline-mark timeline-mark--fired">05:30</span>
+      </span>
+      <figure class="ringing-clock" aria-hidden="true">
+        <span class="ringing-clock__art">
+          <svg class="ringing-clock__waves" viewBox="0 0 200 200">
+            <circle cx="100" cy="104" r="60"></circle>
+            <circle cx="100" cy="104" r="60"></circle>
+            <circle cx="100" cy="104" r="60"></circle>
+          </svg>
+          <svg class="ringing-clock__clock" viewBox="0 0 150 160">
+            <use href="#paper-alarm-clock"></use>
+          </svg>
+        </span>
+        <figcaption>
+          <span class="figure-caption__label">{t.common.figure} 2</span>
+          {loudness.clockCaption}
+        </figcaption>
+      </figure>
+      <i class="loudness-level__fill" aria-hidden="true"></i>
+    </li>
+  </ol>
+
+  <div class="alarm-check">
+    <div class="alarm-check__text">
+      <h3 class="subheading" data-reveal="print">
+        {alarmCheck.title}
+      </h3>
+      <p class="body-text" data-reveal="print">
+        {alarmCheck.text}
+      </p>
+      <ul class="permission-list" aria-label={alarmCheck.listLabel} data-reveal="rows">
+        {alarmCheck.permissions.map((permission) => (
+          <li>
+            <span>{permission}</span>
+            <b>{alarmCheck.ok}</b>
+          </li>
+        ))}
+        <li class="permission-list__item--needs-fix">
+          <span>{alarmCheck.battery}</span>
+          <b>{alarmCheck.fix}</b>
+        </li>
+      </ul>
+    </div>
+    <figure class="app-screenshot" data-reveal="set-down">
+      <img
+        src="/shots/03-alarm-check.webp"
+        width="540"
+        height="1104"
+        alt={alarmCheck.screenshotAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="figure-caption">
+        <span class="figure-caption__label">{t.common.figure} 3</span>
+        {alarmCheck.screenshotCaption}
+      </figcaption>
+    </figure>
+  </div>
+</section>

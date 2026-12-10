@@ -16,7 +16,8 @@ const noRN = [
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['**/dist/*', '**/node_modules/*', '**/.expo/*', '.claude/*'],
+    // site/ is its own Astro project with its own checks (site/README.md).
+    ignores: ['**/dist/*', '**/node_modules/*', '**/.expo/*', '.claude/*', 'site/*'],
   },
   {
     settings: {

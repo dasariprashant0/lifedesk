@@ -1,0 +1,164 @@
+/* The masthead: brand, today's date, section links, language, view mode and the download link. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-page);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--header-height);
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 15px var(--font-figures);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-header__date {
+  flex: 1;
+  font-size: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+:lang(hi) .site-header__date {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 13px;
+}
+
+.site-header__nav a {
+  text-decoration: none;
+}
+
+.site-header__nav a:not(.site-header__download):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-signal);
+}
+
+.site-header__download {
+  padding: 6px 12px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font: 700 13px var(--font-figures);
+  white-space: nowrap;
+}
+
+.site-header__download:hover {
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+@media (max-width: 599px) {
+  .site-header__date {
+    visibility: hidden;
+  }
+
+  .site-header__inner,
+  .site-header__nav {
+    gap: 10px;
+  }
+
+  .site-header__download {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 429px) {
+  .brand__name {
+    display: none;
+  }
+}
+
+@media (max-width: 339px) {
+  .site-header__inner,
+  .site-header__nav {
+    gap: 6px;
+  }
+
+  .site-header__download {
+    padding-inline: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the masthead rule is drawn on load */
+  .has-js .site-header::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 1px;
+    background: var(--color-page);
+    transform-origin: right;
+    animation: header-rule-draw 1100ms var(--ease-draw) 150ms both;
+    pointer-events: none;
+  }
+
+  .has-js .site-header__inner > * {
+    animation: header-item-in 700ms var(--ease-settle) both;
+  }
+
+  .has-js .site-header__inner > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .has-js .site-header__inner > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  @keyframes header-rule-draw {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes header-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  /* reading progress: the red pencil runs along the masthead rule */
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 2px;
+      background: var(--color-signal);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+
+    @keyframes reading-progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}

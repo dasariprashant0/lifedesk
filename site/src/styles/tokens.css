@@ -1,0 +1,89 @@
+/* Design tokens: the ledger and the paper.
+   Type: Space Grotesk 700 speaks (headlines, volumes, zeros). Space Mono 700 counts (days, amounts,
+   sums, labels). DM Mono reads (body text). Drawn paper objects print in the two monospace faces.
+   Orange is the red pencil: strikes, the Ring row, the one mark that needs you. */
+
+:root {
+  --color-page: #fafaf5;
+  --color-ink: #16120e;
+  --color-ink-muted: #5c554d; /* 6.9:1 on the page colour */
+  --color-rule: #16120e;
+  --color-rule-soft: rgba(22, 18, 14, 0.16);
+  --color-cell-hover: #f1f0e8;
+  --color-desk: #efece2;
+  --color-signal: #ff4500; /* marks, rules and large type only */
+  --color-signal-text: #c23500; /* small orange text, 5.2:1 on the page colour */
+  --color-on-signal: #16120e;
+
+  /* Drawn paper objects keep their own colours in both themes: they are physical things. */
+  --object-paper: #ffffff;
+  --object-ink: #16120e;
+  --object-grey: #d6d2c8;
+  --object-mid: #6e6961;
+  --object-foil: #e4e0d6;
+  --object-orange: #ff4500;
+  --object-orange-deep: #c23400;
+  --object-cover: #16120e;
+  --object-edge: #16120e;
+  --object-halo: none;
+
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-figures: 'Space Mono', ui-monospace, Menlo, monospace;
+  --font-body: 'DM Mono', ui-monospace, Menlo, monospace;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+
+  /* 8px spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  --page-margin: 16px;
+  --column-gap: 16px;
+  --section-gap: 96px;
+  --page-max-width: 1520px;
+  --header-height: 52px;
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0, 1); /* things arriving and coming to rest */
+  --ease-draw: cubic-bezier(0.6, 0, 0.2, 1); /* rules and strikes being drawn */
+  --duration-settle: 900ms;
+  --duration-draw: 700ms;
+
+  color-scheme: light;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --page-margin: 40px;
+    --column-gap: 24px;
+    --section-gap: 160px;
+  }
+}
+
+/* Dark theme: follows the phone or computer setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #16120e;
+    --color-ink: #f3f0e7;
+    --color-ink-muted: #a9a196;
+    --color-rule: #f3f0e7;
+    --color-rule-soft: rgba(243, 240, 231, 0.18);
+    --color-cell-hover: #201b16;
+    --color-desk: #27211b;
+    --color-signal-text: #ff6a33;
+    --object-paper: #f4f1e8;
+    --object-edge: #5c554c;
+    --object-halo: drop-shadow(0 0 1px rgba(244, 241, 232, 0.55));
+    color-scheme: dark;
+  }
+}
+
+/* Hindi: Devanagari falls back to Noto Sans Devanagari inside every face. */
+:lang(hi) {
+  --font-display: 'Space Grotesk', var(--font-devanagari);
+  --font-figures: 'Space Mono', var(--font-devanagari);
+  --font-body: 'DM Mono', var(--font-devanagari);
+}
