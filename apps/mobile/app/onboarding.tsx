@@ -175,8 +175,8 @@ export default function Onboarding() {
       </Text>
       {nativeAlarms ? (
         <>
+          <TestRing onBooked={() => void health.reload()} />
           <PermissionList health={health} />
-          <TestRing />
         </>
       ) : null}
     </Screen>

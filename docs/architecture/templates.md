@@ -15,7 +15,7 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
     {
       "key": "vehicle",
       "type": "text",
-      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "label": { "en": "Vehicle (name or number)", "hi": "गाड़ी (नाम या नंबर)" },
       "required": true,
       "placeholder": "KA 05 MN 4821"
     },

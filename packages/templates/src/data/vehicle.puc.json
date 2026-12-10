@@ -8,7 +8,7 @@
     {
       "key": "vehicle",
       "type": "text",
-      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "label": { "en": "Vehicle (name or number)", "hi": "गाड़ी (नाम या नंबर)" },
       "required": true,
       "placeholder": "AB12 CDE"
     },

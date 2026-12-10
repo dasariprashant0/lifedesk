@@ -42,7 +42,7 @@ export function PermissionList({ health }: { health: AlarmHealth }) {
 }
 
 /** Books a ring 10 seconds out that the planner never sees. */
-export function TestRing() {
+export function TestRing({ onBooked }: { onBooked?: () => void } = {}) {
   const { t } = useTranslation('you');
   const theme = useTheme();
   const [status, setStatus] = useState<string | null>(null);
@@ -55,6 +55,7 @@ export function TestRing() {
         body: t('alarmCheck.testBody'),
       });
       setStatus(t('alarmCheck.testBooked'));
+      onBooked?.();
     } catch (e) {
       setStatus(String(e));
     }
