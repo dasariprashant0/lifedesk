@@ -4,18 +4,23 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.text.TextUtils
+import android.view.View
+import androidx.core.widget.TextViewCompat
 import org.json.JSONObject
 import java.lang.ref.WeakReference
-import java.text.DateFormat
 import java.util.Date
 
 /** Full-screen ringing screen over the lock screen. Plain views so it works before the JS app starts. */
@@ -57,59 +62,133 @@ class RingActivity : Activity() {
       )
     }
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    @Suppress("DEPRECATION")
+    window.statusBarColor = Midnight.BACKGROUND
+    @Suppress("DEPRECATION")
+    window.navigationBarColor = Midnight.BACKGROUND
   }
 
-  private fun buildView(): LinearLayout {
+  private fun buildView(): View {
     val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt() }
+    val private = AlarmStore(this).private
+    val title = if (private) getString(R.string.munshi_private_title) else alarm.title
+    val body = if (private) "" else alarm.body
+    val locale = resources.configuration.locales[0]
+
     val root = LinearLayout(this).apply {
       orientation = LinearLayout.VERTICAL
-      gravity = Gravity.CENTER
-      setBackgroundColor(Color.parseColor("#16120E"))
-      setPadding(dp(24), dp(48), dp(24), dp(48))
+      setBackgroundColor(Midnight.BACKGROUND)
+      fitsSystemWindows = true
+      setPadding(dp(24), dp(24), dp(24), dp(24))
     }
-    root.addView(TextView(this).apply {
-      text = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(alarm.fireAtMs))
-      setTextColor(Color.parseColor("#FAFAF5"))
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, 56f)
-      typeface = Typeface.MONOSPACE
-      gravity = Gravity.CENTER
-    })
-    root.addView(TextView(this).apply {
-      // Shown over the lock screen, so with app lock on it says only "Reminder".
-      text = if (AlarmStore(this@RingActivity).private) getString(R.string.munshi_private_title) else alarm.title
-      setTextColor(Color.parseColor("#FAFAF5"))
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-      gravity = Gravity.CENTER
-      setPadding(0, dp(16), 0, dp(8))
-    })
-    if (alarm.body.isNotEmpty() && !AlarmStore(this).private) {
-      root.addView(TextView(this).apply {
-        text = alarm.body
-        setTextColor(Color.parseColor("#B8B2A7"))
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-        gravity = Gravity.CENTER
-      })
+
+    // Top line: a pulsing dot with "Ringing", and the app name, like the app's screen eyebrows.
+    val top = LinearLayout(this).apply {
+      orientation = LinearLayout.HORIZONTAL
+      gravity = Gravity.CENTER_VERTICAL
     }
-    val buttons = LinearLayout(this).apply {
+    val dot = View(this).apply {
+      background = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setColor(Midnight.ACCENT)
+      }
+    }
+    top.addView(dot, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(8) })
+    top.addView(label(getString(R.string.munshi_ringing), Midnight.INK), LinearLayout.LayoutParams(0, WRAP, 1f))
+    top.addView(label(getString(R.string.munshi_app_name), Midnight.MUTED))
+    root.addView(top)
+    pulse(dot)
+
+    // Middle: date, the big time, then what it is for.
+    val middle = LinearLayout(this).apply {
       orientation = LinearLayout.VERTICAL
-      setPadding(0, dp(48), 0, 0)
+      gravity = Gravity.CENTER_VERTICAL
     }
-    buttons.addView(button(getString(R.string.munshi_action_stop), "#E8590C", dp) { send(AlarmReceiver.ACTION_DISMISS) })
-    buttons.addView(button(getString(R.string.munshi_action_snooze), "#2B2621", dp) { send(AlarmReceiver.ACTION_SNOOZE) })
-    buttons.addView(button(getString(R.string.munshi_action_done), "#2B2621", dp) { send(AlarmReceiver.ACTION_DONE) })
-    root.addView(buttons, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    val dateText = android.text.format.DateFormat.format(
+      android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"),
+      alarm.fireAtMs,
+    ).toString()
+    middle.addView(label(dateText, Midnight.MUTED))
+    middle.addView(TextView(this).apply {
+      text = android.text.format.DateFormat.getTimeFormat(this@RingActivity).format(Date(alarm.fireAtMs))
+      setTextColor(Midnight.INK)
+      typeface = Fonts.display(this@RingActivity)
+      letterSpacing = -0.02f
+      maxLines = 1
+      includeFontPadding = false
+      // Space Mono 96 per the design; shrinks rather than wraps at large font sizes or long 12-hour times.
+      TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 40, 96, 2, TypedValue.COMPLEX_UNIT_SP)
+    }, LinearLayout.LayoutParams(MATCH, dp(112)).apply { topMargin = dp(8) })
+    middle.addView(rule(dp), LinearLayout.LayoutParams(MATCH, dp(1)).apply { topMargin = dp(16); bottomMargin = dp(16) })
+    middle.addView(TextView(this).apply {
+      text = title
+      setTextColor(Midnight.INK)
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+      typeface = Fonts.text(this@RingActivity, title, medium = true)
+      setLineSpacing(0f, 1.25f)
+    })
+    if (body.isNotEmpty()) {
+      middle.addView(TextView(this).apply {
+        text = body
+        setTextColor(Midnight.MUTED)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        typeface = Fonts.text(this@RingActivity, body)
+        setLineSpacing(0f, 1.4f)
+      }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8) })
+    }
+    root.addView(middle, LinearLayout.LayoutParams(MATCH, 0, 1f))
+
+    // Bottom: Stop is the one solid lime button; Snooze and Mark done are outlined, side by side.
+    root.addView(button(getString(R.string.munshi_action_stop), solid = true, dp) { send(AlarmReceiver.ACTION_DISMISS) },
+      LinearLayout.LayoutParams(MATCH, dp(64)))
+    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    row.addView(button(getString(R.string.munshi_action_snooze), solid = false, dp) { send(AlarmReceiver.ACTION_SNOOZE) },
+      LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginEnd = dp(6) })
+    row.addView(button(getString(R.string.munshi_action_done), solid = false, dp) { send(AlarmReceiver.ACTION_DONE) },
+      LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(6) })
+    root.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(12) })
     return root
   }
 
-  private fun button(label: String, color: String, dp: (Int) -> Int, onClick: () -> Unit) = Button(this).apply {
-    text = label
-    setTextColor(Color.WHITE)
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-    setBackgroundColor(Color.parseColor(color))
-    minHeight = dp(64)
+  private fun label(text: String, color: Int) = TextView(this).apply {
+    this.text = text.uppercase(resources.configuration.locales[0])
+    setTextColor(color)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+    typeface = Fonts.text(this@RingActivity, text, medium = true)
+    letterSpacing = 0.08f
+  }
+
+  private fun rule(dp: (Int) -> Int) = View(this).apply { setBackgroundColor(Midnight.RULE) }
+
+  private fun button(text: String, solid: Boolean, dp: (Int) -> Int, onClick: () -> Unit) = TextView(this).apply {
+    this.text = text
+    gravity = Gravity.CENTER
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, if (solid) 18f else 15f)
+    typeface = Fonts.text(this@RingActivity, text, medium = true)
+    setTextColor(if (solid) Midnight.ON_ACCENT else Midnight.INK)
+    maxLines = 1
+    ellipsize = TextUtils.TruncateAt.END
+    setPadding(dp(12), 0, dp(12), 0)
+    isClickable = true
+    isFocusable = true
+    contentDescription = text
+    // Square corners and a 1px line: Monoline's radius is 0 and border-width 1.
+    val shape = GradientDrawable().apply {
+      setColor(if (solid) Midnight.ACCENT else Color.TRANSPARENT)
+      if (!solid) setStroke(dp(1), Midnight.LINE)
+    }
+    background = RippleDrawable(ColorStateList.valueOf(if (solid) Midnight.PRESS_ON_ACCENT else Midnight.WASH), shape, null)
     setOnClickListener { onClick() }
-    layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-      topMargin = dp(12)
+  }
+
+  /** A slow breathing dot, so the screen reads as live, not frozen. Skipped when animations are off. */
+  private fun pulse(view: View) {
+    if (android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) return
+    ObjectAnimator.ofFloat(view, View.ALPHA, 1f, 0.25f).apply {
+      duration = 900
+      repeatMode = ValueAnimator.REVERSE
+      repeatCount = ValueAnimator.INFINITE
+      start()
     }
   }
 
@@ -134,6 +213,8 @@ class RingActivity : Activity() {
   }
 
   companion object {
+    private const val MATCH = LinearLayout.LayoutParams.MATCH_PARENT
+    private const val WRAP = LinearLayout.LayoutParams.WRAP_CONTENT
     private var current: WeakReference<RingActivity>? = null
 
     fun intent(context: Context, alarm: Alarm): Intent =

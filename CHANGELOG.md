@@ -24,6 +24,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - The alarm screen is posted on its own high-importance channel instead of a silenced one, which some phones treated as low priority and showed no alarm screen for.
 - Reminder health checks Xiaomi's "Show on lock screen" and background pop-up switches, links Vivo and iQOO to theirs, and flags an alarm volume of zero.
 
+### Design
+- The ringing screen follows the app's design: the midnight theme, Space Mono time, DM Mono text (Noto Sans Devanagari for Hindi), a lime Stop with outlined Snooze and Mark done, and a breathing "Ringing" dot.
+- New bottom tabs with line icons and an accent marker, sitting above the phone's gesture or button bar instead of under it.
+
 ### Performance
 - The Things list renders lazily, so hundreds of items scroll smoothly on low-end phones.
 
