@@ -2,6 +2,7 @@ appId: com.prashantdasari.munshi
 ---
 - launchApp:
     clearState: true
+- runFlow: common/dismiss.yaml
 - extendedWaitUntil:
     visible: 'Get started'
     timeout: 30000

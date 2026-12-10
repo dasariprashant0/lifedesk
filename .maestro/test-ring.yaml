@@ -1,6 +1,7 @@
 appId: com.prashantdasari.munshi
 ---
 - launchApp
+- runFlow: common/dismiss.yaml
 - tapOn:
     id: 'tab-you'
 - tapOn: 'Reminder health'

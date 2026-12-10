@@ -11,10 +11,15 @@ mkdir -p "$OUT"
 : > "$OUT/failures.txt"
 
 flow() { # flow <file> [prefix]
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
   (cd "$OUT" && "$M" test -e P="${2:-en}" "$OLDPWD/.maestro/$1" --test-output-dir "$OUT/maestro-${2:-en}-${1%.yaml}") \
     || echo "$1 (${2:-en})" >> "$OUT/failures.txt"
 }
 
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+# Let the launcher settle, and keep system "isn't responding" dialogs off the screen.
+sleep 30
+adb shell settings put global hide_error_dialogs 1
 adb install -r "$APK"
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb logcat -c

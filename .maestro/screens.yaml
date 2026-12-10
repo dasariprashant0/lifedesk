@@ -2,6 +2,7 @@ appId: com.prashantdasari.munshi
 # Tabs are tapped by testID so the flow works in any language.
 ---
 - launchApp
+- runFlow: common/dismiss.yaml
 - waitForAnimationToEnd
 - takeScreenshot: ${P}-10-today
 - tapOn:

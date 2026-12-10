@@ -1,6 +1,7 @@
 appId: com.prashantdasari.munshi
 ---
 - launchApp
+- runFlow: common/dismiss.yaml
 - tapOn: 'Add'
 - waitForAnimationToEnd
 - takeScreenshot: 20-add-list
@@ -22,6 +23,7 @@ appId: com.prashantdasari.munshi
 - waitForAnimationToEnd
 - takeScreenshot: 24-quick-after
 - launchApp
+- runFlow: common/dismiss.yaml
 - tapOn:
     id: 'tab-things'
 - waitForAnimationToEnd
