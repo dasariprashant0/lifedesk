@@ -21,7 +21,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
-import { setKv, type AppDb } from '@/db';
+import { getKv, setKv, type AppDb } from '@/db';
 import i18n from '@/i18n';
 import { applySettings, deviceTimeZone } from '@/lib/format';
 
@@ -63,6 +63,33 @@ export async function shareBackup(appDb: AppDb, passphrase?: string): Promise<vo
     mimeType: 'application/json',
     dialogTitle: i18n.t('you:backup.shareTitle'),
   });
+  // The share sheet can't tell us where the file went, so a finished share counts as a backup.
+  setKv(appDb.db, 'backup.lastAt', new Date(now).toISOString());
+}
+
+const DAY = 86_400_000;
+export const BACKUP_EVERY_DAYS = 30;
+
+export function lastBackupAt(appDb: AppDb): string | null {
+  return getKv<string>(appDb.db, 'backup.lastAt') ?? null;
+}
+
+/**
+ * Everything lives on this phone, so Today asks for a backup once there is something to lose:
+ * a month after the last one, or a week after the first item if there has never been one.
+ * "Later" quiets it for a week.
+ */
+export function backupDue(appDb: AppDb, now: number, firstItemAt: string | null): boolean {
+  if (!firstItemAt) return false;
+  const quietUntil = getKv<string>(appDb.db, 'backup.quietUntil');
+  if (quietUntil && Date.parse(quietUntil) > now) return false;
+  const last = lastBackupAt(appDb);
+  const since = last ? Date.parse(last) : Date.parse(firstItemAt);
+  return now - since > (last ? BACKUP_EVERY_DAYS : 7) * DAY;
+}
+
+export function quietBackupNudge(appDb: AppDb, now: number) {
+  setKv(appDb.db, 'backup.quietUntil', new Date(now + 7 * DAY).toISOString());
 }
 
 // Before Delete everything or a restore, the app keeps one copy of what was there, so a wrong tap or the

@@ -22,7 +22,12 @@
     "missed_one": "1 reminder didn't go off while the phone was off or the app was stopped",
     "missed_other": "{{count}} reminders didn't go off while the phone was off or the app was stopped",
     "missedSeen": "Got it",
-    "later": "Later"
+    "later": "Later",
+    "backupDue": "Back up your reminders. Everything is only on this phone.",
+    "backupNever": "You haven’t made a backup yet.",
+    "backupLast": "Last backup {{date}}.",
+    "backupNow": "Back up now",
+    "backupLater": "Later"
   },
   "things": {
     "empty": "Nothing tracked yet.",

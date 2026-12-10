@@ -142,12 +142,36 @@ class RingActivity : Activity() {
     root.addView(button(getString(R.string.munshi_action_stop), solid = true, dp) { send(AlarmReceiver.ACTION_DISMISS) },
       LinearLayout.LayoutParams(MATCH, dp(64)))
     val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-    row.addView(button(getString(R.string.munshi_action_snooze), solid = false, dp) { send(AlarmReceiver.ACTION_SNOOZE) },
+    row.addView(button(getString(R.string.munshi_action_snooze), solid = false, dp) { snoozeChoices(row, dp) },
       LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginEnd = dp(6) })
     row.addView(button(getString(R.string.munshi_action_done), solid = false, dp) { send(AlarmReceiver.ACTION_DONE) },
       LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(6) })
     root.addView(row, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(12) })
     return root
+  }
+
+  /** Snooze opens three choices in place of Snooze and Mark done. */
+  private fun snoozeChoices(row: LinearLayout, dp: (Int) -> Int) {
+    row.removeAllViews()
+    val now = System.currentTimeMillis()
+    val tomorrow = java.util.Calendar.getInstance().apply {
+      add(java.util.Calendar.DAY_OF_YEAR, 1)
+      set(java.util.Calendar.HOUR_OF_DAY, 9)
+      set(java.util.Calendar.MINUTE, 0)
+      set(java.util.Calendar.SECOND, 0)
+      set(java.util.Calendar.MILLISECOND, 0)
+    }.timeInMillis
+    listOf(
+      R.string.munshi_snooze_10 to now + 10 * 60_000L,
+      R.string.munshi_snooze_60 to now + 60 * 60_000L,
+      R.string.munshi_snooze_tomorrow to tomorrow,
+    ).forEachIndexed { i, (label, until) ->
+      row.addView(button(getString(label), solid = false, dp) { send(AlarmReceiver.ACTION_SNOOZE, until) },
+        LinearLayout.LayoutParams(0, dp(56), 1f).apply {
+          if (i > 0) marginStart = dp(4)
+          if (i < 2) marginEnd = dp(4)
+        })
+    }
   }
 
   private fun label(text: String, color: Int) = TextView(this).apply {
@@ -192,13 +216,14 @@ class RingActivity : Activity() {
     }
   }
 
-  private fun send(action: String) {
+  private fun send(action: String, snoozeUntil: Long = 0L) {
     sendBroadcast(
       Intent(this, AlarmReceiver::class.java)
         .setAction(action)
         .putExtra(AlarmReceiver.EXTRA_CODE, alarm.requestCode)
         .putExtra(AlarmReceiver.EXTRA_KEY, alarm.key)
-        .putExtra(AlarmReceiver.EXTRA_ALARM, alarm.toJson().toString()),
+        .putExtra(AlarmReceiver.EXTRA_ALARM, alarm.toJson().toString())
+        .putExtra(AlarmReceiver.EXTRA_SNOOZE_UNTIL, snoozeUntil),
     )
     finish()
   }

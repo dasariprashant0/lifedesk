@@ -114,7 +114,7 @@ object Notifications {
       .setAutoCancel(false)
       .addAction(0, context.getString(R.string.munshi_action_stop), actionIntent(context, AlarmReceiver.ACTION_DISMISS, alarm))
       .addAction(0, context.getString(R.string.munshi_action_done), actionIntent(context, AlarmReceiver.ACTION_DONE, alarm))
-      .addAction(0, context.getString(R.string.munshi_action_snooze), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
+      .addAction(0, context.getString(R.string.munshi_action_snooze_10), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
     hideOnLockScreen(context, b, channel)
     val n = b.build()
     if (!silent) n.flags = n.flags or Notification.FLAG_INSISTENT

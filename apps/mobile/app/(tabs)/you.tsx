@@ -8,7 +8,10 @@ import { Alert, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { isAppLockOn, setAppLock } from '@/components/AppLock';
+import { useDb } from '@/db';
 import { useItems } from '@/db/hooks';
+import { lastBackupAt } from '@/services/backup';
+import { date } from '@/lib/format';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
@@ -23,6 +26,7 @@ export default function YouScreen() {
   const health = useAlarmHealth();
   // Settings that only matter once something uses them: lent money for the payment name, home help for leaves.
   const items = useItems();
+  const lastBackup = lastBackupAt(useDb());
   const live = items.filter((i) => !i.deletedAt);
   const lends = settings.currency === 'INR' || live.some((i) => i.moneyDirection === 'receive');
   const hasHelp = live.some((i) => i.schedule.kind === 'daily_service');
@@ -103,7 +107,8 @@ export default function YouScreen() {
 
       <Row
         title={t('backup.title')}
-        meta={t('backup.linkHelp')}
+        meta={lastBackup ? t('backup.last', { date: date(lastBackup.slice(0, 10)) }) : t('backup.never')}
+        metaColor={lastBackup ? 'muted' : 'danger'}
         trailing="›"
         onPress={() => router.push('/backup')}
       />

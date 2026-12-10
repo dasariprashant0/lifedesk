@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -16,6 +16,7 @@ import { useAnswered, useItems } from '@/db/hooks';
 import { logEntryFor, quickActions } from '@/lib/actions';
 import { date, deviceTimeZone, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
+import { backupDue, lastBackupAt, quietBackupNudge } from '@/services/backup';
 import { answer } from '@/services/planner';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
@@ -23,7 +24,8 @@ export default function TodayScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
-  const { db, ctx } = useDb();
+  const appDb = useDb();
+  const { db, ctx } = appDb;
   const items = useItems();
   const answered = useAnswered();
   const now = useNow();
@@ -114,6 +116,14 @@ export default function TodayScreen() {
     );
   };
 
+  const [, setQuieted] = useState(0);
+  const firstItemAt = items.reduce<string | null>(
+    (min, i) => (min === null || i.createdAt < min ? i.createdAt : min),
+    null,
+  );
+  const showBackup = backupDue(appDb, now, firstItemAt);
+  const lastBackup = lastBackupAt(appDb);
+
   const empty = needsYou.length === 0 && checkins.length === 0 && upcoming.length === 0;
 
   return (
@@ -126,6 +136,28 @@ export default function TodayScreen() {
           <Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />
         </View>
       }>
+      {showBackup ? (
+        <View style={{ gap: theme.values.s2 }}>
+          <Text>{t('today.backupDue')}</Text>
+          <Text variant="small" color="muted">
+            {lastBackup
+              ? t('today.backupLast', { date: date(lastBackup.slice(0, 10)) })
+              : t('today.backupNever')}
+          </Text>
+          <View style={{ flexDirection: 'row', gap: theme.values.s2 }}>
+            <Button variant="line" label={t('today.backupNow')} onPress={() => router.push('/backup')} />
+            <Button
+              variant="ghost"
+              label={t('today.backupLater')}
+              onPress={() => {
+                quietBackupNudge(appDb, Date.now());
+                setQuieted((n) => n + 1);
+              }}
+            />
+          </View>
+        </View>
+      ) : null}
+
       {missed.length > 0 ? (
         <View style={{ gap: theme.values.s2 }}>
           <Text color="danger">{t('today.missed', { count: missed.length })}</Text>

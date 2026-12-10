@@ -11,6 +11,7 @@ import {
   pickBackup,
   shareBackup,
   shareCsv,
+  lastBackupAt,
   snapshotDate,
   undoLastChange,
   type PickedBackup,
@@ -28,6 +29,7 @@ export default function BackupScreen() {
   const [firstRun] = useState(() => !getKv(appDb.db, 'onboarded'));
   const [status, setStatus] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState(snapshotDate);
+  const [lastAt, setLastAt] = useState(() => lastBackupAt(appDb));
   const [lockOn, setLockOn] = useState(false);
   const [pass, setPass] = useState('');
   const [pass2, setPass2] = useState('');
@@ -54,6 +56,7 @@ export default function BackupScreen() {
     setStatus(lockOn ? t('backup.lock.working') : null);
     try {
       await shareBackup(appDb, lockOn ? pass : undefined);
+      setLastAt(lastBackupAt(appDb));
       setStatus(t(lockOn ? 'backup.lock.shared' : 'backup.shared'));
     } catch (e) {
       setStatus(t('backup.error.shareFailed', { detail: e instanceof Error ? e.message : String(e) }));
@@ -136,6 +139,9 @@ export default function BackupScreen() {
   return (
     <Screen title={t('backup.title')} onBack={() => router.back()}>
       <Text color="muted">{t('backup.intro')}</Text>
+      <Text variant="label" color={lastAt ? 'muted' : 'danger'}>
+        {lastAt ? t('backup.last', { date: date(lastAt.slice(0, 10)) }) : t('backup.never')}
+      </Text>
       <View style={{ gap: theme.values.s3 }}>
         <View style={{ flexDirection: 'row' }}>
           <Chip label={t('backup.lock.toggle')} selected={lockOn} onPress={() => setLockOn(!lockOn)} />
