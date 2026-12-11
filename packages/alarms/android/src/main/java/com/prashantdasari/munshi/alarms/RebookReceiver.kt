@@ -74,8 +74,9 @@ class RebookReceiver : BroadcastReceiver() {
       for (alarm in store.all()) {
         if (alarm.tz != previous) continue
         // fireAt (the planner's ISO string) is left alone: the app re-plans on its next open, sees the
-        // item's new zone and replaces this alarm with one whose fireAt matches.
-        store.put(alarm.copy(fireAtMs = sameWallClock(alarm.fireAtMs, from, current)))
+        // item's new zone and replaces this alarm with one whose fireAt matches. The alarm takes the new
+        // zone too, so a trip there and back without opening the app brings it home again.
+        store.put(alarm.copy(fireAtMs = sameWallClock(alarm.fireAtMs, from, current), tz = current.id))
       }
     }
   }

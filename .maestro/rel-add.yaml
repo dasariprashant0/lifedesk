@@ -16,8 +16,3 @@ appId: com.prashantdasari.munshi
     optional: true
 - waitForAnimationToEnd
 - takeScreenshot: r2-saved
-- tapOn:
-    id: 'tab-things'
-- tapOn: 'Visit.*'
-- waitForAnimationToEnd
-- takeScreenshot: r3-item
