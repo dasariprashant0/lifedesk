@@ -70,6 +70,8 @@ function recordBooked(db: Db, booked: AlarmRequest[], cancelled: AlarmRequest[],
  * next run (app open or the twice-daily watchdog) as earlier ones fire.
  */
 export const MAX_PLANNED_ALARMS = 400;
+/** How far ahead the planner looks for an item's next alert when none falls inside the window. */
+const FAR_DAYS = 3700;
 
 export class PlannerApplyError extends Error {
   constructor(readonly failed: { key: string; error: unknown }[]) {
@@ -113,11 +115,24 @@ export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptio
   const answered = answeredOccurrences(db, liveIds);
   const byId = new Map(live.map((i) => [i.id, i]));
 
+  const open = (a: PlannedAlert) => !answered.has(`${a.itemId}:${a.occurrenceOn}`);
   const planned = live
-    .flatMap((item) =>
-      planAlerts(item, { now: options.now, windowDays: options.windowDays, defaultAt: options.defaultAt }),
-    )
-    .filter((a) => !answered.has(`${a.itemId}:${a.occurrenceOn}`))
+    .flatMap((item) => {
+      const near = planAlerts(item, {
+        now: options.now,
+        windowDays: options.windowDays,
+        defaultAt: options.defaultAt,
+      }).filter(open);
+      if (near.length > 0) return near;
+      // Nothing inside the window: book the item's next alert anyway, so a reminder months ahead is with
+      // Android from the day it is saved and never depends on the background watchdog running.
+      const next = planAlerts(item, {
+        now: options.now,
+        windowDays: FAR_DAYS,
+        defaultAt: options.defaultAt,
+      }).find(open);
+      return next ? [next] : [];
+    })
     .sort((a, b) => (a.fireAt < b.fireAt ? -1 : a.fireAt > b.fireAt ? 1 : 0))
     .slice(0, MAX_PLANNED_ALARMS);
   const booked = await port.list();

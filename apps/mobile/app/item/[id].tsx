@@ -236,8 +236,8 @@ export default function ItemDetail() {
     return Array.isArray(v) ? v.join(', ') : String(v);
   };
 
-  // Android only holds about a month of alarms; later ones are booked as their date comes closer.
-  // Show the one that is planned so a reminder months away doesn't read as missing.
+  // The planner books each item's next alert, so this only shows when the 400-alarm cap pushed it out.
+  // Show the one that is planned so it doesn't read as missing.
   const planned = nextAlert[0]
     ? undefined
     : planAlerts(item, { now, windowDays: 3700 }).sort((a, b) => a.fireAt.localeCompare(b.fireAt))[0];

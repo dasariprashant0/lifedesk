@@ -83,6 +83,21 @@ describe('planner', () => {
     expect(keys(await alarms.list())).toEqual(['2027-03-15:1']);
   });
 
+  it('books the next alert of an item months away at once, without waiting for the window', async () => {
+    const { db, ctx, clock, alarms } = setup();
+    // The whole promise: an alarm months ahead must already be with Android, even if the app is never
+    // opened again and the background watchdog never runs.
+    addFromTemplate(db, ctx, 'dates.alarm', { label: 'Visa interview', on: '2027-06-10', at: '07:00' });
+    addFromTemplate(db, ctx, 'tax.advance_tax', {});
+    await runPlanner(db, alarms, { now: clock.now });
+    expect(keys(await alarms.list())).toEqual(['2026-12-15:0', '2026-12-15:1', '2027-06-10:0']);
+    // Items with something inside the window add nothing beyond it.
+    clock.now += 14 * DAY;
+    alarms.fireDue(clock.now);
+    await runPlanner(db, alarms, { now: clock.now });
+    expect(keys(await alarms.list())).toEqual(['2027-03-15:0', '2027-06-10:0']);
+  });
+
   it('cancels everything for a deleted or paused item', async () => {
     const { db, ctx, clock, alarms } = setup();
     const a = addFromTemplate(db, ctx, 'dates.alarm', { label: 'Flight', on: '2026-12-20', at: '05:00' });
