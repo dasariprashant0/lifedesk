@@ -1,0 +1,23 @@
+appId: com.prashantdasari.munshi
+# Saves one alarm far ahead through quick add. WHEN is passed in by scripts/reliability.sh.
+---
+- launchApp
+- runFlow: common/dismiss.yaml
+- tapOn: 'Type it'
+- inputText: ${WHEN}
+- hideKeyboard
+- waitForAnimationToEnd
+- takeScreenshot: r1-parsed
+- tapOn:
+    text: 'Save|Fill in the rest'
+- waitForAnimationToEnd
+- tapOn:
+    text: 'Save'
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: r2-saved
+- tapOn:
+    id: 'tab-things'
+- tapOn: 'Visit.*'
+- waitForAnimationToEnd
+- takeScreenshot: r3-item
