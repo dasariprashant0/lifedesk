@@ -129,13 +129,11 @@ export default function TodayScreen() {
   };
 
   // The home screen widget shows the same next three things, in the app's language.
-  const widgetRows = [...needsYou, ...upcoming, ...later]
-    .slice(0, 3)
-    .map((e) => ({
-      title: e.item.title,
-      on: e.occurrence.on,
-      ...(e.occurrence.at ? { at: e.occurrence.at } : {}),
-    }));
+  const widgetRows = [...needsYou, ...upcoming, ...later].slice(0, 3).map((e) => ({
+    title: e.item.title,
+    on: e.occurrence.on,
+    ...(e.occurrence.at ? { at: e.occurrence.at } : {}),
+  }));
   const widgetKey = JSON.stringify(widgetRows);
   useEffect(() => {
     void nativeAlarms
