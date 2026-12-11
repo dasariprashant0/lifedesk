@@ -13,7 +13,7 @@ Android Free MIT licence No account
 
 Renewals, bills, loans, staff pay, birthdays, medicine and alarms booked months ahead. One list on your phone. It rings before anything is late.
 
-[Download the preview APK](https://github.com/dasariprashant0/lifedesk/releases) Google Play after two weeks of closed testing.
+[Download the APK](https://github.com/dasariprashant0/lifedesk/releases) From GitHub. Updates show up in the app.
 
 - 001 Maya’s birthday 8 Dec Notify
 - 029 Electricity 184.00 The 5th Notify
@@ -108,7 +108,7 @@ Your list lives on your phone and nowhere else. A backup is a file you keep, loc
 
 ### Why a download, not Google Play?
 
-Google asks new apps for two weeks of closed testing before listing. Until then, a preview APK is on GitHub releases.
+Lifedesk is published on GitHub, where the code lives. Each version is signed with the same key, and the app tells you when a new one is out, so updates install over the old one and keep your data.
 
 ### What does it cost?
 
@@ -128,4 +128,4 @@ English and Hindi. Android only for now.
 
 ## Write it once. Forget it until it rings.
 
-[Download the preview APK](https://github.com/dasariprashant0/lifedesk/releases) Android · Free · From GitHub releases
+[Download the APK](https://github.com/dasariprashant0/lifedesk/releases) Android · Free · From GitHub releases

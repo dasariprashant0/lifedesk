@@ -7,7 +7,7 @@ Reminders for things that are months away, built for Android phones whose batter
 
 ## Download
 
-[**Download the latest APK**](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) (Android 7 or later). Every release is on the [releases page](https://github.com/dasariprashant0/lifedesk/releases).
+[**Download the APK from the releases page**](https://github.com/dasariprashant0/lifedesk/releases) (Android 7 or later). Pick the newest release and tap `lifedesk.apk`.
 
 Lifedesk is not on Google Play yet. To install, open the APK on your phone and allow your browser or file manager to install apps when Android asks. When a new version is out, Lifedesk shows it on Today with what changed. Tap Update and Android asks you to confirm; your data is kept.
 
