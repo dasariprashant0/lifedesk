@@ -11,7 +11,7 @@
   <string name="munshi_snooze_10">10 मिनट</string>
   <string name="munshi_action_snooze_10">10 मिनट बाद</string>
   <string name="munshi_snooze_60">1 घंटा</string>
-  <string name="munshi_snooze_tomorrow">कल सुबह 9 बजे</string>
+  <string name="munshi_snooze_tomorrow">कल सुबह 9\u00A0बजे</string>
   <string name="munshi_private_title">रिमाइंडर</string>
   <string name="munshi_ringing">बज रहा है</string>
   <string name="munshi_app_name" translatable="false">Lifedesk</string>
