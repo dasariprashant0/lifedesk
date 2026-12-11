@@ -1,0 +1,35 @@
+---
+import '../../styles/landing/closing.css';
+import { useTranslations, type Lang } from '../../i18n';
+import { links } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+const lastLine = t.closing.titleLines.length - 1;
+---
+
+<section class="closing page-grid" aria-labelledby="closing-title">
+  {/* No whitespace may sit between a line and its full stop, so the formatter leaves this alone. */}
+  <!-- prettier-ignore -->
+  <h2 id="closing-title" class="closing__title display-heading" data-reveal>
+    {t.closing.titleLines.map((line, i) => (
+      <span class="display-heading__line">
+        <span>{line}{i === lastLine && <span class="display-heading__stop">{t.common.fullStop}</span>}</span>
+      </span>
+    ))}
+  </h2>
+  <p class="closing__actions" data-reveal="manual">
+    <a class="button button--large" href={links.releases}>
+      {t.common.downloadApk}{' '}
+      <span class="button__arrow" aria-hidden="true">
+        &#8595;
+      </span>
+    </a>
+    <span class="fine-print" data-reveal="print">
+      {t.closing.note}
+    </span>
+  </p>
+</section>

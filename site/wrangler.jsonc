@@ -1,13 +1,13 @@
-// Landing page, privacy policy and terms at lifedesk.prashantdasari.com: static assets in ./public
-// behind a small Worker (src/worker.js) that adds Markdown content negotiation and headers.
+// The Lifedesk website at lifedesk.prashantdasari.com: the Astro build in ./dist behind a small
+// Worker (worker/index.js) that adds Markdown content negotiation and security headers.
 // Free plan. The custom domain route creates its DNS record on deploy.
-// Deploy from this folder: npx wrangler deploy
+// Deploy from this folder: npm run deploy
 {
   "name": "lifedesk-site",
-  "main": "src/worker.js",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",

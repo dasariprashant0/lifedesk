@@ -1,0 +1,80 @@
+---
+// The opening: the headline, the download button and a board of what's next,
+// with each item's days-to-go counted from today (src/scripts/landing/upcoming-board.ts).
+import '../../styles/landing/hero.css';
+import { useTranslations, type Lang } from '../../i18n';
+import { links } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { board } = t.hero;
+const lastLine = t.hero.titleLines.length - 1;
+---
+
+<section class="hero page-grid" aria-labelledby="hero-title">
+  <p class="hero__facts" data-reveal="rows">
+    {t.hero.facts.map((fact) => (
+      <span>{fact}</span>
+    ))}
+  </p>
+
+  {/* No whitespace may sit between a line and its full stop, so the formatter leaves this alone. */}
+  <!-- prettier-ignore -->
+  <h1 id="hero-title" class="hero__title display-heading" data-reveal>
+    {t.hero.titleLines.map((line, i) => (
+      <span class="display-heading__line">
+        <span>{line}{i === lastLine && <span class="display-heading__stop">{t.common.fullStop}</span>}</span>
+      </span>
+    ))}
+  </h1>
+
+  <div class="hero__intro" data-reveal="fade-up">
+    <p class="hero__summary">{t.hero.summary}</p>
+    <p class="hero__actions">
+      <a class="button" href={links.releases}>
+        {t.common.downloadApk}{' '}
+        <span class="button__arrow" aria-hidden="true">
+          &#8595;
+        </span>
+      </a>
+      <span class="fine-print">{t.hero.downloadNote}</span>
+    </p>
+  </div>
+
+  <div class="upcoming-board" data-reveal="manual">
+    <div class="upcoming-board__header" aria-hidden="true">
+      <span>{board.columns.days}</span>
+      <span>{board.columns.title}</span>
+      <span class="align-end">{board.columns.date}</span>
+      <span class="align-end hide-on-phone">{board.columns.loudness}</span>
+    </div>
+    <ol class="upcoming-board__rows" aria-label={board.label}>
+      {board.rows.map((row) => (
+        <li class="upcoming-board__row">
+          <span class="upcoming-board__days" data-due={row.due}>
+            {row.days}
+          </span>
+          <span class="upcoming-board__title">
+            {row.title} {row.amount && <span class="upcoming-board__amount">{row.amount}</span>}
+          </span>
+          <span class="upcoming-board__date align-end">{row.date}</span>
+          <span
+            class:list={[
+              'upcoming-board__loudness align-end hide-on-phone',
+              { 'upcoming-board__loudness--ring': row.rings },
+            ]}>
+            {row.loudness}
+          </span>
+          <i class="upcoming-board__rule" aria-hidden="true" />
+        </li>
+      ))}
+    </ol>
+    <p class="upcoming-board__note fine-print" data-reveal="print">
+      {board.note}
+    </p>
+  </div>
+</section>

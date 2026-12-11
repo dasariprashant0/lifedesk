@@ -1,0 +1,159 @@
+/* 02 Quick add: example lines on the left, the sentence and the form it fills on the right. */
+
+.example-lines {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.example-lines__button {
+  position: relative;
+  padding: 12px 0 12px 22px;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  color: var(--color-ink-muted);
+}
+
+/* a tick box before each line, filled orange on the one being shown */
+.example-lines__button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: 1px solid var(--color-ink-muted);
+}
+
+.example-lines__button:hover,
+.example-lines__button[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.example-lines__button[aria-pressed='true']::before {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+}
+
+.quick-add {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-rule);
+}
+
+.quick-add__sentence {
+  min-height: 2.2em;
+  margin-bottom: var(--space-4);
+  font: 500 clamp(28px, 4.2vw, 64px)/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* an opening quote hanging in the margin */
+.quick-add__sentence::before {
+  content: '\201C';
+  margin-left: -0.45em;
+  padding-right: 0.05em;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 899px) {
+  .quick-add__sentence::before {
+    margin-left: 0;
+  }
+}
+
+:lang(hi) .quick-add__sentence {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* a word the reader picked out, underlined in orange */
+.quick-add__token {
+  background-image: linear-gradient(var(--color-signal), var(--color-signal));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 3px;
+  transition: background-size 500ms var(--ease-draw);
+}
+
+.quick-add__token.is-matched {
+  background-size: 100% 3px;
+}
+
+.quick-add__caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  background: var(--color-signal);
+  vertical-align: -0.08em;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-add__caret {
+    display: none;
+  }
+}
+
+.quick-add__fields {
+  border-top: 1px solid var(--color-rule);
+}
+
+.quick-add__fields > div {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.quick-add__fields dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+:lang(hi) .quick-add__fields dt {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.quick-add__fields dd {
+  overflow: hidden;
+  font: 700 clamp(18px, 2.2vw, 30px)/1.15 var(--font-figures);
+  letter-spacing: -0.02em;
+}
+
+.quick-add__fields dd > span {
+  display: inline-block;
+}
+
+.quick-add__empty {
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-add__filled {
+    animation: field-fill-in 500ms var(--ease-settle) both;
+  }
+
+  @keyframes field-fill-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}

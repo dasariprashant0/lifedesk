@@ -1,0 +1,25 @@
+---
+// The numbered header every landing section opens with: "01  The list", then the big title.
+interface Props {
+  id: string;
+  number: string;
+  name: string;
+  lines: string[];
+}
+
+const { id, number, name, lines } = Astro.props;
+---
+
+<header class="section-header">
+  <p class="section-number" aria-hidden="true">
+    <span class="section-number__digits">{number}</span>
+    <span class="section-number__name">{name}</span>
+  </p>
+  <h2 {id} class="section-title display-heading" data-reveal>
+    {lines.map((line) => (
+      <span class="display-heading__line">
+        <span>{line}</span>
+      </span>
+    ))}
+  </h2>
+</header>

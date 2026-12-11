@@ -1,0 +1,62 @@
+---
+import '../../styles/site/site-header.css';
+import ViewModeSwitch from './ViewModeSwitch.astro';
+import { otherLang, pagePath, useTranslations, type Lang, type PageKey } from '../../i18n';
+import { links } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+  page?: PageKey;
+  sectionLinks: boolean;
+}
+
+const { lang, page, sectionLinks } = Astro.props;
+const t = useTranslations(lang);
+const other = otherLang(lang);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href={pagePath('home', lang)} aria-label={t.common.homeLabel}>
+      <img src="/icon.png" alt="" width="24" height="24" />
+      <span class="brand__name">Lifedesk</span>
+    </a>
+
+    <p class="site-header__date">
+      <time data-today>{t.meta.sampleDate}</time>
+    </p>
+
+    <nav class="site-header__nav" aria-label={t.header.navLabel}>
+      {sectionLinks && (
+        <>
+          <a class="hide-on-phone" href="#list">
+            {t.header.list}
+          </a>
+          <a class="hide-on-phone" href="#loudness">
+            {t.header.loudness}
+          </a>
+          <a class="hide-on-phone" href="#money">
+            {t.header.money}
+          </a>
+          <a class="hide-on-phone" href="#privacy">
+            {t.header.privacy}
+          </a>
+        </>
+      )}
+      {page && (
+        <a href={pagePath(page, other)} lang={other} hreflang={other}>
+          {t.common.otherLanguageName}
+        </a>
+      )}
+      {page && <ViewModeSwitch lang={lang} page={page} />}
+      <a class="site-header__download" href={links.releases}>
+        {t.header.getApk}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { showTodaysDate } from '../../scripts/todays-date';
+  showTodaysDate();
+</script>

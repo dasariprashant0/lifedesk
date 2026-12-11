@@ -1,0 +1,22 @@
+.not-found {
+  align-content: start;
+  row-gap: var(--space-3);
+  min-height: calc(100svh - var(--header-height) - 120px);
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+.not-found__code {
+  font: 700 clamp(132px, 22vw, 320px)/0.8 var(--font-display);
+  letter-spacing: -0.06em;
+  color: var(--color-signal);
+}
+
+.not-found__links {
+  display: grid;
+  gap: 8px;
+}
+
+.not-found__links a {
+  color: var(--color-signal-text);
+}

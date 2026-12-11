@@ -1,0 +1,435 @@
+/* 01 The list: the desk of paperwork and the ledger it files into. */
+
+.drawer__how-to {
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 900px) {
+  .drawer__how-to {
+    align-self: end;
+  }
+}
+
+/* ---------- the stage: desk on the left, ledger on the right ---------- */
+
+.drawer-stage {
+  position: relative;
+  align-content: start;
+  row-gap: 12px;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.drawer-stage__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.drawer-stage__figure,
+.drawer-stage__counts b {
+  font-family: var(--font-figures);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.drawer-stage__figure {
+  margin-right: 0.6em;
+}
+
+.drawer-stage__counts {
+  display: flex;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.drawer-stage__counts b {
+  display: inline-block;
+  min-width: 1ch;
+  margin-left: 0.4em;
+}
+
+/* the counts only mean something while the paper is being filed */
+.drawer-stage:not(.is-pinned-layout) .drawer-stage__counts {
+  display: none;
+}
+
+:lang(hi) .drawer-stage__bar {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- the desk ---------- */
+
+.desk {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 3.1;
+  background: var(--color-desk);
+  outline: 1px solid var(--color-rule-soft);
+  outline-offset: -1px;
+  container-type: size;
+}
+
+.desk__paper {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--width) * min(1cqw, 1.25cqh));
+  margin: 0;
+  transform: rotate(var(--rotation));
+  will-change: transform;
+}
+
+.desk__paper svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.desk__paper svg,
+.ledger__thumbnail svg {
+  filter: var(--object-halo);
+}
+
+.desk__empty-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: var(--space-2);
+  font: 500 clamp(20px, 2.2vw, 30px)/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-ink-muted);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:lang(hi) .desk__empty-note {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* ---------- the ledger ---------- */
+
+.ledger {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  border-top: 2px solid var(--color-rule);
+}
+
+/* columns: day, thumbnail, title, amount, button */
+.ledger__header,
+.ledger__row {
+  display: grid;
+  grid-template-columns: 6ch 30px minmax(0, 1fr) auto 7ch;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.ledger__header {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.ledger__row {
+  position: relative;
+  min-height: 40px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+  transition: color 400ms;
+}
+
+.ledger__day {
+  font: 700 clamp(17px, 1.7vw, 24px)/1 var(--font-figures);
+  letter-spacing: -0.02em;
+}
+
+.ledger__day--text {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ledger__row--later .ledger__day {
+  color: var(--color-ink-muted);
+}
+
+.ledger__thumbnail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+}
+
+.ledger__thumbnail svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+
+.ledger__thumbnail--empty::before {
+  content: '';
+  width: 10px;
+  height: 1px;
+  background: var(--color-ink-muted);
+}
+
+.ledger__title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.25;
+}
+
+.ledger__title small {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.ledger__amount {
+  font: 700 clamp(13px, 1.2vw, 17px) var(--font-figures);
+  white-space: nowrap;
+}
+
+.ledger__settle {
+  justify-self: end;
+  min-width: 7ch;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-rule);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ledger__settle:hover {
+  background: var(--color-ink);
+  color: var(--color-page);
+}
+
+/* the red pencil line through a settled row */
+.ledger__strike {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  right: calc(7ch + 4px);
+  height: 2px;
+  background: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-draw);
+  pointer-events: none;
+}
+
+.ledger__row.is-settled {
+  color: var(--color-ink-muted);
+}
+
+.ledger__row.is-settled .ledger__strike {
+  transform: scaleX(1);
+}
+
+.ledger__row.is-settled .ledger__settle {
+  border-color: var(--color-rule-soft);
+  color: var(--color-ink-muted);
+}
+
+.ledger__group-label {
+  padding: 14px 0 4px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.ledger__totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--color-rule);
+}
+
+.ledger__total-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.ledger__sum {
+  justify-self: end;
+  font: 700 clamp(34px, 4.4vw, 68px)/1 var(--font-figures);
+  letter-spacing: -0.04em;
+}
+
+.ledger__sum--small {
+  font-size: clamp(18px, 1.7vw, 24px);
+  letter-spacing: -0.02em;
+}
+
+:lang(hi)
+  :is(.ledger__header, .ledger__group-label, .ledger__total-label, .ledger__settle, .ledger__day--text) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- wide screens: desk and ledger side by side ---------- */
+
+@media (min-width: 900px) {
+  .drawer-stage {
+    row-gap: var(--space-2);
+  }
+
+  .desk {
+    grid-column: 1 / span 6;
+    align-self: center;
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .ledger {
+    grid-column: 7 / -1;
+  }
+
+  .ledger__header,
+  .ledger__row {
+    grid-template-columns: 6ch 40px minmax(0, 1fr) auto 7.5ch;
+    column-gap: var(--space-2);
+  }
+
+  .ledger__row {
+    min-height: 48px;
+  }
+
+  .ledger__thumbnail {
+    width: 40px;
+    height: 34px;
+  }
+
+  .ledger__day--text {
+    font-size: 12px;
+  }
+
+  .ledger__settle {
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  .ledger__strike {
+    right: calc(7.5ch + var(--space-2));
+  }
+}
+
+/* ---------- pinned: while paper is filed, the stage is exactly one screen tall ---------- */
+
+.drawer-stage.is-pinned-layout {
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  grid-template-rows: auto minmax(180px, 1fr) auto;
+}
+
+.drawer-stage.is-pinned-layout .desk {
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+@media (min-width: 900px) {
+  .drawer-stage.is-pinned-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: var(--space-4);
+  }
+
+  .drawer-stage.is-pinned-layout .desk {
+    width: 100%;
+    max-height: 100%;
+    align-self: center;
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .drawer-stage.is-pinned-layout .ledger {
+    align-self: center;
+  }
+}
+
+/* ---------- phones: the list gives up height so the desk is big enough to read ---------- */
+
+@media (max-width: 599px) {
+  .drawer-stage__caption {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .drawer-stage.is-pinned-layout {
+    row-gap: 10px;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    grid-template-rows: auto minmax(200px, 1fr) auto;
+  }
+
+  .ledger {
+    border-top-width: 1px;
+  }
+
+  .ledger__header {
+    display: none;
+  }
+
+  .ledger__row {
+    min-height: 29px;
+    padding: 1px 0;
+  }
+
+  .ledger__title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ledger__title small {
+    display: none;
+  }
+
+  .ledger__settle {
+    min-height: 26px;
+  }
+
+  .ledger__group-label {
+    padding: 6px 0 2px;
+    font-size: 10px;
+  }
+
+  .ledger__totals {
+    row-gap: 0;
+    padding-top: 6px;
+  }
+
+  .ledger__sum {
+    font-size: 30px;
+  }
+
+  .ledger__sum--small {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,32 @@
+/* Rolling digits (src/scripts/odometer.ts). */
+
+.odometer {
+  display: inline-flex;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: top;
+}
+
+.odometer__char,
+.odometer__digit {
+  display: inline-block;
+  height: 1em;
+}
+
+.odometer__digit {
+  overflow: hidden;
+}
+
+.odometer__strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--digit, 0) * -1em));
+  transition: transform 1100ms var(--ease-settle);
+  transition-delay: calc(var(--digit-index, 0) * 45ms);
+}
+
+.odometer__strip > span {
+  display: block;
+  height: 1em;
+}

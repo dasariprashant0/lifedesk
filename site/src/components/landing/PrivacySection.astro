@@ -1,0 +1,48 @@
+---
+// 05 Privacy. Four large zeros, the locked backup file and the plain explanation.
+import '../../styles/landing/privacy.css';
+import SectionHeader from './SectionHeader.astro';
+import { pagePath, useTranslations, type Lang } from '../../i18n';
+import { links } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { privacy } = t;
+---
+
+<section class="section page-grid" id="privacy" aria-labelledby="privacy-title">
+  <SectionHeader id="privacy-title" number={privacy.number} name={privacy.name} lines={privacy.title} />
+
+  <dl class="zero-counts" data-reveal>
+    {privacy.counts.map((thing) => (
+      <div>
+        <dt>{thing}</dt>
+        <dd>0</dd>
+      </div>
+    ))}
+  </dl>
+
+  <figure class="paper-figure paper-figure--backup column-side" data-reveal="set-down">
+    <svg viewBox="0 0 170 210" aria-hidden="true">
+      <use href="#paper-backup-file"></use>
+    </svg>
+    <figcaption class="figure-caption">
+      <span class="figure-caption__label">{t.common.figure} 5</span>
+      {privacy.backupCaption}
+    </figcaption>
+  </figure>
+
+  <div class="column-main">
+    <p class="body-text body-text--large" data-reveal="print">
+      {privacy.text}
+    </p>
+    <p class="link-row" data-reveal="rows">
+      <a href={links.source}>{privacy.readSource}</a>
+      <a href={pagePath('privacy', lang)}>{privacy.policy}</a>
+    </p>
+  </div>
+</section>
