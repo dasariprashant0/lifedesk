@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const HINDI_PAGES = ['dist/index-hi.html', 'dist/privacy-hi.html', 'dist/terms-hi.html'];
 const ALLOWED = new Set(
   // names, and technical terms the Hindi policy keeps as they are (file formats, ciphers)
-  'Lifedesk Android APK Google Play GitHub MIT English Drive WhatsApp Files md CSV PIN AES GCM scrypt'.split(
+  'Lifedesk Android APK Google Play GitHub MIT English Drive WhatsApp Files md CSV PIN IP AES GCM scrypt'.split(
     ' ',
   ),
 );

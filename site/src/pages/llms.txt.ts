@@ -14,7 +14,7 @@ Lifedesk is a free, open-source (MIT) Android app. It keeps one list of everythi
 
 - [Home](${absoluteUrl('/index.md')}): what the app does, with examples and FAQ
 - [Home, Hindi](${absoluteUrl('/index-hi.md')}): the same page in Hindi
-- [Privacy policy](${absoluteUrl('/privacy.md')}): what the app stores and where (nothing leaves the phone)
+- [Privacy policy](${absoluteUrl('/privacy.md')}): what the app stores and where (nothing about you leaves the phone)
 - [Terms of use](${absoluteUrl('/terms.md')})
 
 ## Optional
