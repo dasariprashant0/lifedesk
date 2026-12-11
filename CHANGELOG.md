@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+- Updates from GitHub: Today shows a new version with its notes, and Update installs it after Android asks. This is the only network request the app makes (ADR 0022).
+- Signed releases on GitHub, built from tags (`.github/workflows/release.yml`).
+
+### Fixed
+- Reminders months ahead are booked with Android the day they are saved, instead of waiting for the background watchdog.
+- Alarms return to home time after a trip to another time zone and back without opening the app.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added

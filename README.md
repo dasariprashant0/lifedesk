@@ -3,13 +3,13 @@
 [![CI](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Reminders for things that are months away, built for Android phones whose battery savers kill ordinary reminders. Renewals, bills, birthdays, medicines, money lent to a friend, and alarms on any date: Lifedesk books each one with Android the day you save it and shows you whether your phone will let it ring. Everything stays on your phone. No account, no ads, no network access.
+Reminders for things that are months away, built for Android phones whose battery savers kill ordinary reminders. Renewals, bills, birthdays, medicines, money lent to a friend, and alarms on any date: Lifedesk books each one with Android the day you save it and shows you whether your phone will let it ring. Everything stays on your phone. No account and no ads. The only time it goes online is to ask GitHub whether there is a newer version.
 
 ## Download
 
 [**Download the latest APK**](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) (Android 7 or later). Every release is on the [releases page](https://github.com/dasariprashant0/lifedesk/releases).
 
-Lifedesk is not on Google Play yet. To install, open the APK on your phone and allow your browser or file manager to install apps when Android asks. New versions install over the old one and keep your data. The app never goes online, so it can't tell you about updates: watch this repository's releases (Watch, Custom, Releases) to hear about them.
+Lifedesk is not on Google Play yet. To install, open the APK on your phone and allow your browser or file manager to install apps when Android asks. When a new version is out, Lifedesk shows it on Today with what changed. Tap Update and Android asks you to confirm; your data is kept.
 
 After installing, open You, then Reminder health, and tap "Test ring in 10 seconds" with the phone locked. If it doesn't ring, the screen lists the switches your phone needs.
 

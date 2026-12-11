@@ -335,7 +335,7 @@ Lifedesk is a free, open-source (MIT) Android app. It keeps one list of everythi
 
 - [Home]({SITE}index.md): what the app does, with examples and FAQ
 - [Home, Hindi]({SITE}index-hi.md): the same page in Hindi
-- [Privacy policy]({SITE}privacy.md): what the app stores and where (nothing leaves the phone)
+- [Privacy policy]({SITE}privacy.md): what the app stores and where (nothing about you leaves the phone)
 - [Terms of use]({SITE}terms.md)
 
 ## Optional

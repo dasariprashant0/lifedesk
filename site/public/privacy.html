@@ -87,7 +87,12 @@
           app with a message you can see and edit before sending.
         </li>
       </ul>
-      <p>Lifedesk itself makes no network requests.</p>
+      <p>
+        Lifedesk makes one kind of network request: when you open it, at most every six hours, it asks GitHub
+        (github.com) whether a newer version has been published, and downloads it only if you tap Update. That
+        request contains nothing about you or what you store; GitHub sees your IP address, as with any
+        website, under its own privacy policy.
+      </p>
 
       <h2>Permissions</h2>
       <table>
@@ -121,6 +126,16 @@
           <td>Fingerprint or face</td>
           <td>
             Only if you turn on App lock. The check happens in Android; Lifedesk never sees your fingerprint.
+          </td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td>Only to ask GitHub whether a newer version is out, and to download it when you tap Update.</td>
+        </tr>
+        <tr>
+          <td>Install apps</td>
+          <td>
+            To open Android's installer for an update you chose. Android asks you to confirm every time.
           </td>
         </tr>
       </table>

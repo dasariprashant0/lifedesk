@@ -57,18 +57,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     allowBackup: true,
     // Alarm permissions, receivers, the ring service and activity come from packages/alarms'
     // AndroidManifest.xml through manifest merging (docs/architecture/alarms.md#permissions).
-    permissions: [],
-    // The app never goes online (ADR 0003, ADR 0013), so release builds don't even ask for it:
-    // libraries declare INTERNET and old storage permissions that nothing here uses. Development builds
-    // keep INTERNET for the Metro connection.
+    // INTERNET is used only to ask GitHub for a newer release and download it, and installing it needs
+    // REQUEST_INSTALL_PACKAGES (ADR 0022). Nothing else goes online (ADR 0003, ADR 0013).
+    permissions: ['android.permission.INTERNET', 'android.permission.REQUEST_INSTALL_PACKAGES'],
+    // Libraries declare old storage permissions that nothing here uses.
     blockedPermissions:
       VARIANT === 'development'
         ? []
-        : [
-            'android.permission.INTERNET',
-            'android.permission.READ_EXTERNAL_STORAGE',
-            'android.permission.WRITE_EXTERNAL_STORAGE',
-          ],
+        : ['android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
   },
   plugins: [
     'expo-router',
@@ -104,6 +100,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     variant: VARIANT,
+    // The GitHub release tag this build is published as (set by .github/workflows/release.yml). Only builds
+    // with one check for updates.
+    releaseTag: process.env.RELEASE_TAG || undefined,
     eas: { projectId: EAS_PROJECT_ID },
   },
 });

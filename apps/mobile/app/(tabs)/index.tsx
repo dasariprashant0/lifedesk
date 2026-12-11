@@ -6,7 +6,7 @@ import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { AppState, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { useBudgetMonth } from '@/hooks/useBudgetMonth';
@@ -20,6 +20,7 @@ import { date, deviceTimeZone, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { nativeAlarms } from '@/services/alarms';
 import { backupDue, lastBackupAt, quietBackupNudge } from '@/services/backup';
+import { checkForUpdate, installUpdate, pendingUpdate, skipUpdate } from '@/services/update';
 import { answerWithUndo, replan } from '@/services/planner';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
@@ -149,6 +150,17 @@ export default function TodayScreen() {
   const showBackup = backupDue(appDb, now, firstItemAt);
   const lastBackup = lastBackupAt(appDb);
 
+  // A newer GitHub release: checked on open and whenever the app comes back to the front.
+  const [update, setUpdate] = useState(() => pendingUpdate(db));
+  const [installing, setInstalling] = useState(false);
+  const [updateFailed, setUpdateFailed] = useState(false);
+  useEffect(() => {
+    const check = () => void checkForUpdate(db, Date.now()).then(setUpdate);
+    check();
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && check());
+    return () => sub.remove();
+  }, [db]);
+
   const empty = needsYou.length === 0 && checkins.length === 0 && upcoming.length === 0;
 
   return (
@@ -161,6 +173,44 @@ export default function TodayScreen() {
           <Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />
         </View>
       }>
+      {update ? (
+        <View style={{ gap: theme.values.s2 }}>
+          <Text>{t('update.available', { version: update.tag.replace(/^v/, '') })}</Text>
+          {update.notes ? (
+            <Text variant="small" color="muted" numberOfLines={6}>
+              {update.notes}
+            </Text>
+          ) : null}
+          {updateFailed ? (
+            <Text variant="small" color="danger">
+              {t('update.failed')}
+            </Text>
+          ) : null}
+          <View style={{ flexDirection: 'row', gap: theme.values.s2 }}>
+            <Button
+              variant="solid"
+              label={installing ? t('update.downloading') : t('update.install')}
+              disabled={installing}
+              onPress={() => {
+                setInstalling(true);
+                setUpdateFailed(false);
+                installUpdate(update)
+                  .catch(() => setUpdateFailed(true))
+                  .finally(() => setInstalling(false));
+              }}
+            />
+            <Button
+              variant="ghost"
+              label={t('update.later')}
+              onPress={() => {
+                skipUpdate(db, update.tag);
+                setUpdate(undefined);
+              }}
+            />
+          </View>
+        </View>
+      ) : null}
+
       {showBackup ? (
         <View style={{ gap: theme.values.s2 }}>
           <Text>{t('today.backupDue')}</Text>

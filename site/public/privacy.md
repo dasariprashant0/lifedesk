@@ -27,7 +27,7 @@ Only when you do something that sends it, or when Android does so under your own
 - **Android's own backup.** If backup is on in your phone's settings, Android copies app data to your Google account. Google encrypts it, and on Android 9 and later it is protected by your screen lock. You can turn this off in Android Settings.
 - **Links you tap.** Reminders to someone who owes you money open WhatsApp or a payment app with a message you can see and edit before sending.
 
-Lifedesk itself makes no network requests.
+Lifedesk makes one kind of network request: when you open it, at most every six hours, it asks GitHub (github.com) whether a newer version has been published, and downloads it only if you tap Update. That request contains nothing about you or what you store; GitHub sees your IP address, as with any website, under its own privacy policy.
 
 ## Permissions
 
@@ -39,6 +39,8 @@ Lifedesk itself makes no network requests.
 | Run at start-up | To book your reminders again after the phone restarts or the time zone changes. |
 | Foreground service, wake lock, vibrate, Do Not Disturb access | To keep a ringing reminder going until you stop it, and to let it sound when you allow that. |
 | Fingerprint or face | Only if you turn on App lock. The check happens in Android; Lifedesk never sees your fingerprint. |
+| Internet | Only to ask GitHub whether a newer version is out, and to download it when you tap Update. |
+| Install apps | To open Android's installer for an update you chose. Android asks you to confirm every time. |
 
 ## Your choices and rights
 

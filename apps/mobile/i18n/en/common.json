@@ -249,5 +249,12 @@
   "widget": {
     "heading": "Next up",
     "empty": "Nothing coming up"
+  },
+  "update": {
+    "available": "Lifedesk {{version}} is out",
+    "install": "Update",
+    "downloading": "Downloading…",
+    "later": "Later",
+    "failed": "Couldn't download the update. Check your connection and try again."
   }
 }
