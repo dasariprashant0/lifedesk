@@ -43,6 +43,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   runtimeVersion: { policy: 'fingerprint' },
   android: {
     package: `${PACKAGE_ID}${v.packageSuffix}`,
+    // Set by .github/workflows/release.yml so each GitHub release installs over the last. EAS builds use
+    // the remote version code instead (eas.json appVersionSource).
+    ...(process.env.ANDROID_VERSION_CODE ? { versionCode: Number(process.env.ANDROID_VERSION_CODE) } : {}),
     adaptiveIcon: {
       backgroundColor: '#16120E',
       foregroundImage: './assets/images/android-icon-foreground.png',
