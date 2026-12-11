@@ -166,7 +166,11 @@ class RingActivity : Activity() {
       R.string.munshi_snooze_60 to now + 60 * 60_000L,
       R.string.munshi_snooze_tomorrow to tomorrow,
     ).forEachIndexed { i, (label, until) ->
-      row.addView(button(getString(label), solid = false, dp) { send(AlarmReceiver.ACTION_SNOOZE, until) },
+      val choice = button(getString(label), solid = false, dp) { send(AlarmReceiver.ACTION_SNOOZE, until) }.apply {
+        maxLines = 2
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+      }
+      row.addView(choice,
         LinearLayout.LayoutParams(0, dp(56), 1f).apply {
           if (i > 0) marginStart = dp(4)
           if (i < 2) marginEnd = dp(4)
