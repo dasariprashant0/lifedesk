@@ -8,7 +8,7 @@ export const GET: APIRoute = () => {
 
 > ${en.meta.description}
 
-Lifedesk is a free, open-source (MIT) Android app. It keeps one list of everything with a date, an amount due or a daily routine: renewals, bills, loans, household staff pay and attendance, money lent, birthdays, and alarms booked months ahead. Reminders go through Android's exact alarms, at a loudness the user picks. There is no account and no server; data stays on the phone. English and Hindi. Not yet on Google Play; a preview APK is published on GitHub releases.
+Lifedesk is a free, open-source (MIT) Android app. It keeps one list of everything with a date, an amount due or a daily routine: renewals, bills, loans, household staff pay and attendance, money lent, birthdays, and alarms booked months ahead. Reminders go through Android's exact alarms, at a loudness the user picks. There is no account and no server; data stays on the phone. English and Hindi. The APK is published on GitHub releases, and the app tells the user when a new version is out.
 
 ## Pages
 

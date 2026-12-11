@@ -21,7 +21,7 @@ export function homeMarkdown(lang: Lang): string {
     `> ${t.meta.description}`,
     hero.facts.join(' · '),
     hero.summary,
-    `[${t.common.downloadApk}](${links.releases}). ${hero.playStoreNote}`,
+    `[${t.common.downloadApk}](${links.releases}). ${hero.downloadNote}`,
     `## ${hero.board.label}`,
     list(
       hero.board.rows.map(

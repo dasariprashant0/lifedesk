@@ -14,7 +14,7 @@ export const en = {
     skipToContent: 'Skip to content',
     homeLabel: 'Lifedesk, home',
     otherLanguageName: 'हिन्दी',
-    downloadApk: 'Download the preview APK',
+    downloadApk: 'Download the APK',
     fullStop: '.',
     figure: 'Fig.',
   },
@@ -43,7 +43,7 @@ export const en = {
     titleLines: ['A ledger', 'that rings'],
     summary:
       'Renewals, bills, loans, staff pay, birthdays, medicine and alarms booked months ahead. One list on your phone. It rings before anything is late.',
-    playStoreNote: 'Google Play after two weeks of closed testing.',
+    downloadNote: 'From GitHub. Updates show up in the app.',
     board: {
       label: 'Next up',
       columns: { days: 'Days', title: 'Next up', date: 'When', loudness: 'Loudness' },
@@ -276,7 +276,7 @@ export const en = {
       {
         question: 'Why a download, not Google Play?',
         answer:
-          'Google asks new apps for two weeks of closed testing before listing. Until then, a preview APK is on GitHub releases.',
+          'Lifedesk is published on GitHub, where the code lives. Each version is signed with the same key, and the app tells you when a new one is out, so updates install over the old one and keep your data.',
       },
       {
         question: 'What does it cost?',

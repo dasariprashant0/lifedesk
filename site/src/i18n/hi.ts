@@ -16,7 +16,7 @@ export const hi: Dictionary = {
     skipToContent: 'सीधे सामग्री पर जाएँ',
     homeLabel: 'Lifedesk, मुखपृष्ठ',
     otherLanguageName: 'English',
-    downloadApk: 'परीक्षण संस्करण डाउनलोड करें (APK)',
+    downloadApk: 'ऐप उतारें (APK)',
     fullStop: '।',
     figure: 'चित्र',
   },
@@ -45,7 +45,7 @@ export const hi: Dictionary = {
     titleLines: ['बही-खाता', 'जो घंटी बजाए'],
     summary:
       'नवीनीकरण, बिल, किस्तें, घरेलू कर्मचारियों का वेतन, जन्मदिन, दवा और महीनों आगे के अलार्म। आपके फ़ोन पर एक सूची। देर होने से पहले घंटी बजती है।',
-    playStoreNote: 'दो सप्ताह के बंद परीक्षण के बाद Google Play पर।',
+    downloadNote: 'GitHub से। नया संस्करण ऐप में ही दिखता है।',
     board: {
       label: 'आगे क्या है',
       columns: { days: 'दिन', title: 'आगे क्या है', date: 'कब', loudness: 'आवाज़' },
@@ -253,7 +253,7 @@ export const hi: Dictionary = {
       {
         question: 'Google Play पर क्यों नहीं, डाउनलोड क्यों?',
         answer:
-          'नए ऐप को सूची में आने से पहले Google दो सप्ताह का बंद परीक्षण माँगता है। तब तक परीक्षण संस्करण GitHub पर है।',
+          'Lifedesk GitHub पर छपता है, जहाँ इसका कोड है। हर संस्करण पर एक ही कुंजी से हस्ताक्षर होते हैं, और नया संस्करण आने पर ऐप आपको बताता है, इसलिए नया संस्करण पुराने के ऊपर लगता है और आपकी जानकारी बनी रहती है।',
       },
       {
         question: 'इसका मूल्य क्या है?',
