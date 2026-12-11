@@ -3,9 +3,30 @@
   <string name="munshi_channel_notify">Reminders</string>
   <string name="munshi_channel_nag">Until done</string>
   <string name="munshi_channel_ring">Alarms</string>
+  <string name="munshi_channel_ring_screen">Alarm screen</string>
   <string name="munshi_channel_system">App status</string>
   <string name="munshi_action_stop">Stop</string>
   <string name="munshi_action_done">Mark done</string>
-  <string name="munshi_action_snooze">Snooze 10 min</string>
+  <string name="munshi_action_snooze">Snooze</string>
+  <string name="munshi_snooze_10">10 min</string>
+  <string name="munshi_action_snooze_10">Snooze 10 min</string>
+  <string name="munshi_snooze_60">1 hour</string>
+  <string name="munshi_snooze_tomorrow">Tomorrow 9\u00A0AM</string>
   <string name="munshi_private_title">Reminder</string>
+  <string name="munshi_ringing">Ringing</string>
+  <string name="munshi_app_name" translatable="false">Lifedesk</string>
+  <string name="munshi_widget_label">Lifedesk: next up</string>
+  <string name="munshi_widget_heading">Next up</string>
+  <string name="munshi_widget_description">The next three things you track</string>
+  <string name="munshi_widget_empty">Nothing coming up</string>
+  <string name="munshi_widget_today">Today</string>
+  <string name="munshi_widget_tomorrow">Tomorrow</string>
+  <plurals name="munshi_widget_in_days">
+    <item quantity="one">In %d day</item>
+    <item quantity="other">In %d days</item>
+  </plurals>
+  <plurals name="munshi_widget_late">
+    <item quantity="one">%d day late</item>
+    <item quantity="other">%d days late</item>
+  </plurals>
 </resources>

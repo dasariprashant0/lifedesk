@@ -70,5 +70,7 @@ export type Template = {
   checkin?: { options: CheckinKind[] };
   title: Localized;
   summary?: Localized;
-  onboarding?: { chip: boolean; order: number };
+  onboarding?: { chip: boolean; order: number; regions?: string[] };
+  /** ISO 3166 country codes where this template is offered. Missing means everywhere. */
+  regions?: string[];
 };

@@ -74,7 +74,15 @@ class AlarmStore(context: Context) {
       prefs.edit().putBoolean(KEY_PRIVATE, value).commit()
     }
 
+  /** The phone's zone when alarms were last booked or re-booked; a zone change is measured from it. */
+  var deviceZone: String?
+    get() = prefs.getString(KEY_ZONE, null)
+    set(value) {
+      if (value != prefs.getString(KEY_ZONE, null)) prefs.edit().putString(KEY_ZONE, value).commit()
+    }
+
   companion object {
+    private const val KEY_ZONE = "device_zone"
     private const val KEY_PRIVATE = "private"
     private const val PREFS = "munshi_alarms"
     private const val KEY_BOOKED = "booked"

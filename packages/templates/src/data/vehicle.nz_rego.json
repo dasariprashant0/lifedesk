@@ -1,0 +1,81 @@
+{
+  "id": "vehicle.nz_rego",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle licence (rego)",
+    "hi": "गाड़ी लाइसेंस (rego)"
+  },
+  "keywords": {
+    "en": ["rego", "vehicle licence", "licence label", "registration", "nzta", "renewal"],
+    "hi": ["लाइसेंस", "नवीनीकरण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Expires on",
+        "hi": "समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Rego · {vehicle}",
+    "hi": "Rego · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renew for 1 to 12 months at a time; most vehicles must be licensed continuously",
+    "hi": "{expiresOn:date} को समाप्त। एक बार में 1 से 12 महीने के लिए नवीनीकरण; ज़्यादातर गाड़ियों का लाइसेंस लगातार चालू रहना ज़रूरी है"
+  },
+  "regions": ["NZ"]
+}

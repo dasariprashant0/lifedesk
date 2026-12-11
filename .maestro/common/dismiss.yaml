@@ -1,0 +1,6 @@
+appId: com.prashantdasari.munshi
+# Slow emulators throw "isn't responding" dialogs for system apps; they block every tap.
+---
+- tapOn:
+    text: 'Wait'
+    optional: true

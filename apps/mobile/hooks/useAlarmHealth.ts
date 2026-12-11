@@ -6,19 +6,30 @@ import { nativeAlarms, type OemProfile, type PermissionKind, type PermissionStat
 import { lastAlarmError } from '@/services/planner';
 
 export type HealthCheck =
-  'notifications' | 'exactAlarm' | 'fullScreenIntent' | 'batteryUnrestricted' | 'ringChannelEnabled';
+  | 'notifications'
+  | 'exactAlarm'
+  | 'fullScreenIntent'
+  | 'lockScreen'
+  | 'batteryUnrestricted'
+  | 'ringChannelEnabled'
+  | 'alarmVolume';
 
 /** The switches that decide whether an alarm rings, and the settings page that fixes each. */
 export const HEALTH_CHECKS: { key: HealthCheck; kind: PermissionKind }[] = [
   { key: 'notifications', kind: 'notifications' },
   { key: 'exactAlarm', kind: 'exactAlarm' },
   { key: 'fullScreenIntent', kind: 'fullScreenIntent' },
+  { key: 'lockScreen', kind: 'lockScreen' },
   { key: 'batteryUnrestricted', kind: 'battery' },
   { key: 'ringChannelEnabled', kind: 'ringChannel' },
+  { key: 'alarmVolume', kind: 'alarmVolume' },
 ];
 
 /** Phone makers whose task killers stop alarms of apps without autostart. */
 export const AUTOSTART_OS = new Set(['hyperos', 'miui', 'funtouchos', 'originos', 'coloros']);
+
+/** Vivo and iQOO hide "Display on lock screen" in their own permission page, which apps can't read. */
+export const LOCK_SCREEN_OS = new Set(['funtouchos', 'originos']);
 
 export type AlarmHealth = {
   perms: PermissionState | null;

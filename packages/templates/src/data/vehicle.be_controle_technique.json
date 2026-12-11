@@ -1,0 +1,78 @@
+{
+  "id": "vehicle.be_controle_technique",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Car inspection (contrôle technique / keuring)",
+    "hi": "गाड़ी की जाँच (contrôle technique / keuring)"
+  },
+  "keywords": {
+    "en": [
+      "contrôle technique",
+      "controle technique",
+      "autokeuring",
+      "keuring",
+      "technische controle",
+      "car inspection"
+    ],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "1-ABC-123"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Inspection · {vehicle}",
+    "hi": "गाड़ी की जाँच · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. First inspection before the 4th anniversary of registration, then every year (Wallonia allows 2 years for some cars up to 8 years old).",
+    "hi": "{dueOn:date} तक। पहली जाँच पंजीकरण की चौथी वर्षगाँठ से पहले, फिर हर साल (Wallonia में 8 साल तक की कुछ कारों के लिए 2 साल)।"
+  },
+  "regions": ["BE"]
+}

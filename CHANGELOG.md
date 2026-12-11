@@ -4,6 +4,52 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+- Updates from GitHub: Today shows a new version with its notes, and Update installs it after Android asks. This is the only network request the app makes (ADR 0022).
+- Signed releases on GitHub, built from tags (`.github/workflows/release.yml`).
+
+### Fixed
+- Reminders months ahead are booked with Android the day they are saved, instead of waiting for the background watchdog.
+- Alarms return to home time after a trip to another time zone and back without opening the app.
+
+## [1.1.0] - 2026-12-07
+
+### Added
+- Home screen widget with the next three things; it hides titles when app lock is on.
+- Snooze on the ring screen offers 10 min, 1 hour or tomorrow 9 AM.
+- Undo bar after a quick answer or a delete.
+- Add to calendar: any dated item as an .ics file, with its repeat and a reminder the day before.
+- Backup reminder on Today, and the last backup date on Backup and You.
+- Bills without a fixed amount start from last time's payment.
+- Show me an example on an empty Today.
+- Templates for the phone's country: India-only templates show only on phones set to India, plus 58 templates for 25 other countries (ADR 0020).
+- Fresh installs start in the phone's currency and number format.
+- If the app's data file can't be opened, a recovery screen offers Try again, Save a copy of the file, and Start fresh (the old file is kept, not deleted), in English and Hindi.
+
+### Fixed
+- The planner books at most 400 alarms, soonest first, so a long list never hits Android's 500-alarm limit; an alarm the OS refuses no longer stops the rest from being booked.
+- The ring screen no longer brings up the PIN pad on a locked phone, so Stop works without unlocking.
+- A second Ring while the ring screen is open now shows the newer alarm, so its buttons act on the right one.
+- Backup and history files stay readable until the app you shared them to has finished copying.
+- Saving, answering and changing language can't get stuck on an alarm the OS refused; the error shows on Alarm check.
+- The boot and time-change receiver ignores broadcasts that aren't from the system.
+- After a time zone change, booked alarms move to the same local time in the new zone straight away, instead of ringing at the old home time until the app is next opened.
+- Filter chips and the plan link have a 48dp touch area.
+- A Ring no longer goes silent (vibration only) when the phone hands back an alarm tone the app can't open: it falls back to the system tone, then a tone bundled with the app. A ring with the alarm volume at zero raises it for the ring and puts it back after.
+- The alarm screen is posted on its own high-importance channel instead of a silenced one, which some phones treated as low priority and showed no alarm screen for.
+- Reminder health checks Xiaomi's "Show on lock screen" and background pop-up switches, links Vivo and iQOO to theirs, and flags an alarm volume of zero.
+
+### Design
+- The ringing screen follows the app's design: the midnight theme, Space Mono time, DM Mono text (Noto Sans Devanagari for Hindi), a lime Stop with outlined Snooze and Mark done, and a breathing "Ringing" dot.
+- New bottom tabs with line icons and an accent marker, sitting above the phone's gesture or button bar instead of under it.
+
+### Performance
+- The Things list renders lazily, so hundreds of items scroll smoothly on low-end phones.
+
+### Changed
+- Release builds no longer request the internet or storage permissions. The app never goes online.
+- Sample data and copy are neutral, not tied to one country.
+
 ## [1.0.0] - 2026-12-06
 
 First public release candidate. Everything below under 1.0.0 is what ships.

@@ -5,8 +5,12 @@ import { formatDate, type Locale } from '@munshi/core';
 import {
   answerOccurrence,
   applyAlarmEvents,
+  deleteItem,
   moveTimeZone,
+  restoreItem,
   runPlanner,
+  undoLogEntry,
+  type LogEntry,
   type PlannerOptions,
   type Db,
   type NewRow,
@@ -16,6 +20,7 @@ import {
 import { getKv, setKv } from '@/db';
 import i18n from '@/i18n';
 import { deviceTimeZone } from '@/lib/format';
+import { offerUndo } from '@/lib/undo';
 
 import { alarms, nativeAlarms } from './alarms';
 
@@ -40,12 +45,16 @@ const alertText: NonNullable<PlannerOptions['text']> = (item, alert) => ({
   }),
 });
 
+/**
+ * Never rejects: a screen that just saved something must not get stuck on an alarm the OS refused. The
+ * failure goes to `lastAlarmError`, which the alarm check screen and Today's reliability card show.
+ */
 export function replan(db: Db): Promise<void> {
   const next = running.then(() => runPlanner(db, alarms, { now: Date.now(), text: alertText }));
   running = next.then(() => {
     lastAlarmError = null;
   }, fail('planner failed'));
-  return next.then(() => undefined);
+  return running.then(() => undefined);
 }
 
 /** Marks an occurrence done, paid, came and so on, then replans. */
@@ -53,10 +62,36 @@ export async function answer(
   db: Db,
   ctx: WriteContext,
   entry: NewRow<'log_entries'> & { itemId: string; occurrenceOn: string },
-): Promise<void> {
-  await answerOccurrence(db, ctx, alarms, entry);
+): Promise<LogEntry> {
+  const { entry: logged } = await answerOccurrence(db, ctx, alarms, entry);
   await dismiss(entry.itemId);
   await replan(db);
+  return logged;
+}
+
+/** Answers, then offers "<title> · Paid  Undo" for a few seconds. */
+export async function answerWithUndo(
+  db: Db,
+  ctx: WriteContext,
+  entry: NewRow<'log_entries'> & { itemId: string; occurrenceOn: string },
+  title: string,
+): Promise<void> {
+  const logged = await answer(db, ctx, entry);
+  offerUndo(`${title} · ${i18n.t(`log.${logged.kind}`)}`, async () => {
+    undoLogEntry(db, ctx, logged.id);
+    await replan(db);
+  });
+}
+
+/** Deletes an item, then offers to take it back. */
+export async function deleteWithUndo(db: Db, ctx: WriteContext, id: string, title: string): Promise<void> {
+  deleteItem(db, ctx, id);
+  await dismiss(id);
+  await replan(db);
+  offerUndo(i18n.t('undo.deleted', { title }), async () => {
+    restoreItem(db, ctx, id);
+    await replan(db);
+  });
 }
 
 /** Stops a ring or snooze still going for an item the user just answered or deleted. */
@@ -75,7 +110,9 @@ export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
       await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents(), alertText);
   });
   running = next.catch(fail('alarm events failed'));
-  return next.then(() => replan(db));
+  // Replans even if applying events failed, and never rejects: callers fire and forget, and the failure
+  // is already on the alarm check screen.
+  return running.then(() => replan(db)).catch(() => undefined);
 }
 
 /** After travel, items set in the old home zone ring at the same wall-clock time in the new one. */

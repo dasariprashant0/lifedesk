@@ -16,7 +16,14 @@ const noRN = [
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['**/dist/*', '**/node_modules/*', '**/.expo/*', '.claude/*'],
+    ignores: [
+      '**/dist/*',
+      '**/node_modules/*',
+      '**/.expo/*',
+      '.claude/*',
+      'site/concepts/*',
+      'site/public/concepts/*',
+    ],
   },
   {
     settings: {
@@ -24,6 +31,11 @@ module.exports = defineConfig([
         typescript: { project: ['apps/mobile/tsconfig.json', 'packages/*/tsconfig.json'] },
       },
     },
+  },
+  // The landing site is plain browser JS; GSAP comes from a script tag.
+  {
+    files: ['site/public/**/*.js'],
+    languageOptions: { globals: { gsap: 'readonly', ScrollTrigger: 'readonly' } },
   },
   // Layering rules: docs/architecture/overview.md#layering-rules
   {

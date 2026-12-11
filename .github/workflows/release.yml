@@ -1,0 +1,79 @@
+name: Release
+
+# Signed APK on GitHub Releases, the way people get Lifedesk for now (Play is on hold).
+# Push a tag like v1.1.0 or v1.1.0-preview.7 from a commit on the release branch. The tag must start with
+# the app version in apps/mobile/package.json. A tag with a hyphen becomes a prerelease. Release notes come
+# from docs/releases/<tag>.md when it exists.
+#
+# Every APK is signed with the same release key (secrets LIFEDESK_KEYSTORE_BASE64 and
+# LIFEDESK_KEYSTORE_PASSWORD, alias lifedesk), so a new version installs over the old one and keeps the
+# user's data. The job fails if the APK is signed with any other certificate.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VARIANT: production
+      NODE_ENV: production
+      # SHA-256 of the release certificate (public, safe to commit).
+      CERT_SHA256: cca5c1761ace075b03d979446ce6bc614c971b13b475ea6da96d6d20b14195cf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Check the tag against the app version
+        run: |
+          version=$(node -p "require('./apps/mobile/package.json').version")
+          case "$GITHUB_REF_NAME" in
+            "v$version"|"v$version"-*) ;;
+            *) echo "Tag $GITHUB_REF_NAME does not match app version $version"; exit 1 ;;
+          esac
+          echo "ANDROID_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Prebuild
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+      - name: Gradle assembleRelease (signed)
+        working-directory: apps/mobile/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.LIFEDESK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.LIFEDESK_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
+            -Dorg.gradle.jvmargs=-Xmx4g \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.p12" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias=lifedesk \
+            -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
+          rm "$RUNNER_TEMP/release.p12"
+      - name: Check the signature
+        run: |
+          apk=apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          signer=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$apk" | tee certs.txt
+          grep -qi "certificate SHA-256 digest: $CERT_SHA256" certs.txt
+          cp "$apk" lifedesk.apk
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          if [ -f "$notes" ]; then flags+=(--notes-file "$notes"); else flags+=(--generate-notes); fi
+          gh release create "$GITHUB_REF_NAME" lifedesk.apk --title "Lifedesk ${GITHUB_REF_NAME#v}" "${flags[@]}"

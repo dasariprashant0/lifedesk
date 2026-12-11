@@ -1,0 +1,43 @@
+{
+  "id": "tax.dk_aarsopgoerelse",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "Danish tax assessment (årsopgørelse)", "hi": "डेनिश कर निर्धारण (årsopgørelse)" },
+  "keywords": {
+    "en": [
+      "årsopgørelse",
+      "aarsopgoerelse",
+      "selvangivelse",
+      "oplysningsskema",
+      "TastSelv",
+      "Skattestyrelsen",
+      "tax return",
+      "Denmark"
+    ],
+    "hi": ["कर", "विवरणी", "निर्धारण"]
+  },
+  "fields": [
+    { "key": "name", "type": "text", "label": { "en": "Whose return", "hi": "किसकी विवरणी" } },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Deadline to check or correct", "hi": "जाँचने या सुधारने की आख़िरी तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "dueOn" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Årsopgørelse · {name}", "hi": "Årsopgørelse · {name}" },
+  "summary": {
+    "en": "Check and correct by {dueOn:date}. Usually in May; 1 July if you must file a tax return, e.g. self-employed",
+    "hi": "{dueOn:date} तक जाँचें और सुधारें। आम तौर पर मई में; अगर विवरणी भरनी हो, जैसे अपना काम करने वालों को, तो 1 जुलाई"
+  },
+  "regions": ["DK"]
+}

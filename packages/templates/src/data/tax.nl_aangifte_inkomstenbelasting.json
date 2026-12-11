@@ -1,0 +1,58 @@
+{
+  "id": "tax.nl_aangifte_inkomstenbelasting",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (aangifte inkomstenbelasting)",
+    "hi": "आयकर विवरणी (aangifte inkomstenbelasting)"
+  },
+  "keywords": {
+    "en": ["aangifte inkomstenbelasting", "belastingaangifte", "belastingdienst", "uitstel", "tax return"],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Aangifte inkomstenbelasting · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due 1 May every year unless your letter gives another date; ask before then to get 4 more months",
+    "hi": "हर साल 1 मई तक, जब तक आपके पत्र में कोई दूसरी तारीख़ न हो; उससे पहले अनुरोध करने पर 4 महीने और मिल सकते हैं"
+  },
+  "regions": ["NL"]
+}

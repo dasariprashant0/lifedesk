@@ -3,19 +3,25 @@
 [![CI](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An open-source life-admin app for households anywhere, India first, built with Expo for Android. One place for everything with a date, a due amount or a daily routine: passport and insurance renewals, credit card bills and EMIs, the maid's attendance and salary, the milk account, money lent to a friend, the car's PUC, and alarms on any date months ahead. Reminders are built to survive aggressive battery savers. Everything stays on your phone; there are no ads and no sign-up.
+Reminders for things that are months away, built for Android phones whose battery savers kill ordinary reminders. Renewals, bills, birthdays, medicines, money lent to a friend, and alarms on any date: Lifedesk books each one with Android the day you save it and shows you whether your phone will let it ring. Everything stays on your phone. No account and no ads. The only time it goes online is to ask GitHub whether there is a newer version.
 
-> **Status: pre-build.** The product, architecture and screens are planned and documented in [`docs/`](docs/README.md). The repo has the foundation (workspaces, theme, English and Hindi) and an empty four-tab shell; features start in M1. "Lifedesk" is a working name.
+## Download
 
-## What it will do (v1)
+[**Download the APK from the releases page**](https://github.com/dasariprashant0/lifedesk/releases) (Android 7 or later). Pick the newest release and tap `lifedesk.apk`.
 
-- **Four alert levels** per reminder: Quiet, Notify, Nag (repeats until done) and Ring (full-screen alarm through silent mode).
-- **57 templates**, universal plus India-specific packs: bills and dues, documents and renewals, vehicle, home and warranties, home help and daily deliveries, money lent, health (medicines, doctor visits, vaccinations), tax calendar.
-- **Money tied to obligations**: what's due, what's paid, who owes whom this month. Mark paid, month-end salary, WhatsApp nudges with a UPI link.
-- **Reliability you can see**: a health screen, OEM-specific battery steps, a test alarm, and automatic re-booking after reboot and updates.
-- **English and Hindi**, encrypted Google Drive backup, app lock.
+Lifedesk is not on Google Play yet. To install, open the APK on your phone and allow your browser or file manager to install apps when Android asks. When a new version is out, Lifedesk shows it on Today with what changed. Tap Update and Android asks you to confirm; your data is kept.
 
-Family sharing comes in v1.1. Read the full [product spec](docs/product/spec.md).
+After installing, open You, then Reminder health, and tap "Test ring in 10 seconds" with the phone locked. If it doesn't ring, the screen lists the switches your phone needs.
+
+## What it does
+
+- **Four alert levels** per reminder: Quiet, Notify, Nag (repeats until done) and Ring (full-screen alarm through silent mode, with snooze for 10 minutes, an hour or until tomorrow morning).
+- **Templates** for bills and subscriptions, documents and renewals, vehicles, home and warranties, household help, money lent, and health. Type a sentence like "car insurance renews 14 Mar 2027 for 12000" and it fills in the rest.
+- **Money tied to what's due**: mark bills paid, see the month, split your salary into parts before it starts.
+- **Reliability you can see**: a health screen with your phone maker's battery steps, a test ring, and automatic re-booking after reboots, updates and time zone changes.
+- **Home-screen widget**, undo, add to calendar, English and Hindi, dark mode, app lock, and passphrase-locked backups.
+
+How each release is tested: every push runs the unit tests, a launch test, a UI tour of every screen on an Android 14 emulator, and a [reliability run](scripts/reliability.sh) that kills the app, forces deep sleep, reboots, changes the time zone and jumps the clock to check that a reminder two months away still rings over the lock screen.
 
 ## Getting started
 
@@ -23,7 +29,7 @@ You need Node.js 22 (see `.nvmrc`) and an Android phone or emulator. Alarms need
 
 ```bash
 git clone https://github.com/dasariprashant0/lifedesk.git
-cd essential
+cd lifedesk
 npm ci
 npm run check                   # format, typecheck, lint, i18n parity, tests
 cd apps/mobile

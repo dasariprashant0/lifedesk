@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifedesk: a ledger that rings</title>
+<meta name="description" content="Renewals, bills, rent, staff pay, birthdays, medicine and alarms months ahead, in one list on your Android phone. Free, open source, no account, no server.">
+<meta name="theme-color" content="#FAFAF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120E" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../public/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="mark" href="./" aria-label="Lifedesk, home"><img src="../../public/icon.png" alt="" width="24" height="24"><span>Lifedesk</span></a>
+    <p class="dateline" aria-label="Today's date"><span data-today>Monday 7 December 2026</span></p>
+    <nav class="mast__nav" aria-label="Sections">
+      <a class="hide-sm" href="#list">List</a>
+      <a class="hide-sm" href="#loud">Loudness</a>
+      <a class="hide-sm" href="#money">Money</a>
+      <a class="hide-sm" href="#server">Privacy</a>
+      <a href="/index-hi" lang="hi" hreflang="hi">हिन्दी</a>
+      <a class="mast__get" href="https://github.com/dasariprashant0/lifedesk/releases">Get APK</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero grid" aria-labelledby="h-hero">
+  <p class="kicker c-full" data-set><span>Android</span><span>Free</span><span>MIT licence</span><span>No account</span></p>
+  <h1 id="h-hero" class="mono-hd c-full" data-set>
+    <span class="ln"><span>A ledger</span></span>
+    <span class="ln"><span>that rings<span class="dot">.</span></span></span>
+  </h1>
+
+  <div class="hero__lede c-lede" data-set>
+    <p class="lede">Renewals, bills, rent, loans, staff pay, birthdays, medicine and alarms booked months ahead. One list on your phone. It rings before anything is late.</p>
+    <p class="cta">
+      <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">Download the preview APK <span aria-hidden="true">&#8595;</span></a>
+      <span class="small">Google Play after two weeks of closed testing.</span>
+    </p>
+  </div>
+
+  <div class="board c-board" data-set>
+    <div class="board__head" aria-hidden="true">
+      <span>Days</span><span>Next up</span><span class="r">When</span><span class="r hide-sm">Loudness</span>
+    </div>
+    <ol class="board__rows" aria-label="Next up">
+      <li class="brow" style="--i:0"><span class="days" data-due="12-08">001</span><span class="what">Maya’s birthday</span><span class="when r">8 Dec</span><span class="lvl r hide-sm">Notify</span><i class="rl" aria-hidden="true"></i></li>
+      <li class="brow" style="--i:1"><span class="days" data-due="m01">025</span><span class="what">Rent <span class="amt">2,500.00</span></span><span class="when r">The 1st</span><span class="lvl r hide-sm">Nag</span><i class="rl" aria-hidden="true"></i></li>
+      <li class="brow" style="--i:2"><span class="days" data-due="03-14">097</span><span class="what">Car insurance renews</span><span class="when r">14 Mar</span><span class="lvl r hide-sm">Notify</span><i class="rl" aria-hidden="true"></i></li>
+      <li class="brow" style="--i:3"><span class="days" data-due="06-14">189</span><span class="what">Alarm: flight, 05:30</span><span class="when r">14 Jun</span><span class="lvl r hide-sm sig">Ring</span><i class="rl" aria-hidden="true"></i></li>
+      <li class="brow" style="--i:4"><span class="days" data-due="08-22">258</span><span class="what">Passport expires</span><span class="when r">22 Aug</span><span class="lvl r hide-sm">Notify</span><i class="rl" aria-hidden="true"></i></li>
+    </ol>
+    <p class="board__foot small">Sample list. Counted from today.</p>
+  </div>
+</section>
+
+<!-- 01 LIST -->
+<section class="sec grid" id="list" aria-labelledby="h-list">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">01</p>
+    <h2 id="h-list" class="mono-hd h2" data-set><span class="ln"><span>One list for everything</span></span> <span class="ln"><span>with a date or a sum.</span></span></h2>
+  </header>
+  <div class="c-side">
+    <p class="body">The insurance that renews once a year sits next to the tablet you take every morning and the money your brother still owes you. Tick a row when it’s done and it is struck off, like a pencil through a ledger line.</p>
+    <p class="body small">Try it: settle a row.</p>
+  </div>
+
+  <div class="ledger c-main" data-set>
+    <div class="ledger__head" aria-hidden="true"><span>Day</span><span>Item</span><span class="r">Amount</span><span></span></div>
+    <ol class="ledger__rows">
+      <li class="lrow" data-amt="2500" data-kind="due"><span class="d">01</span><span class="w">Rent<small>Monthly</small></span><span class="a r">2,500.00</span><button type="button" class="settle" aria-label="Mark rent paid">Paid</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="184" data-kind="due"><span class="d">05</span><span class="w">Electricity<small>Monthly</small></span><span class="a r">184.00</span><button type="button" class="settle" aria-label="Mark electricity paid">Paid</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="0" data-kind=""><span class="d">08</span><span class="w">Maya’s birthday<small>Every year</small></span><span class="a r">&nbsp;</span><button type="button" class="settle" aria-label="Mark birthday done">Done</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="15.99" data-kind="due"><span class="d">10</span><span class="w">Streaming subscription<small>Monthly</small></span><span class="a r">15.99</span><button type="button" class="settle" aria-label="Mark subscription paid">Paid</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="420" data-kind="due"><span class="d">12</span><span class="w">Car loan instalment<small>18 of 36</small></span><span class="a r">420.00</span><button type="button" class="settle" aria-label="Mark car loan paid">Paid</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="0" data-kind=""><span class="d d--txt">Daily</span><span class="w">Vitamin D tablet<small>09:00 · nags until ticked</small></span><span class="a r">&nbsp;</span><button type="button" class="settle" aria-label="Mark vitamin D taken">Done</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="2400" data-kind="due"><span class="d">28</span><span class="w">Ana’s pay<small>Nanny · after 2 days off</small></span><span class="a r">2,400.00</span><button type="button" class="settle" aria-label="Mark Ana's pay paid">Paid</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+      <li class="lrow" data-amt="300" data-kind="owed"><span class="d">30</span><span class="w">Sam owes you<small>Lent in October</small></span><span class="a r">+300.00</span><button type="button" class="settle" aria-label="Mark Sam's loan received">Got it</button><i class="rl" aria-hidden="true"></i><i class="strike" aria-hidden="true"></i></li>
+    </ol>
+    <div class="ledger__total" aria-live="polite">
+      <span class="lbl">Still due this month</span>
+      <span class="sum" id="due" data-roll>5,519.99</span>
+      <span class="lbl">Owed to you</span>
+      <span class="sum sum--sm" id="owed" data-roll>300.00</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 QUICK ADD -->
+<section class="sec grid" id="add" aria-labelledby="h-add">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">02</p>
+    <h2 id="h-add" class="mono-hd h2" data-set><span class="ln"><span>Type it the way</span></span> <span class="ln"><span>you would say it.</span></span></h2>
+  </header>
+
+  <div class="c-side">
+    <p class="body">One line fills the form: what it is, when, how often. It works offline, on the phone. Or start from over 50 templates, plus local ones for your country, like tax returns and vehicle inspections.</p>
+    <div class="phrases" role="group" aria-label="Example lines">
+      <button type="button" aria-pressed="true" data-ex="0">electricity bill on the 5th</button>
+      <button type="button" aria-pressed="false" data-ex="1">alarm tomorrow at 7am</button>
+      <button type="button" aria-pressed="false" data-ex="2">car insurance renews 14 March</button>
+      <button type="button" aria-pressed="false" data-ex="3">Maya’s birthday 8 December</button>
+      <button type="button" aria-pressed="false" data-ex="4">vitamin D tablet daily at 9am</button>
+    </div>
+  </div>
+
+  <div class="qa c-main">
+    <p class="qa__line" aria-live="polite"><span class="qa__text">electricity bill on the 5th</span><i class="caret" aria-hidden="true"></i></p>
+    <dl class="qa__form">
+      <div><dt>What</dt><dd data-f="what">Electricity bill</dd></div>
+      <div><dt>When</dt><dd data-f="when">The 5th</dd></div>
+      <div><dt>Repeats</dt><dd data-f="rep">Every month</dd></div>
+    </dl>
+    <p class="small">Illustration of the form filling in.</p>
+  </div>
+</section>
+
+<!-- 03 LOUDNESS -->
+<section class="sec grid" id="loud" aria-labelledby="h-loud">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">03</p>
+    <h2 id="h-loud" class="mono-hd h2" data-set><span class="ln"><span>Four volumes.</span></span> <span class="ln"><span>You pick per item.</span></span></h2>
+  </header>
+  <div class="c-side">
+    <p class="body">Every reminder is booked with Android as a real exact alarm, months ahead if you like. A birthday can whisper. A passport can nag. A 05:30 flight should ring.</p>
+  </div>
+
+  <ol class="vol c-full" data-set>
+    <li class="v v1">
+      <span class="v__n">1</span>
+      <span class="v__name">Quiet</span>
+      <span class="v__desc">On the list. No sound.</span>
+      <span class="v__trace" aria-hidden="true"><span class="t">09:00</span></span>
+    </li>
+    <li class="v v2">
+      <span class="v__n">2</span>
+      <span class="v__name">Notify</span>
+      <span class="v__desc">A normal notification.</span>
+      <span class="v__trace" aria-hidden="true"><span class="t on">09:00</span></span>
+    </li>
+    <li class="v v3">
+      <span class="v__n">3</span>
+      <span class="v__name">Nag</span>
+      <span class="v__desc">Again every 30 minutes until you tick it.</span>
+      <span class="v__trace nag" aria-hidden="true"><span class="t on" style="--k:0">09:00</span><span class="t on" style="--k:1">09:30</span><span class="t on" style="--k:2">10:00</span><span class="t on" style="--k:3">10:30</span><span class="t tick" style="--k:4">Ticked</span></span>
+    </li>
+    <li class="v v4">
+      <span class="v__n">4</span>
+      <span class="v__name">Ring</span>
+      <span class="v__desc">Full screen over the lock screen, like an alarm clock.</span>
+      <span class="v__trace" aria-hidden="true"><span class="t on">05:30</span></span>
+      <i class="v__fill" aria-hidden="true"></i>
+    </li>
+  </ol>
+
+  <div class="check c-full grid--in">
+    <div class="check__copy">
+      <h3 class="h3">Phones like to silence apps to save battery.</h3>
+      <p class="body">The Alarm check screen says which setting is in the way and opens it for you. You can test a ring in ten seconds, with the phone locked.</p>
+      <ul class="perm" aria-label="Example Alarm check">
+        <li><span>Notifications</span><b>OK</b></li>
+        <li><span>Alarms and reminders</span><b>OK</b></li>
+        <li><span>Full-screen alarm</span><b>OK</b></li>
+        <li class="bad"><span>Battery: no restrictions</span><b>Fix</b></li>
+      </ul>
+    </div>
+    <figure class="fig">
+      <img src="../../public/shots/03-alarm-check.webp" width="540" height="1104" alt="The Alarm check screen: four permissions OK, battery marked Fix, and a button to test a ring in 10 seconds." loading="lazy" decoding="async">
+      <figcaption><span>Fig. 3</span> Alarm check, Android 14</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 MONEY -->
+<section class="sec grid" id="money" aria-labelledby="h-money">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">04</p>
+    <h2 id="h-money" class="mono-hd h2" data-set><span class="ln"><span>The sum,</span></span> <span class="ln"><span>worked out.</span></span></h2>
+  </header>
+  <div class="c-side">
+    <p class="body">Mark a day off when it happens. At month end Lifedesk takes off the days missed and any advance, so Ana gets the right amount and nobody argues over a calculator.</p>
+    <p class="body small">Tap a day to mark it off.</p>
+  </div>
+
+  <div class="pay c-main">
+    <div class="cal" id="cal" data-salary="3100" data-advance="500" data-days="31" role="group" aria-label="December: tap a day to mark Ana off">
+      <p class="cal__cap"><span>December</span><span>Ana, nanny</span></p>
+      <div class="cal__grid">
+        <span class="dow" aria-hidden="true">M</span><span class="dow" aria-hidden="true">T</span><span class="dow" aria-hidden="true">W</span><span class="dow" aria-hidden="true">T</span><span class="dow" aria-hidden="true">F</span><span class="dow" aria-hidden="true">S</span><span class="dow" aria-hidden="true">S</span>
+        <span class="blank"></span>
+        <button type="button" aria-pressed="false" aria-label="Day off, December 1">1</button><button type="button" aria-pressed="false" aria-label="Day off, December 2">2</button><button type="button" aria-pressed="false" aria-label="Day off, December 3">3</button><button type="button" aria-pressed="false" aria-label="Day off, December 4">4</button><button type="button" aria-pressed="false" aria-label="Day off, December 5">5</button><button type="button" aria-pressed="false" aria-label="Day off, December 6">6</button><button type="button" aria-pressed="false" aria-label="Day off, December 7">7</button><button type="button" aria-pressed="true" aria-label="Day off, December 8">8</button><button type="button" aria-pressed="false" aria-label="Day off, December 9">9</button><button type="button" aria-pressed="false" aria-label="Day off, December 10">10</button><button type="button" aria-pressed="false" aria-label="Day off, December 11">11</button><button type="button" aria-pressed="false" aria-label="Day off, December 12">12</button><button type="button" aria-pressed="false" aria-label="Day off, December 13">13</button><button type="button" aria-pressed="false" aria-label="Day off, December 14">14</button><button type="button" aria-pressed="false" aria-label="Day off, December 15">15</button><button type="button" aria-pressed="false" aria-label="Day off, December 16">16</button><button type="button" aria-pressed="false" aria-label="Day off, December 17">17</button><button type="button" aria-pressed="false" aria-label="Day off, December 18">18</button><button type="button" aria-pressed="false" aria-label="Day off, December 19">19</button><button type="button" aria-pressed="false" aria-label="Day off, December 20">20</button><button type="button" aria-pressed="true" aria-label="Day off, December 21">21</button><button type="button" aria-pressed="false" aria-label="Day off, December 22">22</button><button type="button" aria-pressed="false" aria-label="Day off, December 23">23</button><button type="button" aria-pressed="false" aria-label="Day off, December 24">24</button><button type="button" aria-pressed="false" aria-label="Day off, December 25">25</button><button type="button" aria-pressed="false" aria-label="Day off, December 26">26</button><button type="button" aria-pressed="false" aria-label="Day off, December 27">27</button><button type="button" aria-pressed="false" aria-label="Day off, December 28">28</button><button type="button" aria-pressed="false" aria-label="Day off, December 29">29</button><button type="button" aria-pressed="false" aria-label="Day off, December 30">30</button><button type="button" aria-pressed="false" aria-label="Day off, December 31">31</button>
+      </div>
+    </div>
+
+    <dl class="calc" aria-live="polite">
+      <dt>Monthly pay</dt><dd>3,100.00</dd>
+      <dt>Days off <span class="x">&times; <span id="off">2</span></span></dt><dd class="minus"><span id="cut" data-roll>200.00</span></dd>
+      <dt>Advance taken</dt><dd class="minus">500.00</dd>
+      <dt class="tot">To pay</dt><dd class="tot"><span id="net" data-roll>2,400.00</span></dd>
+    </dl>
+  </div>
+
+  <div class="plan c-full" data-set>
+    <div class="plan__copy">
+      <h3 class="h3">Split your income into a plan.</h3>
+      <p class="body">See what is due this month, set aside the rest, and send a polite reminder to whoever owes you. Any currency.</p>
+    </div>
+    <div class="plan__bar" role="img" aria-label="Income of 9,000.00 split: home 3,200.00, household staff 2,400.00, savings 1,800.00, everything else 1,600.00">
+      <div class="seg" style="--w:35.56"><b>3,200.00</b><span>Home</span></div>
+      <div class="seg" style="--w:26.67"><b>2,400.00</b><span>Staff</span></div>
+      <div class="seg" style="--w:20"><b>1,800.00</b><span>Savings</span></div>
+      <div class="seg" style="--w:17.78"><b>1,600.00</b><span>The rest</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 NO SERVER -->
+<section class="sec grid" id="server" aria-labelledby="h-server">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">05</p>
+    <h2 id="h-server" class="mono-hd h2" data-set><span class="ln"><span>There is</span></span> <span class="ln"><span>no server.</span></span></h2>
+  </header>
+  <dl class="zeros c-full" data-set>
+    <div><dt>Accounts</dt><dd>0</dd></div>
+    <div><dt>Servers</dt><dd>0</dd></div>
+    <div><dt>Ads</dt><dd>0</dd></div>
+    <div><dt>Analytics</dt><dd>0</dd></div>
+  </dl>
+  <div class="c-side"></div>
+  <div class="c-main">
+    <p class="body big">Your list lives on your phone and nowhere else. A backup is a file you keep, locked with a passphrase if you want. The code is MIT-licensed and public, so you don’t have to take our word for any of this.</p>
+    <p class="links"><a href="https://github.com/dasariprashant0/lifedesk">Read the source</a><a href="/privacy">Privacy policy</a></p>
+  </div>
+</section>
+
+<!-- 06 NOTES -->
+<section class="sec grid" id="notes" aria-labelledby="h-notes">
+  <header class="sec__hd c-full">
+    <p class="num" aria-hidden="true">06</p>
+    <h2 id="h-notes" class="mono-hd h2" data-set><span class="ln"><span>Notes.</span></span></h2>
+  </header>
+  <ol class="notes c-full">
+    <li><h3>Why a download, not Google Play?</h3><p>Google asks new apps for two weeks of closed testing before listing. Until then, a preview APK is on GitHub releases.</p></li>
+    <li><h3>What does it cost?</h3><p>Nothing. No ads, no subscription, no account. It is open source under the MIT licence.</p></li>
+    <li><h3>Will the reminders actually fire?</h3><p>They are booked as exact alarms. If a phone setting blocks them, Alarm check says which one.</p></li>
+    <li><h3>What if I change phones?</h3><p>Back up to a file, move it, restore. Your alarms come with it.</p></li>
+    <li><h3>Languages and phones?</h3><p>English and Hindi. Android only for now.</p></li>
+  </ol>
+</section>
+
+<!-- CLOSER -->
+<section class="closer grid" aria-labelledby="h-close">
+  <h2 id="h-close" class="mono-hd c-full closer__hd" data-set>
+    <span class="ln"><span>Write it once.</span></span>
+    <span class="ln"><span>Forget it until</span></span>
+    <span class="ln"><span>it rings<span class="dot">.</span></span></span>
+  </h2>
+  <p class="c-full closer__cta">
+    <a class="btn btn--big" href="https://github.com/dasariprashant0/lifedesk/releases">Download the preview APK <span aria-hidden="true">&#8595;</span></a>
+    <span class="small">Android · Free · From GitHub releases</span>
+  </p>
+</section>
+
+</main>
+
+<footer class="foot grid">
+  <p class="c-half">Lifedesk is made by Prashant Dasari.</p>
+  <nav class="c-half foot__nav" aria-label="Footer">
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://github.com/dasariprashant0/lifedesk">Source</a><a href="/index-hi" lang="hi" hreflang="hi">हिन्दी</a>
+  </nav>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

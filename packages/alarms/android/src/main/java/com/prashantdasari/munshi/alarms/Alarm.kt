@@ -12,6 +12,8 @@ data class Alarm(
   val title: String,
   val body: String,
   val itemId: String,
+  /** The item's IANA zone, so a time zone change can re-time this alarm without the app. Null for snoozes and tests. */
+  val tz: String? = null,
 ) {
   val isRing get() = level == LEVEL_RING
   val isTest get() = key.startsWith(TEST_PREFIX)
@@ -25,8 +27,9 @@ data class Alarm(
     .put("title", title)
     .put("body", body)
     .put("itemId", itemId)
+    .apply { if (tz != null) put("tz", tz) }
 
-  fun toMap(): Map<String, Any> = mapOf(
+  fun toMap(): Map<String, Any> = listOfNotNull(
     "key" to key,
     "requestCode" to requestCode,
     "fireAt" to fireAt,
@@ -35,7 +38,8 @@ data class Alarm(
     "title" to title,
     "body" to body,
     "itemId" to itemId,
-  )
+    tz?.let { "tz" to it },
+  ).toMap()
 
   companion object {
     const val LEVEL_NOTIFY = "notify"
@@ -52,6 +56,7 @@ data class Alarm(
       title = o.optString("title"),
       body = o.optString("body"),
       itemId = o.optString("itemId"),
+      tz = if (o.has("tz")) o.getString("tz") else null,
     )
 
     fun fromMap(m: Map<String, Any?>): Alarm {
@@ -66,6 +71,7 @@ data class Alarm(
         title = m["title"] as? String ?: "",
         body = m["body"] as? String ?: "",
         itemId = m["itemId"] as? String ?: "",
+        tz = m["tz"] as? String,
       )
     }
   }

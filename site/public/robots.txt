@@ -1,0 +1,8 @@
+# Lifedesk. Humans start at https://lifedesk.prashantdasari.com/
+# Robots: every page has a Markdown copy (same URL + .md), and /llms.txt lists them.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /concepts/
+
+Sitemap: https://lifedesk.prashantdasari.com/sitemap.xml

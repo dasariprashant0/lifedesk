@@ -1,6 +1,6 @@
 {
   "id": "documents.pan_aadhaar",
-  "version": 1,
+  "version": 2,
   "pack": "documents",
   "name": { "en": "PAN or Aadhaar task", "hi": "पैन या आधार का काम" },
   "keywords": {
@@ -33,5 +33,6 @@
   "money": null,
   "action": "done",
   "title": { "en": "{task} · {holder}", "hi": "{task} · {holder}" },
-  "summary": { "en": "By {dueOn:date}", "hi": "{dueOn:date} तक" }
+  "summary": { "en": "By {dueOn:date}", "hi": "{dueOn:date} तक" },
+  "regions": ["IN"]
 }

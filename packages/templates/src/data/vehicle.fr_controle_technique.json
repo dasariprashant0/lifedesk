@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.fr_controle_technique",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Contrôle technique (car inspection)",
+    "hi": "Contrôle technique (गाड़ी की जाँच)"
+  },
+  "keywords": {
+    "en": ["contrôle technique", "controle technique", "ct", "car inspection", "roadworthiness"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB-123-CD"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Contrôle technique · {vehicle}",
+    "hi": "Contrôle technique · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. First inspection in the 6 months before the car's 4th anniversary, then every 2 years. After a fail, re-test within 2 months.",
+    "hi": "{dueOn:date} तक। पहली जाँच गाड़ी के चार साल पूरे होने से पहले के 6 महीनों में, फिर हर 2 साल। जाँच में असफल होने पर 2 महीने के अंदर दोबारा जाँच।"
+  },
+  "regions": ["FR"]
+}

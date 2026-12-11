@@ -21,7 +21,16 @@
     "more_other": "{{count}} more missed",
     "missed_one": "1 reminder didn't go off while the phone was off or the app was stopped",
     "missed_other": "{{count}} reminders didn't go off while the phone was off or the app was stopped",
-    "missedSeen": "Got it"
+    "missedSeen": "Got it",
+    "later": "Later",
+    "backupDue": "Back up your reminders. Everything is only on this phone.",
+    "backupNever": "You haven’t made a backup yet.",
+    "backupLast": "Last backup {{date}}.",
+    "backupNow": "Back up now",
+    "backupLater": "Later",
+    "tryExample": "Show me an example",
+    "exampleTitle": "Example: tap Done when this goes off",
+    "exampleAdded": "Example added. It goes off in 10 minutes."
   },
   "things": {
     "empty": "Nothing tracked yet.",
@@ -51,7 +60,8 @@
     "delete": "Delete",
     "edit": "Edit",
     "search": "Search",
-    "next": "Next"
+    "next": "Next",
+    "undo": "Undo"
   },
   "when": {
     "today": "Today",
@@ -117,7 +127,7 @@
     "youPay": "You pay {{amount}}",
     "youGet": "You get {{amount}}",
     "alarmFailedTitle": "Alarm not set",
-    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check.",
+    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You, then Reminder health.",
     "saveFailed": "Couldn't save",
     "passed": "This date has already passed, so there is nothing to remind you about. Pick a later date.",
     "loudness": {
@@ -132,7 +142,8 @@
     "discardTitle": "Leave without saving?",
     "keepEditing": "Keep editing",
     "discard": "Leave",
-    "catchUp": "In about 15 minutes · Notify (the early reminders have already passed)"
+    "catchUp": "In about 15 minutes · Notify (the early reminders have already passed)",
+    "saveFailedBody": "Nothing was changed. Try again. If it keeps happening, send us this: {{detail}}"
   },
   "level": {
     "quiet": "Quiet",
@@ -177,7 +188,10 @@
     "paidSome": "Paid part of it, still due",
     "salaryFor": "Which month is this for?",
     "thisMonth": "This month",
-    "lastMonth": "Last month"
+    "lastMonth": "Last month",
+    "alertLater": "set on the phone about a month before",
+    "addToCalendar": "Add to calendar",
+    "calendarTitle": "Add to a calendar"
   },
   "onboarding": {
     "start": "Get started",
@@ -212,6 +226,35 @@
     "note": "Note (optional)",
     "partPaidTitle": "How much did you pay back?",
     "advanceTitle": "How much advance?",
-    "tooMuch": "That is more than the {{amount}} still owed"
+    "tooMuch": "That is more than the {{amount}} still owed",
+    "last": "Last time {{amount}} on {{date}}"
+  },
+  "recovery": {
+    "title": "Your data didn't open",
+    "body": "Lifedesk couldn't read its data on this phone. Alarms already set will still ring, but nothing new can be set until this is sorted. Try again first. If it keeps failing, save a copy of the file, then start fresh and restore your latest backup from You, Backup and restore.",
+    "retry": "Try again",
+    "share": "Save a copy of the file",
+    "shareTitle": "Lifedesk data file",
+    "shareFailed": "Couldn't make a copy. Try again, or start fresh.",
+    "fresh": "Start fresh",
+    "freshTitle": "Start with empty data?",
+    "freshBody": "The unreadable file is kept on the phone, not deleted. Lifedesk opens empty, and you can restore a backup from You, Backup and restore.",
+    "freshConfirm": "Start fresh",
+    "freshFailed": "Couldn't move the file. Restart the phone and try again.",
+    "detail": "Details: {{message}}"
+  },
+  "undo": {
+    "deleted": "Deleted {{title}}"
+  },
+  "widget": {
+    "heading": "Next up",
+    "empty": "Nothing coming up"
+  },
+  "update": {
+    "available": "Lifedesk {{version}} is out",
+    "install": "Update",
+    "downloading": "Downloading…",
+    "later": "Later",
+    "failed": "Couldn't download the update. Check your connection and try again."
   }
 }

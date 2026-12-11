@@ -11,7 +11,7 @@ These can't be changed, or are painful to change, afterwards.
 - [ ] App icon (512 px) and feature graphic (1024 × 500) are in `apps/mobile/assets/store/`. 4 to 8 screenshots in `store/screenshots/`, captions in `store/listing-*.md`, leading with Today and reliability.
 - [ ] Short and full description in English and Hindi: `store/listing-en.md`, `store/listing-hi.md`.
 - [ ] Privacy policy and terms (English and Hindi) are in `site/public/`, served at https://lifedesk.prashantdasari.com/ by the `lifedesk-site` Cloudflare Worker (`npx wrangler deploy` in `site/`; the custom domain route creates the DNS record). Support email that someone reads, entered in Play Console.
-- [ ] Privacy policy matches the build: no network calls, file backups with optional passphrase (ADR 0019). Update it before shipping voice input or any opt-in telemetry.
+- [ ] Privacy policy matches the build: no network calls other than the GitHub update check (ADR 0022), file backups with optional passphrase (ADR 0019). Update it before shipping voice input or any opt-in telemetry.
 - [ ] Data safety form: answers in `store/data-safety.md` (v1.0.0: no data collected or shared).
 - [ ] Permissions declarations (`USE_EXACT_ALARM`, `USE_FULL_SCREEN_INTENT`, the systemExempted foreground service with a video): text and fallbacks in `store/declarations.md`. Re-read Play's current policy text first; it changes.
 - [ ] Content rating, target audience (18+), ads (none), financial features and health declarations: `store/declarations.md`.

@@ -100,7 +100,22 @@ export const templateSchema = z
       .optional(),
     title: localized,
     summary: localized.optional(),
-    onboarding: z.object({ chip: z.boolean(), order: z.number().int() }).strict().optional(),
+    onboarding: z
+      .object({
+        chip: z.boolean(),
+        order: z.number().int(),
+        /** Show the chip only in these regions (the template itself stays available everywhere). */
+        regions: z
+          .array(z.string().regex(/^[A-Z]{2}$/))
+          .min(1)
+          .optional(),
+      })
+      .strict()
+      .optional(),
+    regions: z
+      .array(z.string().regex(/^[A-Z]{2}$/))
+      .min(1)
+      .optional(),
   })
   .strict();
 

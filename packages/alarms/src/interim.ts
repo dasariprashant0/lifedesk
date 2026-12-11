@@ -67,6 +67,7 @@ export function createInterimAlarms(): AlarmsPort {
         fireAt: alarm.fireAt,
         level: alarm.level,
         itemId: alarm.itemId,
+        ...(alarm.tz ? { tz: alarm.tz } : {}),
       };
       await Notifications.scheduleNotificationAsync({
         identifier: alarm.key,

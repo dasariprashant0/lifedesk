@@ -1,12 +1,12 @@
 import { money, toIso, type Paise } from '@munshi/core';
-import { addLogEntry, getItem } from '@munshi/db';
+import { addLogEntry, getItem, lastAmount } from '@munshi/db';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { currencySymbol, rupees } from '@/lib/format';
+import { currencySymbol, date, rupees } from '@/lib/format';
 import { answer, replan } from '@/services/planner';
 import { Button, Field, Text } from '@munshi/ui';
 
@@ -30,10 +30,16 @@ export default function LogAmountScreen() {
   const { itemId, kind, on, outstanding, blank, forDay } = useLocalSearchParams<Params>();
   const [item] = useState(() => getItem(db, itemId));
   const owed = outstanding ? (Number(outstanding) as Paise) : undefined;
-  const [amount, setAmount] = useState(() =>
+  // A bill without a fixed amount (electricity, water) starts from what was paid last time.
+  const [last] = useState(() =>
+    kind === 'advance' || owed !== undefined ? null : lastAmount(db, itemId, kind),
+  );
+  const start =
     !blank && owed === undefined && item?.amountPaise != null
-      ? money.toDecimalString(money.paise(item.amountPaise)).replace(/\.00$/, '')
-      : '',
+      ? item.amountPaise
+      : (last?.amountPaise ?? null);
+  const [amount, setAmount] = useState(() =>
+    start != null ? money.toDecimalString(money.paise(start)).replace(/\.00$/, '') : '',
   );
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -94,6 +100,15 @@ export default function LogAmountScreen() {
         }}
         keyboardType="decimal-pad"
         autoFocus
+        selectTextOnFocus
+        hint={
+          last
+            ? t('amount.last', {
+                amount: rupees(last.amountPaise as Paise),
+                date: date(last.occurredAt.slice(0, 10)),
+              })
+            : undefined
+        }
         error={error ?? undefined}
       />
       <Field label={t('amount.note')} value={note} onChangeText={setNote} />

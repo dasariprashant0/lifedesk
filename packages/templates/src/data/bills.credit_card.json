@@ -1,6 +1,6 @@
 {
   "id": "bills.credit_card",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
   "name": { "en": "Credit card bill", "hi": "क्रेडिट कार्ड बिल" },
   "keywords": { "en": ["credit card", "card", "bill", "due"], "hi": ["क्रेडिट कार्ड", "बिल"] },
@@ -10,7 +10,7 @@
       "type": "text",
       "label": { "en": "Card", "hi": "कार्ड" },
       "required": true,
-      "placeholder": "HDFC Millennia"
+      "placeholder": "Visa Platinum"
     },
     {
       "key": "firstDue",

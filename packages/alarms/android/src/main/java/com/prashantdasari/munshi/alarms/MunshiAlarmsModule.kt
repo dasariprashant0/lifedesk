@@ -12,6 +12,8 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.functions.Queues
 import android.view.WindowManager
+import java.util.TimeZone
+import android.media.AudioManager
 
 /** JS surface of @munshi/alarms. Spec: docs/architecture/alarms.md. Screens never call this directly. */
 class MunshiAlarmsModule : Module() {
@@ -37,7 +39,10 @@ class MunshiAlarmsModule : Module() {
       // Book with the OS first: if it refuses (the 500-alarm cap), nothing is stored and the planner
       // sees the alarm as missing instead of booked.
       val mode = Scheduler.schedule(context, a)
-      AlarmStore(context).put(a)
+      AlarmStore(context).apply {
+        put(a)
+        deviceZone = TimeZone.getDefault().id
+      }
       mode
     }
 
@@ -99,10 +104,15 @@ class MunshiAlarmsModule : Module() {
     /** App lock: hide titles on the lock screen and keep the app out of screenshots and Recents. */
     AsyncFunction("setPrivate") { on: Boolean ->
       AlarmStore(context).private = on
+      Widget.refresh(context)
       val window = appContext.currentActivity?.window ?: return@AsyncFunction
       if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
       else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }.runOnQueue(Queues.MAIN)
+
+    AsyncFunction("setWidget") { json: String ->
+      Widget.save(context, json)
+    }
 
     AsyncFunction("stopRinging") {
       RingService.stop(context)
@@ -130,9 +140,11 @@ class MunshiAlarmsModule : Module() {
       "fullScreenIntent" to (Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent()),
       "batteryUnrestricted" to pm.isIgnoringBatteryOptimizations(ctx.packageName),
       "dndAccess" to nm.isNotificationPolicyAccessGranted,
-      "ringChannelEnabled" to channelEnabled(nm, Notifications.CHANNEL_RING),
+      "ringChannelEnabled" to (channelEnabled(nm, Notifications.CHANNEL_RING) && channelEnabled(nm, Notifications.CHANNEL_RING_SCREEN)),
       "notifyChannelEnabled" to channelEnabled(nm, Notifications.CHANNEL_NOTIFY),
       "nagChannelEnabled" to channelEnabled(nm, Notifications.CHANNEL_NAG),
+      "lockScreen" to Oem.canShowOnLockScreen(ctx),
+      "alarmVolume" to (ctx.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_ALARM) > 0),
     )
   }
 
@@ -165,6 +177,8 @@ class MunshiAlarmsModule : Module() {
       "battery" -> listOf(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
       "dnd" -> listOf(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
       "autostart" -> Oem.autostartIntents()
+      "lockScreen" -> Oem.lockScreenIntents(pkg)
+      "alarmVolume" -> listOf(Intent(Settings.ACTION_SOUND_SETTINGS))
       "app" -> listOf(Intent(appDetails))
       else -> emptyList()
     }

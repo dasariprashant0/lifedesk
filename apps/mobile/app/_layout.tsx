@@ -8,12 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
-import { DbContext, openAppDb, type AppDb } from '@/db';
-import { applySettings } from '@/lib/format';
+import { UndoBar } from '@/components/UndoBar';
+import { DbRecovery } from '@/components/DbRecovery';
+import { DbContext, getKv, openAppDb, type AppDb } from '@/db';
+import { applySettings, deviceCurrency } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { startWatchdog } from '@/services/watchdog';
-import { getSettings } from '@munshi/db';
-import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
+import { getSettings, setSetting } from '@munshi/db';
+import { ThemeProvider, themeForScheme } from '@munshi/ui';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -22,6 +24,9 @@ SplashScreen.preventAutoHideAsync();
 function open(): AppDb | Error {
   try {
     const appDb = openAppDb();
+    // A fresh install starts in the phone's currency instead of a fixed one.
+    if (!getKv(appDb.db, 'onboarded') && getKv(appDb.db, 'setting.currency') === undefined)
+      setSetting(appDb.db, 'currency', deviceCurrency());
     applySettings(getSettings(appDb.db));
     return appDb;
   } catch (e) {
@@ -34,7 +39,7 @@ export default function RootLayout() {
   const { i18n } = useTranslation();
   const theme = themeForScheme(scheme);
   // Opening and migrating is synchronous, so the splash only stays up for this first render.
-  const [appDb] = useState(open);
+  const [appDb, setAppDb] = useState(open);
 
   useEffect(() => {
     SplashScreen.hideAsync();
@@ -54,7 +59,7 @@ export default function RootLayout() {
   // Replan on language change so notification text follows the app language.
   useEffect(() => {
     if (appDb instanceof Error) return;
-    const onChange = () => void replan(appDb.db);
+    const onChange = () => void replan(appDb.db).catch(() => undefined);
     i18n.on('languageChanged', onChange);
     return () => i18n.off('languageChanged', onChange);
   }, [appDb, i18n]);
@@ -63,9 +68,7 @@ export default function RootLayout() {
     <ThemeProvider theme={theme.name} script={i18n.language === 'hi' ? 'devanagari' : 'latin'}>
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
       {appDb instanceof Error ? (
-        <Text style={{ padding: theme.values.s5, marginTop: theme.values.s9 }} color="danger">
-          {appDb.message}
-        </Text>
+        <DbRecovery error={appDb} onRetry={() => setAppDb(open())} />
       ) : (
         <DbContext.Provider value={appDb}>
           <AppLockGate>
@@ -87,6 +90,7 @@ export default function RootLayout() {
               <Stack.Screen name="log-amount" options={{ presentation: 'modal' }} />
               <Stack.Screen name="sample" />
             </Stack>
+            <UndoBar />
           </AppLockGate>
         </DbContext.Provider>
       )}

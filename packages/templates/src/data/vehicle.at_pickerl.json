@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.at_pickerl",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Pickerl inspection (§57a)",
+    "hi": "Pickerl जाँच (§57a)"
+  },
+  "keywords": {
+    "en": ["Pickerl", "§57a", "Begutachtung", "Überprüfung", "vehicle inspection", "car"],
+    "hi": ["गाड़ी", "जाँच", "कार"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "W 12345 A"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Pickerl · {vehicle}",
+    "hi": "Pickerl · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Cars: first after 3 years, then 2 years later, then every year. Allowed from one month before to four months after the due month",
+    "hi": "{dueOn:date} तक। कार: पहली जाँच 3 साल बाद, फिर 2 साल बाद, उसके बाद हर साल। तय महीने से एक महीना पहले से चार महीने बाद तक करवा सकते हैं"
+  },
+  "regions": ["AT"]
+}
