@@ -1,5 +1,5 @@
 import { instantToLocal, nextOccurrence, type ItemDraft, type LocalDate } from '@munshi/core';
-import { and, asc, eq, isNull } from 'drizzle-orm';
+import { and, asc, desc, eq, isNotNull, isNull } from 'drizzle-orm';
 
 import type { Db, WriteContext } from './client';
 import { items, logEntries, logKinds } from './schema';
@@ -58,6 +58,10 @@ export function moveTimeZone(db: Db, ctx: WriteContext, from: string, to: string
 
 export const deleteItem = (db: Db, ctx: WriteContext, id: string): Item => softDelete(db, ctx, 'items', id);
 
+/** Takes back a delete (the undo bar right after it). */
+export const restoreItem = (db: Db, ctx: WriteContext, id: string): Item =>
+  updateRow(db, ctx, 'items', id, { deletedAt: null });
+
 export const getItem = (db: Db, id: string): Item | undefined =>
   db.select().from(items).where(eq(items.id, id)).get();
 
@@ -78,6 +82,28 @@ export function addLogEntry(db: Db, ctx: WriteContext, entry: NewRow<'log_entrie
 /** Takes back a log entry tapped by mistake. The occurrence it answered opens again. */
 export const undoLogEntry = (db: Db, ctx: WriteContext, id: string): LogEntry =>
   softDelete(db, ctx, 'log_entries', id);
+
+/** The amount last logged for an item (a variable bill's last payment), to prefill the next one. */
+export function lastAmount(
+  db: Db,
+  itemId: string,
+  kind: 'paid' | 'received',
+): { amountPaise: number; occurredAt: string } | null {
+  const row = db
+    .select({ amountPaise: logEntries.amountPaise, occurredAt: logEntries.occurredAt })
+    .from(logEntries)
+    .where(
+      and(
+        eq(logEntries.itemId, itemId),
+        eq(logEntries.kind, kind),
+        isNull(logEntries.deletedAt),
+        isNotNull(logEntries.amountPaise),
+      ),
+    )
+    .orderBy(desc(logEntries.occurredAt))
+    .get();
+  return row && row.amountPaise != null ? { amountPaise: row.amountPaise, occurredAt: row.occurredAt } : null;
+}
 
 /** Pausing keeps the item and its history but books no alerts until it is resumed. */
 export const setItemStatus = (db: Db, ctx: WriteContext, id: string, status: 'active' | 'paused'): Item =>

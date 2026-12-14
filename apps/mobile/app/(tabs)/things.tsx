@@ -3,11 +3,11 @@ import { getTemplate, packs } from '@munshi/templates';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { MonthView } from '@/components/MonthView';
 import { Screen } from '@/components/Screen';
 import { useItems } from '@/db/hooks';
+import type { Item } from '@munshi/db';
 import { date, deviceTimeZone, locale, relative } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { Button, Chip, ChipGroup, Field, Row, Segmented, Text } from '@munshi/ui';
@@ -43,11 +43,44 @@ export default function ThingsScreen() {
     });
   }, [items, query, pack, usedPacks]);
 
+  const footerText = (
+    <>
+      {items.length === 0 ? <Text color="muted">{t('things.empty')}</Text> : null}
+      {view === 'list' && items.length > 0 && shown.length === 0 ? (
+        <Text color="muted">{t('things.noResults')}</Text>
+      ) : null}
+    </>
+  );
+
+  const renderRow = ({ item }: { item: Item }) => {
+    const template = getTemplate(item.templateId);
+    const summary = template?.summary
+      ? fillPlaceholders(template.summary[lang], item.fields, lang, template.fields)
+      : '';
+    return (
+      <Row
+        title={item.title}
+        meta={[
+          item.status === 'paused' ? t('item.paused') : null,
+          item.nextDueOn ? date(item.nextDueOn) : t('things.noneDue'),
+          summary,
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        trailing={item.nextDueOn ? relative(diffDays(item.nextDueOn, today)) : undefined}
+        trailingColor="muted"
+        onPress={() => router.push(`/item/${item.id}`)}
+      />
+    );
+  };
+
   return (
     <Screen
       eyebrow={t('things.count', { count: items.length })}
       title={t('tabs.things')}
-      action={<Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />}>
+      action={<Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />}
+      list={{ data: view === 'list' ? shown : [], renderItem: renderRow, keyExtractor: (item) => item.id }}
+      listFooter={footerText}>
       {items.length > 0 ? (
         <Segmented
           label={t('things.view')}
@@ -77,34 +110,6 @@ export default function ThingsScreen() {
             />
           ))}
         </ChipGroup>
-      ) : null}
-      <View style={view === 'month' ? { display: 'none' } : undefined}>
-        {shown.map((item) => {
-          const template = getTemplate(item.templateId);
-          const summary = template?.summary
-            ? fillPlaceholders(template.summary[lang], item.fields, lang, template.fields)
-            : '';
-          return (
-            <Row
-              key={item.id}
-              title={item.title}
-              meta={[
-                item.status === 'paused' ? t('item.paused') : null,
-                item.nextDueOn ? date(item.nextDueOn) : t('things.noneDue'),
-                summary,
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-              trailing={item.nextDueOn ? relative(diffDays(item.nextDueOn, today)) : undefined}
-              trailingColor="muted"
-              onPress={() => router.push(`/item/${item.id}`)}
-            />
-          );
-        })}
-      </View>
-      {items.length === 0 ? <Text color="muted">{t('things.empty')}</Text> : null}
-      {view === 'list' && items.length > 0 && shown.length === 0 ? (
-        <Text color="muted">{t('things.noResults')}</Text>
       ) : null}
     </Screen>
   );

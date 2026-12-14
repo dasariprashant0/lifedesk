@@ -273,5 +273,9 @@ export const templatesFor = (region: string | undefined): Template[] =>
 
 export const onboardingChips = (region?: string): Template[] =>
   templatesFor(region)
-    .filter((t) => t.onboarding?.chip)
+    .filter(
+      (t) =>
+        t.onboarding?.chip &&
+        (!t.onboarding.regions || (region !== undefined && t.onboarding.regions.includes(region))),
+    )
     .sort((a, b) => a.onboarding!.order - b.onboarding!.order);

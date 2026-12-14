@@ -12,6 +12,11 @@ export type AlarmRequest = {
   title: string;
   body: string;
   itemId: string;
+  /**
+   * The item's IANA zone. Lets the phone re-time the alarm by itself after a time zone change, before the
+   * app is next opened. Optional so alarms booked by older builds still read.
+   */
+  tz?: string;
 };
 
 /** The surface of @munshi/alarms the planner needs. M2 implements it natively; tests use `createFakeAlarms`. */
@@ -32,7 +37,8 @@ const same = (a: AlarmRequest, b: AlarmRequest) =>
   a.level === b.level &&
   a.title === b.title &&
   a.body === b.body &&
-  a.requestCode === b.requestCode;
+  a.requestCode === b.requestCode &&
+  (a.tz ?? null) === (b.tz ?? null);
 
 /**
  * Gives each key a request code that no other key in `taken` uses. Codes already booked for a key are

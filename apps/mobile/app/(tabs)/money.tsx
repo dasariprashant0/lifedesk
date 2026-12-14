@@ -85,18 +85,20 @@ export default function MoneyScreen() {
         </Pressable>
       </View>
 
-      <View style={[styles.totals, { borderColor: theme.colors.rule }]}>
-        {totals.map(([key, amount, color]) => (
-          <View
-            key={key}
-            style={[styles.total, { padding: theme.values.s3, borderColor: theme.colors.rule }]}>
-            <Text variant="label">{t(`totals.${key}`)}</Text>
-            <Text variant="body" color={amount === 0 ? 'muted' : color} style={styles.figure}>
-              {rupees(amount as Paise)}
-            </Text>
-          </View>
-        ))}
-      </View>
+      {!empty && (
+        <View style={[styles.totals, { borderColor: theme.colors.rule }]}>
+          {totals.map(([key, amount, color]) => (
+            <View
+              key={key}
+              style={[styles.total, { padding: theme.values.s3, borderColor: theme.colors.rule }]}>
+              <Text variant="label">{t(`totals.${key}`)}</Text>
+              <Text variant="body" color={amount === 0 ? 'muted' : color} style={styles.figure}>
+                {rupees(amount as Paise)}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
 
       <PlanCard month={month} />
 

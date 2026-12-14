@@ -20,6 +20,13 @@ object Notifications {
   const val CHANNEL_NOTIFY = "notify"
   const val CHANNEL_NAG = "nag"
   const val CHANNEL_RING = "ring"
+  /**
+   * Carries the full-screen alarm while the ring service plays the sound. No sound of its own, so the tone
+   * isn't heard twice, but high importance so Android shows the alarm screen and the heads-up. A silenced
+   * notification on the ring channel (the old way) was treated as low priority by some skins, which then
+   * skipped the full-screen alarm.
+   */
+  const val CHANNEL_RING_SCREEN = "ring_screen"
   const val CHANNEL_SYSTEM = "system"
   private const val LEGACY_CHANNEL = "alarms"
 
@@ -42,10 +49,16 @@ object Notifications {
       setBypassDnd(true) // only takes effect if the user grants DND access
       lockscreenVisibility = Notification.VISIBILITY_PUBLIC
     }
+    val ringScreen = NotificationChannel(CHANNEL_RING_SCREEN, context.getString(R.string.munshi_channel_ring_screen), NotificationManager.IMPORTANCE_HIGH).apply {
+      setSound(null, null)
+      enableVibration(false)
+      setBypassDnd(true)
+      lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+    }
     val system = NotificationChannel(CHANNEL_SYSTEM, context.getString(R.string.munshi_channel_system), NotificationManager.IMPORTANCE_LOW).apply {
       setSound(null, null)
     }
-    nm.createNotificationChannels(listOf(notify, nag, ring, system))
+    nm.createNotificationChannels(listOf(notify, nag, ring, ringScreen, system))
     nm.deleteNotificationChannel(LEGACY_CHANNEL)
   }
 
@@ -87,7 +100,8 @@ object Notifications {
       RingActivity.intent(context, alarm),
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
-    val b = NotificationCompat.Builder(context, CHANNEL_RING)
+    val channel = if (silent) CHANNEL_RING_SCREEN else CHANNEL_RING
+    val b = NotificationCompat.Builder(context, channel)
       .setSmallIcon(smallIcon(context))
       .setContentTitle(alarm.title)
       .setContentText(alarm.body.ifEmpty { null })
@@ -100,10 +114,8 @@ object Notifications {
       .setAutoCancel(false)
       .addAction(0, context.getString(R.string.munshi_action_stop), actionIntent(context, AlarmReceiver.ACTION_DISMISS, alarm))
       .addAction(0, context.getString(R.string.munshi_action_done), actionIntent(context, AlarmReceiver.ACTION_DONE, alarm))
-      .addAction(0, context.getString(R.string.munshi_action_snooze), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
-    hideOnLockScreen(context, b, CHANNEL_RING)
-    // The ring service plays the sound itself; the notification stays quiet so it isn't heard twice.
-    if (silent) b.setSilent(true)
+      .addAction(0, context.getString(R.string.munshi_action_snooze_10), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
+    hideOnLockScreen(context, b, channel)
     val n = b.build()
     if (!silent) n.flags = n.flags or Notification.FLAG_INSISTENT
     return n

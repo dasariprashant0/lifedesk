@@ -21,7 +21,7 @@ export function homeMarkdown(lang: Lang): string {
     `> ${t.meta.description}`,
     hero.facts.join(' · '),
     hero.summary,
-    `[${t.common.downloadApk}](${links.releases}). ${hero.downloadNote}`,
+    `[${t.common.downloadApk}](${links.apk}). ${hero.downloadNote}`,
     `## ${hero.board.label}`,
     list(
       hero.board.rows.map(
@@ -88,7 +88,7 @@ export function homeMarkdown(lang: Lang): string {
     ...faq.items.map((item) => `### ${item.question}\n\n${item.answer}`),
 
     `## ${closing.titleLines.join(' ')}${t.common.fullStop}`,
-    `[${t.common.downloadApk}](${links.releases}). ${closing.note}`,
+    `[${t.common.downloadApk}](${links.apk}). ${closing.note}`,
   ];
 
   return frontmatter('home', lang) + sections.join('\n\n') + '\n';

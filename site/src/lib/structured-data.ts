@@ -35,7 +35,7 @@ export function homeStructuredData(lang: Lang) {
         operatingSystem: 'Android',
         applicationCategory: 'LifestyleApplication',
         applicationSubCategory: 'Reminders and household budgeting',
-        downloadUrl: links.releases,
+        downloadUrl: links.apk,
         installUrl: links.releases,
         softwareVersion: APP_VERSION,
         identifier: ANDROID_PACKAGE,

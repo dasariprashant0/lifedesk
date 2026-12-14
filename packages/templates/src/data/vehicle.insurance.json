@@ -11,7 +11,7 @@
     {
       "key": "vehicle",
       "type": "text",
-      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "label": { "en": "Vehicle (name or number)", "hi": "गाड़ी (नाम या नंबर)" },
       "required": true,
       "placeholder": "AB12 CDE"
     },
@@ -44,7 +44,7 @@
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "renew",
-  "title": { "en": "Insurance · {vehicle}", "hi": "बीमा · {vehicle}" },
+  "title": { "en": "{vehicle} insurance", "hi": "{vehicle} का बीमा" },
   "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" },
   "onboarding": { "chip": true, "order": 45 }
 }

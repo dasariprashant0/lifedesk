@@ -71,7 +71,10 @@ export default function QuickAdd() {
       const item = await saveItem(db, ctx, template, draft);
       router.dismissTo(`/item/${item.id}`);
     } catch (e) {
-      Alert.alert(t('form.saveFailed'), String(e));
+      Alert.alert(
+        t('form.saveFailed'),
+        t('form.saveFailedBody', { detail: e instanceof Error ? e.message : String(e) }),
+      );
     } finally {
       inFlight.current = false;
       setSaving(false);

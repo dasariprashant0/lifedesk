@@ -33,11 +33,12 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
                 minHeight: v['control-md'],
                 alignItems: 'center',
                 justifyContent: 'center',
+                paddingHorizontal: v.s2,
                 backgroundColor: on ? c.foreground : 'transparent',
                 borderLeftWidth: i === 0 ? 0 : v['border-width'],
                 borderLeftColor: c.foreground,
               }}>
-              <Text variant="small" color={on ? 'background' : 'foreground'}>
+              <Text variant="small" color={on ? 'background' : 'foreground'} style={{ textAlign: 'center' }}>
                 {o.label}
               </Text>
             </Pressable>

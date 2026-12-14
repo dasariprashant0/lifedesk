@@ -34,7 +34,7 @@
     "testHelp": "Lock the phone after tapping. It should ring on the alarm volume.",
     "testTitle": "Test alarm",
     "testBody": "If you hear this, alarms work.",
-    "testBooked": "Booked ({{mode}}). Lock the phone now.",
+    "testBooked": "Booked. Lock the phone now.",
     "permissions": "Permissions",
     "ok": "OK",
     "fix": "Fix",
@@ -43,11 +43,14 @@
       "notifications": "Notifications",
       "exactAlarm": "Alarms and reminders",
       "fullScreenIntent": "Full-screen alarm",
+      "lockScreen": "Show on lock screen",
       "batteryUnrestricted": "Battery: no restrictions",
       "ringChannelEnabled": "Alarm sound channel",
+      "alarmVolume": "Alarm volume",
       "autostart": "Autostart"
     },
     "autostartHelp": "Xiaomi, Vivo, iQOO and Oppo stop alarms of apps without autostart. Turn it on for Lifedesk.",
+    "lockScreenHelp": "Vivo and iQOO only show the alarm screen if \"Display on lock screen\" and \"Display pop-up windows\" are on for Lifedesk.",
     "booked_one": "{{count}} alarm booked",
     "booked_other": "{{count}} alarms booked",
     "none": "Nothing booked with Android.",
@@ -57,6 +60,8 @@
     "banner_other": "{{count}} switches are off. Alarms may not ring."
   },
   "backup": {
+    "shareTitle": "Lifedesk backup",
+    "csvTitle": "Lifedesk history",
     "title": "Backup and restore",
     "linkHelp": "Save everything to a file, or restore on a new phone.",
     "intro": "A backup is one file with everything you added. Save it to Files, Google Drive or WhatsApp to yourself. Restoring on a new phone sets every alarm again.",
@@ -73,8 +78,9 @@
       "not_a_backup": "That file isn’t a Lifedesk backup.",
       "newer_version": "That backup is from a newer Lifedesk. Update the app first.",
       "unreadable": "Couldn’t read that file.",
-      "afterRestore": "Restored, but setting the alarms failed. Open the alarm check.",
-      "wrong_passphrase": "Wrong passphrase, or the file was changed."
+      "afterRestore": "Restored, but setting the alarms failed. Open Reminder health.",
+      "wrong_passphrase": "Wrong passphrase, or the file was changed.",
+      "shareFailed": "Couldn’t make the file. Try again. Details: {{detail}}"
     },
     "dangerTitle": "Delete",
     "delete": "Delete all my data",
@@ -84,7 +90,7 @@
     "deleted": "Everything is deleted.",
     "csv": "Export history as a spreadsheet (CSV)",
     "undo": "Put back what was here on {{date}}",
-    "alarmsFailed": "Deleted, but some alarms may still be booked. Open the alarm check to fix them.",
+    "alarmsFailed": "Deleted, but some alarms may still be booked. Open Reminder health to fix them.",
     "lock": {
       "toggle": "Lock with a passphrase",
       "warning": "Without this passphrase the backup can’t be opened, by you or anyone. There is no reset. Write it down somewhere safe.",
@@ -97,7 +103,9 @@
       "shared": "Locked backup ready. Keep the passphrase safe; it can’t be recovered.",
       "enter": "This backup is locked. Enter its passphrase.",
       "unlock": "Unlock"
-    }
+    },
+    "last": "Last backup {{date}}",
+    "never": "No backup yet"
   },
   "lock": {
     "title": "App lock",

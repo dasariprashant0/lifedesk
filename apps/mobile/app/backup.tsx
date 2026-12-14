@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
-import { useDb } from '@/db';
+import { getKv, useDb } from '@/db';
 import { date } from '@/lib/format';
 import {
   deleteEverything,
   pickBackup,
   shareBackup,
   shareCsv,
+  lastBackupAt,
   snapshotDate,
   undoLastChange,
   type PickedBackup,
@@ -24,8 +25,11 @@ export default function BackupScreen() {
   const { t: tc } = useTranslation();
   const theme = useTheme();
   const appDb = useDb();
+  // Opened from the welcome screen: after a restore, carry on to the permissions step.
+  const [firstRun] = useState(() => !getKv(appDb.db, 'onboarded'));
   const [status, setStatus] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState(snapshotDate);
+  const [lastAt, setLastAt] = useState(() => lastBackupAt(appDb));
   const [lockOn, setLockOn] = useState(false);
   const [pass, setPass] = useState('');
   const [pass2, setPass2] = useState('');
@@ -52,9 +56,10 @@ export default function BackupScreen() {
     setStatus(lockOn ? t('backup.lock.working') : null);
     try {
       await shareBackup(appDb, lockOn ? pass : undefined);
+      setLastAt(lastBackupAt(appDb));
       setStatus(t(lockOn ? 'backup.lock.shared' : 'backup.shared'));
     } catch (e) {
-      setStatus(String(e));
+      setStatus(t('backup.error.shareFailed', { detail: e instanceof Error ? e.message : String(e) }));
     } finally {
       setBusy(false);
     }
@@ -101,7 +106,7 @@ export default function BackupScreen() {
             void picked.restore().then(
               (n) => {
                 setStatus(t('backup.restored', { count: n }));
-                router.replace('/');
+                router.replace(firstRun ? { pathname: '/onboarding', params: { step: 'reliability' } } : '/');
               },
               // The restore runs in one transaction, so a bad file leaves the phone's data as it was;
               // if only the alarms failed, the data is in and the alarm check shows why.
@@ -134,6 +139,9 @@ export default function BackupScreen() {
   return (
     <Screen title={t('backup.title')} onBack={() => router.back()}>
       <Text color="muted">{t('backup.intro')}</Text>
+      <Text variant="label" color={lastAt ? 'muted' : 'danger'}>
+        {lastAt ? t('backup.last', { date: date(lastAt.slice(0, 10)) }) : t('backup.never')}
+      </Text>
       <View style={{ gap: theme.values.s3 }}>
         <View style={{ flexDirection: 'row' }}>
           <Chip label={t('backup.lock.toggle')} selected={lockOn} onPress={() => setLockOn(!lockOn)} />
@@ -185,7 +193,13 @@ export default function BackupScreen() {
         <Button
           variant="ghost"
           label={t('backup.csv')}
-          onPress={() => void shareCsv(appDb).catch((e: unknown) => setStatus(String(e)))}
+          onPress={() =>
+            void shareCsv(appDb).catch((e: unknown) =>
+              setStatus(
+                t('backup.error.shareFailed', { detail: e instanceof Error ? e.message : String(e) }),
+              ),
+            )
+          }
         />
         {status ? <Text variant="small">{status}</Text> : null}
       </View>

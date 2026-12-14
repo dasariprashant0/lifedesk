@@ -60,7 +60,7 @@ export default function AlarmCheckScreen() {
 
       {nativeAlarms ? (
         <>
-          <TestRing />
+          <TestRing onBooked={() => void health.reload()} />
 
           <View>
             <Text variant="label" accessibilityRole="header">
