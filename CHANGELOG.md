@@ -4,17 +4,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 - Updates from GitHub: Today shows a new version with its notes, and Update installs it after Android asks. This is the only network request the app makes (ADR 0022).
 - Signed releases on GitHub, built from tags (`.github/workflows/release.yml`).
-
-### Fixed
-- Reminders months ahead are booked with Android the day they are saved, instead of waiting for the background watchdog.
-- Alarms return to home time after a trip to another time zone and back without opening the app.
-
-## [1.1.0] - 2026-12-07
-
-### Added
 - Home screen widget with the next three things; it hides titles when app lock is on.
 - Snooze on the ring screen offers 10 min, 1 hour or tomorrow 9 AM.
 - Undo bar after a quick answer or a delete.
@@ -27,6 +21,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - If the app's data file can't be opened, a recovery screen offers Try again, Save a copy of the file, and Start fresh (the old file is kept, not deleted), in English and Hindi.
 
 ### Fixed
+- Reminders months ahead are booked with Android the day they are saved, instead of waiting for the background watchdog.
+- Alarms return to home time after a trip to another time zone and back without opening the app.
 - The planner books at most 400 alarms, soonest first, so a long list never hits Android's 500-alarm limit; an alarm the OS refuses no longer stops the rest from being booked.
 - The ring screen no longer brings up the PIN pad on a locked phone, so Stop works without unlocking.
 - A second Ring while the ring screen is open now shows the newer alarm, so its buttons act on the right one.

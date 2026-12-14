@@ -13,7 +13,7 @@ Android Free MIT licence No account
 
 Renewals, bills, loans, staff pay, birthdays, medicine and alarms booked months ahead. One list on your phone. It rings before anything is late.
 
-[Download the APK](https://github.com/dasariprashant0/lifedesk/releases) From GitHub. Updates show up in the app.
+[Download the APK](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) From GitHub. Updates show up in the app.
 
 - 001 Maya’s birthday 8 Dec Notify
 - 029 Electricity 184.00 The 5th Notify
@@ -128,4 +128,4 @@ English and Hindi. Android only for now.
 
 ## Write it once. Forget it until it rings.
 
-[Download the APK](https://github.com/dasariprashant0/lifedesk/releases) Android · Free · From GitHub releases
+[Download the APK](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) Android · Free · From GitHub releases

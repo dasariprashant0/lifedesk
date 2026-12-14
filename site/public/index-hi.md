@@ -13,7 +13,7 @@ Android निःशुल्क MIT अनुज्ञा खाता नह�
 
 नवीनीकरण, बिल, किस्तें, घरेलू कर्मचारियों का वेतन, जन्मदिन, दवा और महीनों आगे के अलार्म। आपके फ़ोन पर एक सूची। देर होने से पहले घंटी बजती है।
 
-[ऐप उतारें (APK)](https://github.com/dasariprashant0/lifedesk/releases) GitHub से। नया संस्करण ऐप में ही दिखता है।
+[ऐप उतारें (APK)](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) GitHub से। नया संस्करण ऐप में ही दिखता है।
 
 - 001 माया का जन्मदिन 8 दिसं. सूचना
 - 029 बिजली 184.00 5 तारीख़ सूचना
@@ -128,4 +128,4 @@ Lifedesk GitHub पर छपता है, जहाँ इसका कोड 
 
 ## एक बार लिखिए। फिर भूल जाइए, घंटी बजने तक ।
 
-[ऐप उतारें (APK)](https://github.com/dasariprashant0/lifedesk/releases) Android · निःशुल्क · GitHub से
+[ऐप उतारें (APK)](https://github.com/dasariprashant0/lifedesk/releases/latest/download/lifedesk.apk) Android · निःशुल्क · GitHub से
