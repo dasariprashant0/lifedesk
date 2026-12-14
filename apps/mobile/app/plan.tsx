@@ -292,7 +292,7 @@ export default function PlanScreen() {
                 value={draft.target}
                 onChangeText={(target) => setDraft({ ...draft, target })}
                 keyboardType="decimal-pad"
-                placeholder="1,00,000"
+                placeholder="100,000"
               />
               <PickerField
                 label={t('plan.goalBy')}

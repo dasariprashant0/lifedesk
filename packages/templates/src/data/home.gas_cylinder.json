@@ -1,17 +1,17 @@
 {
   "id": "home.gas_cylinder",
-  "version": 2,
+  "version": 3,
   "pack": "home",
-  "name": { "en": "Gas cylinder booking", "hi": "गैस सिलेंडर बुकिंग" },
+  "name": { "en": "Gas cylinder booking", "hi": "गैस सिलेंडर मँगाना" },
   "keywords": {
     "en": ["gas", "cylinder", "lpg", "booking", "indane", "hp", "bharat gas"],
-    "hi": ["गैस", "सिलेंडर", "एलपीजी", "बुकिंग"]
+    "hi": ["गैस", "सिलेंडर", "एलपीजी", "बुकिंग", "सिलेंडर मँगाना"]
   },
   "fields": [
     {
       "key": "nextOn",
       "type": "date",
-      "label": { "en": "Book next on", "hi": "अगली बुकिंग की तारीख़" },
+      "label": { "en": "Book next on", "hi": "अगली बार मँगाने की तारीख़" },
       "required": true,
       "role": "primaryDate"
     },
@@ -20,29 +20,13 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=MONTHLY",
-          "label": { "en": "Every month", "hi": "हर महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=2",
-          "label": { "en": "Every 2 months", "hi": "हर 2 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=4",
-          "label": { "en": "Every 4 months", "hi": "हर 4 महीने" }
-        }
+        { "value": "FREQ=MONTHLY", "label": { "en": "Every month", "hi": "हर महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=2", "label": { "en": "Every 2 months", "hi": "हर 2 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=4", "label": { "en": "Every 4 months", "hi": "हर 4 महीने" } }
       ]
     },
-    {
-      "key": "distributor",
-      "type": "phone",
-      "label": { "en": "Gas agency number", "hi": "गैस एजेंसी नंबर" }
-    },
+    { "key": "distributor", "type": "phone", "label": { "en": "Gas agency number", "hi": "गैस एजेंसी नंबर" } },
     {
       "key": "consumerNo",
       "type": "text",
@@ -56,14 +40,10 @@
     "rruleFrom": "often",
     "startFrom": "nextOn"
   },
-  "alerts": [
-    {
-      "offset": {},
-      "level": "notify"
-    }
-  ],
+  "alerts": [{ "offset": {}, "level": "notify" }],
   "money": null,
   "action": "done",
-  "title": { "en": "Book gas cylinder", "hi": "गैस सिलेंडर बुक करें" },
-  "summary": { "en": "{often}", "hi": "{often}" }
+  "title": { "en": "Book gas cylinder", "hi": "गैस सिलेंडर मँगाएँ" },
+  "summary": { "en": "{often}", "hi": "{often}" },
+  "regions": ["IN"]
 }

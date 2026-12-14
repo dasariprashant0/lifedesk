@@ -1,6 +1,6 @@
 {
   "id": "documents.life_certificate",
-  "version": 1,
+  "version": 2,
   "pack": "documents",
   "name": { "en": "Pension life certificate", "hi": "पेंशन जीवन प्रमाण पत्र" },
   "keywords": {
@@ -18,17 +18,12 @@
   ],
   "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1" },
   "alerts": [
-    {
-      "offset": {},
-      "level": "notify"
-    },
-    {
-      "offset": { "days": 20 },
-      "level": "nag"
-    }
+    { "offset": {}, "level": "notify" },
+    { "offset": { "days": 20 }, "level": "nag" }
   ],
   "money": null,
   "action": "done",
   "title": { "en": "Life certificate · {holder}", "hi": "जीवन प्रमाण पत्र · {holder}" },
-  "summary": { "en": "Every November", "hi": "हर नवंबर" }
+  "summary": { "en": "Every November", "hi": "हर नवंबर" },
+  "regions": ["IN"]
 }

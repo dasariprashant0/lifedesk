@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifedesk: an alarm, months ahead</title>
+<meta name="description" content="Renewals, bills, household staff pay, birthdays, medicine and alarms booked months ahead, in one list on your Android phone. Free, open source, no account, no server.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../public/icon.png">
+<meta property="og:image" content="../../public/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Lifedesk, back to top">
+      <img src="../../public/icon.png" alt="" width="28" height="28">
+      <span>Lifedesk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#year">The year</a>
+      <a href="#add">Quick add</a>
+      <a href="#loud">Loudness</a>
+      <a href="#money">Money</a>
+      <a href="#private">Privacy</a>
+    </nav>
+    <div class="top-cta">
+      <a class="lang" href="/index-hi" hreflang="hi" lang="hi">हिन्दी</a>
+      <a class="btn btn-small" href="https://github.com/dasariprashant0/lifedesk/releases">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <p class="kicker"><span class="sq" aria-hidden="true"></span> <span data-today>Today</span></p>
+    <h1 id="hero-h">An alarm,<br>months ahead.</h1>
+    <p class="lede">Rent, renewals, the nanny’s pay, medicine, birthdays. One list on your Android phone, and every item is booked as a real alarm. It rings when it’s due, not when you happen to remember.</p>
+    <div class="ctas">
+      <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">Download the preview APK</a>
+      <a class="btn btn-line" href="https://github.com/dasariprashant0/lifedesk">Read the source</a>
+    </div>
+    <p class="facts">Free · Open source (MIT) · No account · No ads · Any currency</p>
+  </div>
+
+  <figure class="year" aria-hidden="true">
+    <div class="year-strip" id="yearStrip"></div>
+    <figcaption class="wrap year-cap">
+      <span>Twelve months, every item placed on its day.</span>
+      <span class="scroll-cue">Scroll to move the calendar forward <span class="arrow">↓</span></span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ THE JOURNEY ============ -->
+<section class="journey" id="year" aria-labelledby="year-h">
+  <div class="wrap j-head">
+    <p class="label">The next twelve months</p>
+    <h2 id="year-h">Scroll is time.</h2>
+    <p class="j-intro">The orange line is now. Everything below it hasn’t happened yet. Each item waits on the list until its moment, then reminds you exactly as loud as you asked.</p>
+  </div>
+
+  <div class="j-body">
+    <div class="readout" aria-hidden="true">
+      <div class="ro-in">
+        <div class="ro-above">
+          <p class="ro-tag"><span class="sq"></span>Now</p>
+          <p class="ro-date"><span class="ro-d" id="roD">07</span><span class="ro-m" id="roM">Dec</span></p>
+        </div>
+        <p class="ro-sub"><span id="roW">Monday</span> <span id="roY">2026</span> <span class="ro-time" id="roT">08:00</span></p>
+        <p class="ro-rel" id="roRel">Today</p>
+        <div class="ro-bar"><i id="roBar"></i></div>
+        <p class="ro-next" id="roNext"></p>
+      </div>
+    </div>
+
+    <div class="track-wrap">
+      <div class="track" id="track">
+        <div class="nowline" aria-hidden="true"><i></i></div>
+        <div class="ruler" id="ruler" aria-hidden="true"><b class="elapsed" id="elapsed"></b></div>
+
+        <ol class="items" id="items">
+          <li class="item" data-t="0.041667" data-level="nag" data-nag="4">
+            <article class="card">
+              <p class="card-meta"><span class="when" data-at="0.041667" data-f="dt">Today, 09:00</span><span class="count"></span></p>
+              <h3>Vitamin D tablet</h3>
+              <p class="card-sub">Daily at 09:00</p>
+              <p class="lvl"><span class="meter m3" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Nag</b><span>Again every 30 minutes until you tick it.</span></p>
+              <ol class="stamps" aria-label="Reminders">
+                <li>09:00</li><li>09:30</li><li>10:00</li><li>10:30</li>
+              </ol>
+              <p class="ticked"><span class="box" aria-hidden="true"></span>Ticked at 10:41. The nagging stops.</p>
+            </article>
+          </li>
+
+          <li class="item" data-t="0.958333" data-level="ring">
+            <article class="card">
+              <p class="card-meta"><span class="when" data-at="0.958333" data-f="dt">Tomorrow, 07:00</span><span class="count"></span></p>
+              <h3>Alarm</h3>
+              <p class="card-sub">Typed as “alarm tomorrow at 7am”</p>
+              <p class="ring-face" aria-hidden="true">07:00</p>
+              <p class="lvl"><span class="meter m4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Ring</b><span>Full screen, over the lock screen, like an alarm clock.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="5" data-level="notify">
+            <article class="card">
+              <div class="notif" aria-hidden="true"><b>Lifedesk</b><span>Electricity bill, 184.00, due today</span></div>
+              <p class="card-meta"><span class="when" data-at="5" data-f="d">In 5 days</span><span class="count"></span></p>
+              <h3>Electricity bill</h3>
+              <p class="card-sub">184.00 · every month</p>
+              <p class="lvl"><span class="meter m2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Notify</b><span>A normal notification.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="12" data-level="notify">
+            <article class="card">
+              <div class="notif" aria-hidden="true"><b>Lifedesk</b><span>Maya’s birthday is today</span></div>
+              <p class="card-meta"><span class="when" data-at="12" data-f="d">In 12 days</span><span class="count"></span></p>
+              <h3>Maya’s birthday</h3>
+              <p class="card-sub">Every year</p>
+              <p class="lvl"><span class="meter m2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Notify</b><span>A normal notification.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="18" data-level="quiet">
+            <article class="card">
+              <p class="card-meta"><span class="when" data-at="18" data-f="d">In 18 days</span><span class="count"></span></p>
+              <h3>Music subscription renews</h3>
+              <p class="card-sub">9.99 · every month</p>
+              <p class="lvl"><span class="meter m1" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Quiet</b><span>On the list. No sound. You’ll see it when you look.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="24" data-level="notify">
+            <article class="card">
+              <div class="notif" aria-hidden="true"><b>Lifedesk</b><span>Pay Rosa today: 2,400.00</span></div>
+              <p class="card-meta"><span class="when" data-at="24" data-f="d">In 24 days</span><span class="count"></span></p>
+              <h3>Rosa’s pay</h3>
+              <p class="card-sub">Nanny · end of the month</p>
+              <dl class="sum">
+                <div><dt>Monthly pay</dt><dd>3,100.00</dd></div>
+                <div><dt>2 days off</dt><dd>−200.00</dd></div>
+                <div><dt>Advance</dt><dd>−500.00</dd></div>
+                <div class="tot"><dt>To pay</dt><dd>2,400.00</dd></div>
+              </dl>
+              <p class="lvl"><span class="meter m2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Notify</b><span>A normal notification.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="97" data-level="notify">
+            <article class="card">
+              <div class="notif" aria-hidden="true"><b>Lifedesk</b><span>Car insurance renews today</span></div>
+              <p class="card-meta"><span class="when" data-at="97" data-f="d">In about 3 months</span><span class="count"></span></p>
+              <h3>Car insurance renews</h3>
+              <p class="card-sub">Every year</p>
+              <p class="lvl"><span class="meter m2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Notify</b><span>A normal notification.</span></p>
+            </article>
+          </li>
+
+          <li class="item" data-t="200.041667" data-level="nag">
+            <article class="card">
+              <div class="notif" aria-hidden="true"><b>Lifedesk</b><span>Passport renewal. Again in 30 minutes until you tick it.</span></div>
+              <p class="card-meta"><span class="when" data-at="200.041667" data-f="d">In about 6 months</span><span class="count"></span></p>
+              <h3>Passport renewal</h3>
+              <p class="card-sub">Start the forms</p>
+              <p class="lvl"><span class="meter m3" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Nag</b><span>Again every 30 minutes until you tick it.</span></p>
+            </article>
+          </li>
+
+          <li class="item item-last" data-t="364.916667" data-level="ring">
+            <article class="card">
+              <p class="card-meta"><span class="when" data-at="364.916667" data-f="dt">A year from now, 06:00</span><span class="count"></span></p>
+              <h3>Alarm: leave for the airport</h3>
+              <p class="card-sub">Booked a year ahead</p>
+              <p class="lvl"><span class="meter m4" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Ring</b><span>Full screen, over the lock screen.</span></p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ============ FINALE ============ -->
+    <section class="finale" aria-labelledby="fin-h">
+      <div class="fin-stick">
+        <div class="fin-fill" id="finFill">
+          <div class="wrap fin-in">
+            <p class="fin-tag">Ring · full screen, over the lock screen</p>
+            <p class="fin-time" aria-hidden="true">06:00</p>
+            <h2 id="fin-h">Booked <span data-at="0" data-f="long">today</span>.<br>Rang <span data-at="364.916667" data-f="long">a year later</span>.</h2>
+            <p class="fin-note">Between those two dates you didn’t have to remember it once. That’s the whole idea.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+
+<!-- ============ QUICK ADD ============ -->
+<section class="add" id="add" aria-labelledby="add-h">
+  <div class="wrap add-in">
+    <div class="add-copy">
+      <p class="label">Quick add</p>
+      <h2 id="add-h">Write it the way you’d say it.</h2>
+      <p>Type one line. Lifedesk reads the date out of it, fills the form and puts it on the calendar. It works offline, because nothing leaves the phone.</p>
+      <p class="muted">Or start from over 50 templates, plus local ones for your country, like tax returns and vehicle inspections.</p>
+    </div>
+
+    <div class="parser">
+      <div class="examples" role="group" aria-label="Try an example">
+        <button type="button" class="ex" aria-pressed="true" data-ex="0">electricity bill on the 5th</button>
+        <button type="button" class="ex" aria-pressed="false" data-ex="1">alarm tomorrow at 7am</button>
+        <button type="button" class="ex" aria-pressed="false" data-ex="2">car insurance renews 14 March</button>
+        <button type="button" class="ex" aria-pressed="false" data-ex="3">Maya’s birthday 8 December</button>
+        <button type="button" class="ex" aria-pressed="false" data-ex="4">vitamin D tablet daily at 9am</button>
+      </div>
+      <div class="form" aria-live="polite">
+        <p class="input"><span class="input-label">Add</span><span id="typed">electricity bill on the 5th</span><span class="caret" aria-hidden="true"></span></p>
+        <dl class="fields">
+          <div><dt>What</dt><dd id="fWhat">Electricity bill</dd></div>
+          <div><dt>When</dt><dd id="fWhen">On the 5th</dd></div>
+          <div><dt>Repeats</dt><dd id="fRep">Every month</dd></div>
+        </dl>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-rule" id="miniRule"></div>
+          <span class="mini-pin" id="miniPin"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOUDNESS ============ -->
+<section class="loud" id="loud" aria-labelledby="loud-h">
+  <div class="wrap">
+    <p class="label">Loudness</p>
+    <h2 id="loud-h">You choose how loud.</h2>
+    <p class="loud-intro">Every reminder is booked with Android as an exact alarm, months ahead if you like, at one of four levels.</p>
+
+    <ol class="scale">
+      <li class="lv lv1"><span class="bar" aria-hidden="true"></span><h3>Quiet</h3><p>On the list. No sound.</p></li>
+      <li class="lv lv2"><span class="bar" aria-hidden="true"></span><h3>Notify</h3><p>A normal notification.</p></li>
+      <li class="lv lv3"><span class="bar" aria-hidden="true"></span><h3>Nag</h3><p>Again every 30 minutes until you tick it.</p></li>
+      <li class="lv lv4"><span class="bar" aria-hidden="true"></span><h3>Ring</h3><p>Full screen over the lock screen, like an alarm clock.</p></li>
+    </ol>
+
+    <div class="check">
+      <div class="check-copy">
+        <h3>An alarm is only as good as the phone lets it be.</h3>
+        <p>Many phones put apps to sleep to save battery, and a sleeping app can’t ring. Alarm check shows which setting is blocking reminders on your phone and opens it for you.</p>
+      </div>
+      <img class="shot" src="../../public/shots/03-alarm-check.webp" width="540" height="1104" loading="lazy" alt="The Alarm check screen in Lifedesk, listing phone settings that affect reminders and whether each one is set correctly.">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section class="money" id="money" aria-labelledby="money-h">
+  <div class="wrap money-in">
+    <div class="money-copy">
+      <p class="label">Money</p>
+      <h2 id="money-h">The nanny’s pay, worked out.</h2>
+      <p>Mark a day off when it happens. At the end of the month Lifedesk takes off the days missed and any advance, so you pay the right amount.</p>
+      <p class="muted">The same tab shows what’s due this month, splits your income into a plan, and reminds anyone who owes you. Any currency.</p>
+    </div>
+
+    <div class="ledger" id="ledger">
+      <p class="ledger-head"><span>Rosa · this month</span><span>100.00 a day</span></p>
+      <ol class="month" aria-label="Days of the month">
+        <!-- filled by script; static fallback below -->
+      </ol>
+      <dl class="calc">
+        <div><dt>Monthly pay</dt><dd>3,100.00</dd></div>
+        <div class="row-off"><dt>Days off: 9th, 22nd</dt><dd>−200.00</dd></div>
+        <div class="row-adv"><dt>Advance on the 14th</dt><dd>−500.00</dd></div>
+        <div class="tot"><dt>To pay</dt><dd id="payTot">2,400.00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="private" id="private" aria-labelledby="priv-h">
+  <div class="wrap priv-in">
+    <h2 id="priv-h">There is no server.</h2>
+    <dl class="nothing">
+      <div><dt>Account</dt><dd>None</dd></div>
+      <div><dt>Ads</dt><dd>None</dd></div>
+      <div><dt>Analytics</dt><dd>None</dd></div>
+      <div><dt>Where your data lives</dt><dd>On your phone</dd></div>
+      <div><dt>Backups</dt><dd>A file you keep, locked with a passphrase if you like</dd></div>
+    </dl>
+    <p class="priv-note">We can’t lose what we never had. Every line of the app is public: <a href="https://github.com/dasariprashant0/lifedesk">read the code</a>.</p>
+  </div>
+</section>
+
+<!-- ============ GET IT ============ -->
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="wrap get-in">
+    <p class="label">Get it</p>
+    <h2 id="get-h">Book next year’s first alarm today.</h2>
+    <p>Lifedesk isn’t on Google Play yet. Play asks for two weeks of closed testing first. Until then, the preview APK is on GitHub.</p>
+    <div class="ctas">
+      <a class="btn" href="https://github.com/dasariprashant0/lifedesk/releases">Download the preview APK</a>
+      <a class="btn btn-line" href="https://github.com/dasariprashant0/lifedesk">Source on GitHub</a>
+    </div>
+    <p class="facts">Android · English and <span lang="hi">हिन्दी</span> · Free and MIT licensed</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Made by Prashant Dasari.</p>
+    <nav aria-label="Footer">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/index-hi" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="https://github.com/dasariprashant0/lifedesk">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

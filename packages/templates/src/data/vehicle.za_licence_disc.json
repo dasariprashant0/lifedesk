@@ -1,0 +1,79 @@
+{
+  "id": "vehicle.za_licence_disc",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle licence disc renewal",
+    "hi": "गाड़ी की लाइसेंस डिस्क का नवीनीकरण"
+  },
+  "keywords": {
+    "en": [
+      "licence disc",
+      "license disc",
+      "vehicle licence",
+      "motor vehicle licence",
+      "MVL2",
+      "renewal",
+      "car"
+    ],
+    "hi": ["गाड़ी", "लाइसेंस", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "CA 123-456"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Disc expires on",
+        "hi": "डिस्क की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Licence disc · {vehicle}",
+    "hi": "लाइसेंस डिस्क · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renew every year; there is a 21-day grace period after expiry, then penalties apply",
+    "hi": "{expiresOn:date} को समाप्त। हर साल नवीनीकरण करें; समाप्ति के बाद 21 दिन की छूट मिलती है, फिर जुर्माना लगता है"
+  },
+  "regions": ["ZA"]
+}

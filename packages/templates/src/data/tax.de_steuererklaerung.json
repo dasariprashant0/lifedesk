@@ -1,0 +1,76 @@
+{
+  "id": "tax.de_steuererklaerung",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (Steuererklärung)",
+    "hi": "आयकर विवरणी (Steuererklärung)"
+  },
+  "keywords": {
+    "en": [
+      "steuererklärung",
+      "steuererklaerung",
+      "einkommensteuererklärung",
+      "elster",
+      "finanzamt",
+      "tax return"
+    ],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "This year's deadline",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Steuererklärung · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Without a tax adviser, usually 31 July of the following year (later with an adviser). Check the date each year.",
+    "hi": "{dueOn:date} तक। कर सलाहकार के बिना आम तौर पर अगले साल की 31 जुलाई (सलाहकार के साथ बाद में)। हर साल तारीख़ जाँच लें।"
+  },
+  "regions": ["DE"]
+}

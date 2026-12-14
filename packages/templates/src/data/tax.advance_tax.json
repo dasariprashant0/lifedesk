@@ -1,6 +1,6 @@
 {
   "id": "tax.advance_tax",
-  "version": 1,
+  "version": 2,
   "pack": "tax",
   "name": { "en": "Advance tax", "hi": "अग्रिम कर" },
   "keywords": {
@@ -26,5 +26,6 @@
   "summary": {
     "en": "Due 15 Jun, 15 Sep, 15 Dec and 15 Mar",
     "hi": "15 जून, 15 सित॰, 15 दिस॰ और 15 मार्च को देय"
-  }
+  },
+  "regions": ["IN"]
 }

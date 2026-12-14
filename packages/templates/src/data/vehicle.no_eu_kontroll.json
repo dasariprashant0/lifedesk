@@ -1,0 +1,79 @@
+{
+  "id": "vehicle.no_eu_kontroll",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "EU-kontroll (vehicle inspection)",
+    "hi": "EU-kontroll (गाड़ी की जाँच)"
+  },
+  "keywords": {
+    "en": [
+      "EU-kontroll",
+      "EU kontroll",
+      "PKK",
+      "periodisk kjøretøykontroll",
+      "Statens vegvesen",
+      "vehicle inspection",
+      "car"
+    ],
+    "hi": ["गाड़ी", "जाँच", "कार"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "AB 12345"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "EU-kontroll · {vehicle}",
+    "hi": "EU-kontroll · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Cars: first within 4 years of first registration, then at least every 2 years",
+    "hi": "{dueOn:date} तक। कार: पहले पंजीकरण के 4 साल के भीतर पहली जाँच, फिर कम से कम हर 2 साल"
+  },
+  "regions": ["NO"]
+}

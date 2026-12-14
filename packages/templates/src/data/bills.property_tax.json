@@ -1,11 +1,11 @@
 {
   "id": "bills.property_tax",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
-  "name": { "en": "Property tax", "hi": "प्रॉपर्टी टैक्स" },
+  "name": { "en": "Property tax", "hi": "संपत्ति कर" },
   "keywords": {
     "en": ["property tax", "house tax", "municipal tax"],
-    "hi": ["प्रॉपर्टी टैक्स", "गृह कर", "हाउस टैक्स", "नगर निगम"]
+    "hi": ["प्रॉपर्टी टैक्स", "गृह कर", "हाउस टैक्स", "नगर निगम", "संपत्ति कर"]
   },
   "fields": [
     {
@@ -30,7 +30,7 @@
     {
       "key": "propertyId",
       "type": "text",
-      "label": { "en": "Property ID", "hi": "प्रॉपर्टी आईडी" },
+      "label": { "en": "Property ID", "hi": "संपत्ति पहचान संख्या" },
       "role": "reference"
     }
   ],
@@ -42,6 +42,6 @@
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",
-  "title": { "en": "Property tax · {municipality}", "hi": "प्रॉपर्टी टैक्स · {municipality}" },
+  "title": { "en": "Property tax · {municipality}", "hi": "संपत्ति कर · {municipality}" },
   "summary": { "en": "Due {firstDue:date} every year", "hi": "हर साल {firstDue:date} तक देय" }
 }

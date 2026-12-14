@@ -1,0 +1,82 @@
+{
+  "id": "vehicle.gb_vehicle_tax",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle tax (VED)",
+    "hi": "गाड़ी कर (VED)"
+  },
+  "keywords": {
+    "en": ["vehicle tax", "road tax", "car tax", "ved", "dvla", "v11"],
+    "hi": ["गाड़ी कर", "सड़क कर", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB12 CDE"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Tax runs out on",
+        "hi": "कर की अवधि कब ख़त्म होगी"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Vehicle tax · {vehicle}",
+    "hi": "गाड़ी कर · {vehicle}"
+  },
+  "summary": {
+    "en": "Runs out {expiresOn:date}. Pay yearly, or monthly or 6-monthly by Direct Debit (5% surcharge); Direct Debit renews by itself.",
+    "hi": "{expiresOn:date} को ख़त्म। साल भर का एक साथ भरें, या Direct Debit से हर महीने या हर 6 महीने (5% अधिभार); Direct Debit अपने-आप नवीनीकृत होता है।"
+  },
+  "regions": ["GB"]
+}

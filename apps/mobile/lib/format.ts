@@ -1,14 +1,30 @@
 import { Appearance } from 'react-native';
 import { formatDate, money, type Locale, type LocalDate, type Paise } from '@munshi/core';
-import { getCalendars } from 'expo-localization';
+import { getCalendars, getLocales } from 'expo-localization';
 
 import i18n from '@/i18n';
 
 export const locale = (): Locale => (i18n.language === 'hi' ? 'hi' : 'en');
 
-export const deviceTimeZone = (): string => getCalendars()[0]?.timeZone ?? 'Asia/Kolkata';
+export const deviceTimeZone = (): string => getCalendars()[0]?.timeZone ?? 'UTC';
 
 export const date = (d: LocalDate): string => formatDate(d, locale());
+
+/** The phone's own currency when the app offers it, else US dollars. Used once, on a fresh install. */
+export const deviceCurrency = (): money.Currency => {
+  const code = getLocales()[0]?.currencyCode;
+  return money.isCurrency(code) ? code : 'USD';
+};
+
+/** The phone's country (ISO 3166), which decides the region-only templates on offer. */
+export const deviceRegion = (): string | undefined => getLocales()[0]?.regionCode ?? undefined;
+
+// English amounts follow the phone's own number style (1,234,567 or 12,34,567); Hindi uses Hindi's.
+const numberLocale = (): string => {
+  if (locale() === 'hi') return 'hi-IN';
+  const tag = getLocales()[0]?.languageTag;
+  return tag?.startsWith('en') ? tag : 'en-US';
+};
 
 let currency: money.Currency = 'INR';
 /** Set from settings at start-up and whenever the user changes it. */
@@ -20,8 +36,7 @@ export const currentCurrency = (): money.Currency => currency;
 export const currencySymbol = (): string => money.CURRENCIES[currency].trim();
 
 /** Formats an amount in the user's currency. Named for history; it is not INR-only. */
-export const rupees = (amount: number): string =>
-  money.format(amount as Paise, locale() === 'hi' ? 'hi-IN' : 'en-IN', { currency });
+export const rupees = (amount: number): string => money.format(amount as Paise, numberLocale(), { currency });
 
 /** "Today", "Tomorrow", "In 3 days", "2 days ago". */
 export function relative(daysAway: number): string {

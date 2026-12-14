@@ -1,6 +1,6 @@
 {
   "id": "bills.broadband",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
   "name": { "en": "Broadband", "hi": "ब्रॉडबैंड" },
   "keywords": { "en": ["broadband", "wifi", "internet", "fibre"], "hi": ["ब्रॉडबैंड", "वाईफ़ाई", "इंटरनेट"] },
@@ -10,7 +10,7 @@
       "type": "text",
       "label": { "en": "Provider", "hi": "कंपनी" },
       "required": true,
-      "placeholder": "Airtel Xstream"
+      "placeholder": "Fibre 500"
     },
     {
       "key": "firstDue",
@@ -28,7 +28,7 @@
     {
       "key": "accountNo",
       "type": "text",
-      "label": { "en": "Account ID", "hi": "अकाउंट आईडी" },
+      "label": { "en": "Account ID", "hi": "खाता संख्या" },
       "role": "reference"
     }
   ],

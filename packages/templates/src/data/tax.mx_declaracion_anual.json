@@ -1,0 +1,77 @@
+{
+  "id": "tax.mx_declaracion_anual",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Annual tax return (Declaración Anual, SAT)",
+    "hi": "वार्षिक कर विवरणी (Declaración Anual, SAT)"
+  },
+  "keywords": {
+    "en": [
+      "declaración anual",
+      "declaracion anual",
+      "sat",
+      "isr",
+      "impuestos",
+      "tax return",
+      "personas físicas"
+    ],
+    "hi": ["आयकर", "विवरणी", "वार्षिक"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Declaración Anual · {name}",
+    "hi": "Declaración Anual · {name}"
+  },
+  "summary": {
+    "en": "Filed during April for the previous year; usually due 30 April",
+    "hi": "पिछले साल की विवरणी अप्रैल में भरी जाती है; आम तौर पर 30 अप्रैल तक"
+  },
+  "regions": ["MX"]
+}

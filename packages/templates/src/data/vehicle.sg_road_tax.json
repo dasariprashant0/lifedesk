@@ -1,0 +1,81 @@
+{
+  "id": "vehicle.sg_road_tax",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Road tax renewal",
+    "hi": "सड़क कर का नवीनीकरण"
+  },
+  "keywords": {
+    "en": ["road tax", "lta", "onemotoring", "renewal", "car"],
+    "hi": ["सड़क कर", "नवीनीकरण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Expires on",
+        "hi": "समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Road tax · {vehicle}",
+    "hi": "सड़क कर · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renew for 6 or 12 months; insurance must cover the whole period and any due inspection must be passed first",
+    "hi": "{expiresOn:date} को समाप्त। 6 या 12 महीने के लिए नवीनीकरण; बीमा पूरी अवधि का होना चाहिए और बकाया जाँच पहले पास करनी होती है"
+  },
+  "regions": ["SG"]
+}

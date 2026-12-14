@@ -1,9 +1,12 @@
 {
   "id": "home_help.driver",
-  "version": 1,
+  "version": 2,
   "pack": "home_help",
   "name": { "en": "Driver", "hi": "ड्राइवर" },
-  "keywords": { "en": ["driver", "chauffeur", "attendance", "salary"], "hi": ["ड्राइवर", "हाज़िरी", "तनख़्वाह"] },
+  "keywords": {
+    "en": ["driver", "chauffeur", "attendance", "salary"],
+    "hi": ["ड्राइवर", "हाज़िरी", "तनख़्वाह", "वेतन"]
+  },
   "fields": [
     {
       "key": "person",
@@ -15,7 +18,7 @@
     {
       "key": "salary",
       "type": "money",
-      "label": { "en": "Monthly salary", "hi": "महीने की तनख़्वाह" },
+      "label": { "en": "Monthly salary", "hi": "महीने का वेतन" },
       "required": true,
       "role": "amount"
     },

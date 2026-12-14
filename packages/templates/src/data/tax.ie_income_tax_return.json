@@ -1,0 +1,58 @@
+{
+  "id": "tax.ie_income_tax_return",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (Form 11)",
+    "hi": "आयकर विवरणी (Form 11)"
+  },
+  "keywords": {
+    "en": ["form 11", "income tax return", "self-assessment", "revenue", "ros", "pay and file"],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Form 11 · {name}",
+    "hi": "Form 11 विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due 31 October every year for the previous year (a little later if you pay and file through ROS)",
+    "hi": "पिछले साल की विवरणी हर साल 31 अक्टूबर तक (ROS से भरने और चुकाने पर कुछ दिन बाद तक)"
+  },
+  "regions": ["IE"]
+}

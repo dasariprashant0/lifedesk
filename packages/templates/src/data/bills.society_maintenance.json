@@ -1,14 +1,17 @@
 {
   "id": "bills.society_maintenance",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
-  "name": { "en": "Society maintenance", "hi": "सोसाइटी मेंटेनेंस" },
-  "keywords": { "en": ["society", "maintenance", "apartment", "rwa"], "hi": ["सोसाइटी", "मेंटेनेंस", "रखरखाव"] },
+  "name": { "en": "Building maintenance", "hi": "भवन का रखरखाव शुल्क" },
+  "keywords": {
+    "en": ["society", "maintenance", "apartment", "rwa", "building", "condo", "hoa", "strata"],
+    "hi": ["सोसाइटी", "मेंटेनेंस", "रखरखाव", "रखरखाव शुल्क"]
+  },
   "fields": [
     {
       "key": "society",
       "type": "text",
-      "label": { "en": "Society", "hi": "सोसाइटी" },
+      "label": { "en": "Building", "hi": "भवन" },
       "placeholder": "Green Park Apartments"
     },
     {
@@ -21,7 +24,7 @@
     {
       "key": "amount",
       "type": "money",
-      "label": { "en": "Maintenance", "hi": "मेंटेनेंस" },
+      "label": { "en": "Maintenance", "hi": "रखरखाव शुल्क" },
       "required": true,
       "role": "amount"
     },
@@ -34,6 +37,6 @@
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",
-  "title": { "en": "Maintenance · {society}", "hi": "मेंटेनेंस · {society}" },
+  "title": { "en": "Maintenance · {society}", "hi": "रखरखाव · {society}" },
   "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" }
 }

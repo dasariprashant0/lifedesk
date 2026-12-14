@@ -1,0 +1,67 @@
+{
+  "id": "tax.ca_instalments",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Tax instalment payment (CRA)",
+    "hi": "कर की किस्त (CRA)"
+  },
+  "keywords": {
+    "en": ["cra", "instalment", "installment", "quarterly tax", "acomptes provisionnels", "self-employed"],
+    "hi": ["किस्त", "कर", "तिमाही"]
+  },
+  "fields": [
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next instalment due",
+        "hi": "अगली किस्त की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY;INTERVAL=3",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "CRA tax instalment",
+    "hi": "CRA कर की किस्त"
+  },
+  "summary": {
+    "en": "Due 15 March, 15 June, 15 September and 15 December if the CRA asks you to pay by instalments",
+    "hi": "CRA ने किस्तों में भुगतान को कहा हो तो 15 मार्च, 15 जून, 15 सितंबर और 15 दिसंबर को देय"
+  },
+  "regions": ["CA"]
+}

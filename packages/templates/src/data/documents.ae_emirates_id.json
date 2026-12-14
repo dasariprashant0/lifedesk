@@ -1,0 +1,79 @@
+{
+  "id": "documents.ae_emirates_id",
+  "version": 1,
+  "pack": "documents",
+  "name": {
+    "en": "Emirates ID",
+    "hi": "Emirates ID पहचान पत्र"
+  },
+  "keywords": {
+    "en": ["Emirates ID", "ICP", "identity card", "ID card", "residency", "renewal"],
+    "hi": ["पहचान पत्र", "नवीनीकरण", "निवास"]
+  },
+  "fields": [
+    {
+      "key": "holder",
+      "type": "text",
+      "label": {
+        "en": "Whose ID",
+        "hi": "किसका पहचान पत्र"
+      },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Expires on",
+        "hi": "समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "number",
+      "type": "text",
+      "label": {
+        "en": "ID number",
+        "hi": "पहचान संख्या"
+      },
+      "role": "reference",
+      "placeholder": "784-1990-1234567-1"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -60
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Emirates ID · {holder}",
+    "hi": "Emirates ID · {holder}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Renew within 30 days of expiry to avoid late fines",
+    "hi": "{expiresOn:date} को समाप्त। देरी के जुर्माने से बचने के लिए समाप्ति के 30 दिनों के भीतर नवीनीकरण करें"
+  },
+  "regions": ["AE"]
+}

@@ -1,6 +1,6 @@
 {
   "id": "lent.money_borrowed",
-  "version": 1,
+  "version": 2,
   "pack": "lent",
   "name": { "en": "Money I borrowed", "hi": "मैंने उधार लिए पैसे" },
   "keywords": { "en": ["borrowed", "owe", "loan", "udhaar", "repay"], "hi": ["उधार", "क़र्ज़", "लौटाना"] },
@@ -26,8 +26,8 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "upiId", "type": "upi_id", "label": { "en": "Their UPI ID", "hi": "उनकी यूपीआई आईडी" } },
-    { "key": "note", "type": "multiline", "label": { "en": "Note", "hi": "नोट" } }
+    { "key": "upiId", "type": "upi_id", "label": { "en": "Their UPI ID", "hi": "उनका UPI पता" } },
+    { "key": "note", "type": "multiline", "label": { "en": "Note", "hi": "टिप्पणी" } }
   ],
   "schedule": { "kind": "once", "from": "dueOn" },
   "alerts": [

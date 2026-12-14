@@ -64,10 +64,46 @@ function recordBooked(db: Db, booked: AlarmRequest[], cancelled: AlarmRequest[],
   });
 }
 
-/** Cancels first, then books, so a request code freed by a cancel can be reused safely. */
+/**
+ * Android holds at most 500 alarms per app and throws past that. The planner books at most this many,
+ * soonest first, leaving room for nag repeats, snoozes and the test ring. Later ones are booked by the
+ * next run (app open or the twice-daily watchdog) as earlier ones fire.
+ */
+export const MAX_PLANNED_ALARMS = 400;
+/** How far ahead the planner looks for an item's next alert when none falls inside the window. */
+const FAR_DAYS = 3700;
+
+export class PlannerApplyError extends Error {
+  constructor(readonly failed: { key: string; error: unknown }[]) {
+    super(`${failed.length} alarm(s) could not be booked or cancelled: ${String(failed[0]?.error)}`);
+  }
+}
+
+/**
+ * Cancels first, then books, so a request code freed by a cancel can be reused safely. One refusal never
+ * stops the rest: every other alarm is still booked, and only what the OS accepted is recorded.
+ */
 async function apply(port: AlarmsPort, diff: AlarmDiff) {
-  for (const a of diff.cancel) await port.cancel(a.requestCode);
-  for (const a of diff.book) await port.book(a);
+  const failed: { key: string; error: unknown }[] = [];
+  const cancelled: AlarmRequest[] = [];
+  const booked: AlarmRequest[] = [];
+  for (const a of diff.cancel) {
+    try {
+      await port.cancel(a.requestCode);
+      cancelled.push(a);
+    } catch (error) {
+      failed.push({ key: a.key, error });
+    }
+  }
+  for (const a of diff.book) {
+    try {
+      await port.book(a);
+      booked.push(a);
+    } catch (error) {
+      failed.push({ key: a.key, error });
+    }
+  }
+  return { booked, cancelled, failed };
 }
 
 export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptions): Promise<AlarmDiff> {
@@ -79,27 +115,46 @@ export async function runPlanner(db: Db, port: AlarmsPort, options: PlannerOptio
   const answered = answeredOccurrences(db, liveIds);
   const byId = new Map(live.map((i) => [i.id, i]));
 
+  const open = (a: PlannedAlert) => !answered.has(`${a.itemId}:${a.occurrenceOn}`);
   const planned = live
-    .flatMap((item) =>
-      planAlerts(item, { now: options.now, windowDays: options.windowDays, defaultAt: options.defaultAt }),
-    )
-    .filter((a) => !answered.has(`${a.itemId}:${a.occurrenceOn}`));
+    .flatMap((item) => {
+      const near = planAlerts(item, {
+        now: options.now,
+        windowDays: options.windowDays,
+        defaultAt: options.defaultAt,
+      }).filter(open);
+      if (near.length > 0) return near;
+      // Nothing inside the window: book the item's next alert anyway, so a reminder months ahead is with
+      // Android from the day it is saved and never depends on the background watchdog running.
+      const next = planAlerts(item, {
+        now: options.now,
+        windowDays: FAR_DAYS,
+        defaultAt: options.defaultAt,
+      }).find(open);
+      return next ? [next] : [];
+    })
+    .sort((a, b) => (a.fireAt < b.fireAt ? -1 : a.fireAt > b.fireAt ? 1 : 0))
+    .slice(0, MAX_PLANNED_ALARMS);
   const booked = await port.list();
-  const requests = toRequests(planned, (a) => text(byId.get(a.itemId)!, a), booked);
+  const requests = toRequests(planned, (a) => text(byId.get(a.itemId)!, a), booked).map((r) => ({
+    ...r,
+    tz: byId.get(r.itemId)!.schedule.tz,
+  }));
   const diff = diffAlarms(requests, booked, liveIds);
   // A nag chain kept for a live item still stops once its occurrence is answered.
   const isAnswered = (a: AlarmRequest) => answered.has(`${a.itemId}:${parseAlertKey(a.key).occurrenceOn}`);
   diff.cancel.push(...diff.keep.filter(isAnswered));
   diff.keep = diff.keep.filter((a) => !isAnswered(a));
 
-  await apply(port, diff);
-  recordBooked(db, diff.book, diff.cancel, at, reason);
+  const applied = await apply(port, diff);
+  recordBooked(db, applied.booked, applied.cancelled, at, reason);
 
   // next_due_on is derived on each device, so it is written without an HLC bump or change log entry.
   for (const item of live) {
     const next = nextOpenOccurrence(item, instantToLocal(options.now, item.schedule.tz).date, answered);
     if (next !== item.nextDueOn) db.update(items).set({ nextDueOn: next }).where(eq(items.id, item.id)).run();
   }
+  if (applied.failed.length) throw new PlannerApplyError(applied.failed);
   return diff;
 }
 
@@ -169,6 +224,7 @@ export async function handleFired(
     title: words.title,
     body: words.body,
     itemId,
+    tz: item.schedule.tz,
   };
   await port.book(request);
   recordBooked(db, [request], [], at, 'planner');

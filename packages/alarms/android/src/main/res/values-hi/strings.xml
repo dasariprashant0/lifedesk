@@ -3,9 +3,30 @@
   <string name="munshi_channel_notify">रिमाइंडर</string>
   <string name="munshi_channel_nag">पूरा होने तक</string>
   <string name="munshi_channel_ring">अलार्म</string>
+  <string name="munshi_channel_ring_screen">अलार्म स्क्रीन</string>
   <string name="munshi_channel_system">ऐप की स्थिति</string>
   <string name="munshi_action_stop">बंद करें</string>
   <string name="munshi_action_done">हो गया</string>
-  <string name="munshi_action_snooze">10 मिनट बाद</string>
+  <string name="munshi_action_snooze">थोड़ी देर बाद</string>
+  <string name="munshi_snooze_10">10 मिनट</string>
+  <string name="munshi_action_snooze_10">10 मिनट बाद</string>
+  <string name="munshi_snooze_60">1 घंटा</string>
+  <string name="munshi_snooze_tomorrow">कल सुबह 9\u00A0बजे</string>
   <string name="munshi_private_title">रिमाइंडर</string>
+  <string name="munshi_ringing">बज रहा है</string>
+  <string name="munshi_app_name" translatable="false">Lifedesk</string>
+  <string name="munshi_widget_label">Lifedesk: आगे क्या है</string>
+  <string name="munshi_widget_heading">आगे क्या है</string>
+  <string name="munshi_widget_description">आपकी अगली तीन चीज़ें</string>
+  <string name="munshi_widget_empty">आगे कुछ नहीं</string>
+  <string name="munshi_widget_today">आज</string>
+  <string name="munshi_widget_tomorrow">कल</string>
+  <plurals name="munshi_widget_in_days">
+    <item quantity="one">%d दिन में</item>
+    <item quantity="other">%d दिन में</item>
+  </plurals>
+  <plurals name="munshi_widget_late">
+    <item quantity="one">%d दिन देर</item>
+    <item quantity="other">%d दिन देर</item>
+  </plurals>
 </resources>

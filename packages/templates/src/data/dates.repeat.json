@@ -1,11 +1,11 @@
 {
   "id": "dates.repeat",
-  "version": 1,
+  "version": 2,
   "pack": "dates",
-  "name": { "en": "Repeating reminder", "hi": "बार-बार का रिमाइंडर" },
+  "name": { "en": "Repeating reminder", "hi": "बार-बार का स्मरण" },
   "keywords": {
     "en": ["every", "weekly", "repeat", "routine", "water plants", "remind"],
-    "hi": ["हर", "हफ़्ते", "बार-बार"]
+    "hi": ["हर", "हफ़्ते", "बार-बार", "स्मरण"]
   },
   "fields": [
     {
@@ -28,46 +28,20 @@
       "label": { "en": "How often", "hi": "कितनी बार" },
       "required": true,
       "options": [
-        {
-          "value": "FREQ=DAILY",
-          "label": { "en": "Every day", "hi": "रोज़" }
-        },
-        {
-          "value": "FREQ=DAILY;INTERVAL=2",
-          "label": { "en": "Every 2 days", "hi": "हर 2 दिन" }
-        },
-        {
-          "value": "FREQ=WEEKLY",
-          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
-        },
-        {
-          "value": "FREQ=WEEKLY;INTERVAL=2",
-          "label": { "en": "Every 2 weeks", "hi": "हर 2 हफ़्ते" }
-        },
-        {
-          "value": "FREQ=MONTHLY",
-          "label": { "en": "Every month", "hi": "हर महीने" }
-        },
+        { "value": "FREQ=DAILY", "label": { "en": "Every day", "hi": "रोज़" } },
+        { "value": "FREQ=DAILY;INTERVAL=2", "label": { "en": "Every 2 days", "hi": "हर 2 दिन" } },
+        { "value": "FREQ=WEEKLY", "label": { "en": "Every week", "hi": "हर हफ़्ते" } },
+        { "value": "FREQ=WEEKLY;INTERVAL=2", "label": { "en": "Every 2 weeks", "hi": "हर 2 हफ़्ते" } },
+        { "value": "FREQ=MONTHLY", "label": { "en": "Every month", "hi": "हर महीने" } },
         {
           "value": "FREQ=MONTHLY;BYMONTHDAY=-1",
           "label": { "en": "Last day of every month", "hi": "हर महीने का आख़िरी दिन" }
         },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=YEARLY",
-          "label": { "en": "Every year", "hi": "हर साल" }
-        }
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=YEARLY", "label": { "en": "Every year", "hi": "हर साल" } }
       ]
     },
-    {
-      "key": "at",
-      "type": "time",
-      "label": { "en": "Time", "hi": "समय" },
-      "required": true
-    }
+    { "key": "at", "type": "time", "label": { "en": "Time", "hi": "समय" }, "required": true }
   ],
   "schedule": {
     "kind": "repeat",
@@ -76,12 +50,7 @@
     "startFrom": "startOn",
     "atFrom": "at"
   },
-  "alerts": [
-    {
-      "offset": {},
-      "level": "notify"
-    }
-  ],
+  "alerts": [{ "offset": {}, "level": "notify" }],
   "money": null,
   "action": "done",
   "title": { "en": "{what}", "hi": "{what}" },

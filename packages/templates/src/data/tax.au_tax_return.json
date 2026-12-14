@@ -1,0 +1,69 @@
+{
+  "id": "tax.au_tax_return",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Tax return (ATO)",
+    "hi": "आयकर विवरणी (ATO)"
+  },
+  "keywords": {
+    "en": ["ato", "tax return", "mytax", "mygov", "lodge", "lodgement", "eofy"],
+    "hi": ["आयकर", "विवरणी", "कर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Tax return · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "31 October if you lodge it yourself; later if you are on a registered tax agent's books before then",
+    "hi": "ख़ुद भरें तो 31 अक्टूबर; उससे पहले किसी पंजीकृत कर एजेंट के पास नाम दर्ज हो तो बाद की तारीख़"
+  },
+  "regions": ["AU"]
+}

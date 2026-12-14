@@ -8,10 +8,13 @@ import { Alert, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { isAppLockOn, setAppLock } from '@/components/AppLock';
+import { useDb } from '@/db';
+import { useItems } from '@/db/hooks';
+import { lastBackupAt } from '@/services/backup';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { applyAppearance, setCurrency } from '@/lib/format';
+import { applyAppearance, date, setCurrency } from '@/lib/format';
 import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
@@ -20,6 +23,12 @@ export default function YouScreen() {
   const theme = useTheme();
   const { db, settings, refresh } = useSettings();
   const health = useAlarmHealth();
+  // Settings that only matter once something uses them: lent money for the payment name, home help for leaves.
+  const items = useItems();
+  const lastBackup = lastBackupAt(useDb());
+  const live = items.filter((i) => !i.deletedAt);
+  const lends = settings.currency === 'INR' || live.some((i) => i.moneyDirection === 'receive');
+  const hasHelp = live.some((i) => i.schedule.kind === 'daily_service');
   const [lockOn, setLockOn] = useState(() => isAppLockOn(db));
   const changeLock = async (on: boolean) => {
     if (await setAppLock(db, on, t('lock.prompt'))) setLockOn(on);
@@ -97,7 +106,8 @@ export default function YouScreen() {
 
       <Row
         title={t('backup.title')}
-        meta={t('backup.linkHelp')}
+        meta={lastBackup ? t('backup.last', { date: date(lastBackup.slice(0, 10)) }) : t('backup.never')}
+        metaColor={lastBackup ? 'muted' : 'danger'}
         trailing="›"
         onPress={() => router.push('/backup')}
       />
@@ -126,66 +136,70 @@ export default function YouScreen() {
         onChange={(v) => void changeLock(v === 'on')}
       />
 
-      <View style={{ gap: theme.values.s3 }}>
-        <Text variant="label" accessibilityRole="header">
-          {t('payments.title')}
-        </Text>
-        <Field
-          label={t('payments.name')}
-          placeholder={t('payments.namePlaceholder')}
-          value={name}
-          onChangeText={setName}
-          onBlur={saveName}
-          onSubmitEditing={saveName}
-          autoCapitalize="words"
-          returnKeyType="done"
-        />
-        {settings.currency === 'INR' ? (
-          <Field
-            label={t('payments.upiId')}
-            placeholder="name@okaxis"
-            value={upiId}
-            onChangeText={setUpiId}
-            onBlur={saveUpi}
-            onSubmitEditing={saveUpi}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="email-address"
-            returnKeyType="done"
-            hint={t('payments.upiHelp')}
-            error={upiError}
-          />
-        ) : null}
-      </View>
-
-      <View style={{ gap: theme.values.s3 }}>
-        <Text variant="label" accessibilityRole="header">
-          {t('homeHelp.title')}
-        </Text>
-        <Text>{t('homeHelp.paidLeaves')}</Text>
-        <View style={[styles.stepper, { gap: theme.values.s3 }]}>
-          <Button
-            variant="line"
-            label="−"
-            accessibilityLabel={t('homeHelp.less')}
-            disabled={settings.paidLeaves <= 0}
-            onPress={() => changeLeaves(-1)}
-          />
-          <Text variant="body" style={styles.count} accessibilityLiveRegion="polite">
-            {settings.paidLeaves}
+      {lends ? (
+        <View style={{ gap: theme.values.s3 }}>
+          <Text variant="label" accessibilityRole="header">
+            {t('payments.title')}
           </Text>
-          <Button
-            variant="line"
-            label="+"
-            accessibilityLabel={t('homeHelp.more')}
-            disabled={settings.paidLeaves >= 10}
-            onPress={() => changeLeaves(1)}
+          <Field
+            label={t('payments.name')}
+            placeholder={t('payments.namePlaceholder')}
+            value={name}
+            onChangeText={setName}
+            onBlur={saveName}
+            onSubmitEditing={saveName}
+            autoCapitalize="words"
+            returnKeyType="done"
           />
+          {settings.currency === 'INR' ? (
+            <Field
+              label={t('payments.upiId')}
+              placeholder="name@okaxis"
+              value={upiId}
+              onChangeText={setUpiId}
+              onBlur={saveUpi}
+              onSubmitEditing={saveUpi}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+              returnKeyType="done"
+              hint={t('payments.upiHelp')}
+              error={upiError}
+            />
+          ) : null}
         </View>
-        <Text variant="small" color="muted">
-          {t('homeHelp.paidLeavesHelp')}
-        </Text>
-      </View>
+      ) : null}
+
+      {hasHelp ? (
+        <View style={{ gap: theme.values.s3 }}>
+          <Text variant="label" accessibilityRole="header">
+            {t('homeHelp.title')}
+          </Text>
+          <Text>{t('homeHelp.paidLeaves')}</Text>
+          <View style={[styles.stepper, { gap: theme.values.s3 }]}>
+            <Button
+              variant="line"
+              label="−"
+              accessibilityLabel={t('homeHelp.less')}
+              disabled={settings.paidLeaves <= 0}
+              onPress={() => changeLeaves(-1)}
+            />
+            <Text variant="body" style={styles.count} accessibilityLiveRegion="polite">
+              {settings.paidLeaves}
+            </Text>
+            <Button
+              variant="line"
+              label="+"
+              accessibilityLabel={t('homeHelp.more')}
+              disabled={settings.paidLeaves >= 10}
+              onPress={() => changeLeaves(1)}
+            />
+          </View>
+          <Text variant="small" color="muted">
+            {t('homeHelp.paidLeavesHelp')}
+          </Text>
+        </View>
+      ) : null}
 
       <View style={{ gap: theme.values.s2 }}>
         <Text variant="label" accessibilityRole="header">

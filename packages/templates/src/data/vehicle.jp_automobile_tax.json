@@ -1,0 +1,82 @@
+{
+  "id": "vehicle.jp_automobile_tax",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Automobile tax (jidōsha-zei)",
+    "hi": "गाड़ी कर (jidōsha-zei)"
+  },
+  "keywords": {
+    "en": ["jidosha zei", "jidōsha-zei", "自動車税", "種別割", "軽自動車税", "car tax", "automobile tax"],
+    "hi": ["गाड़ी", "कर", "वार्षिक"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "Automobile tax · {vehicle}",
+    "hi": "गाड़ी कर · {vehicle}"
+  },
+  "summary": {
+    "en": "Charged to the owner on 1 April; the prefecture sets a due date in May (end of May in Tokyo). Kei cars pay a municipal tax with its own date",
+    "hi": "1 अप्रैल को जो मालिक हो उस पर लगता है; प्रान्त मई में आख़िरी तारीख़ तय करता है (टोक्यो में मई का अंत)। kei गाड़ियों पर नगरपालिका का अलग कर और अलग तारीख़"
+  },
+  "regions": ["JP"]
+}

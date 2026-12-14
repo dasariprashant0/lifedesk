@@ -1,0 +1,78 @@
+{
+  "id": "vehicle.se_besiktning",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle inspection (besiktning)",
+    "hi": "गाड़ी की जाँच (besiktning)"
+  },
+  "keywords": {
+    "en": [
+      "besiktning",
+      "kontrollbesiktning",
+      "bilbesiktning",
+      "Transportstyrelsen",
+      "vehicle inspection",
+      "car"
+    ],
+    "hi": ["गाड़ी", "जाँच", "कार"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "ABC 123"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 14
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Besiktning · {vehicle}",
+    "hi": "Besiktning · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Cars: first within 36 months, second within 24 months, then within 14 months of the previous inspection",
+    "hi": "{dueOn:date} तक। कार: पहली जाँच 36 महीनों में, दूसरी 24 महीनों में, फिर पिछली जाँच के 14 महीनों के भीतर"
+  },
+  "regions": ["SE"]
+}

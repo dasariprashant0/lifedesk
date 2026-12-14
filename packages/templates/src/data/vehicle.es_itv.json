@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.es_itv",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "ITV (vehicle inspection)",
+    "hi": "ITV (गाड़ी की जाँच)"
+  },
+  "keywords": {
+    "en": ["itv", "inspección técnica de vehículos", "inspeccion tecnica", "car inspection", "pegatina itv"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "1234 ABC"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "ITV · {vehicle}",
+    "hi": "ITV · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. First ITV 4 years after registration, every 2 years until the car is 10, then every year.",
+    "hi": "{dueOn:date} तक। पहली ITV पंजीकरण के 4 साल बाद, गाड़ी 10 साल की होने तक हर 2 साल, फिर हर साल।"
+  },
+  "regions": ["ES"]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "vehicle.ch_mfk",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle inspection (MFK)",
+    "hi": "गाड़ी की जाँच (MFK)"
+  },
+  "keywords": {
+    "en": [
+      "MFK",
+      "Motorfahrzeugkontrolle",
+      "Fahrzeugprüfung",
+      "expertise",
+      "contrôle technique",
+      "collaudo",
+      "vehicle inspection",
+      "car"
+    ],
+    "hi": ["गाड़ी", "जाँच", "कार"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle (plate number)",
+        "hi": "गाड़ी (नंबर प्लेट)"
+      },
+      "required": true,
+      "placeholder": "ZH 123456"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "MFK · {vehicle}",
+    "hi": "MFK · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. New vehicles: first after 5 years, then 3 years later, then every 2 years. Your canton sends the notice",
+    "hi": "{dueOn:date} तक। नई गाड़ी: पहली जाँच 5 साल बाद, फिर 3 साल बाद, उसके बाद हर 2 साल। सूचना आपका कैंटन भेजता है"
+  },
+  "regions": ["CH"]
+}

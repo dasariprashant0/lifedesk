@@ -1,0 +1,76 @@
+{
+  "id": "tax.es_renta",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (Renta / IRPF)",
+    "hi": "आयकर विवरणी (Renta / IRPF)"
+  },
+  "keywords": {
+    "en": [
+      "renta",
+      "declaración de la renta",
+      "declaracion de la renta",
+      "irpf",
+      "agencia tributaria",
+      "renta web"
+    ],
+    "hi": ["आयकर विवरणी", "कर विवरणी", "आख़िरी तारीख़"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "This year's deadline",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Renta · {name}",
+    "hi": "आयकर विवरणी (Renta) · {name}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. The campaign usually runs from early April to 30 June; dates are set each year.",
+    "hi": "{dueOn:date} तक। अभियान आम तौर पर अप्रैल की शुरुआत से 30 जून तक चलता है; तारीख़ें हर साल तय होती हैं।"
+  },
+  "regions": ["ES"]
+}

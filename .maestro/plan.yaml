@@ -1,0 +1,24 @@
+appId: com.prashantdasari.munshi
+---
+- launchApp
+- runFlow: common/dismiss.yaml
+- tapOn:
+    id: 'tab-money'
+- tapOn:
+    text: 'Plan my salary|Edit plan'
+- waitForAnimationToEnd
+- takeScreenshot: 30-plan
+- scroll
+- takeScreenshot: 31-plan-scrolled
+- back
+- tapOn:
+    id: 'tab-you'
+- tapOn: 'Backup and restore'
+- waitForAnimationToEnd
+- takeScreenshot: 32-backup
+- back
+- tapOn: 'Reminder health'
+- waitForAnimationToEnd
+- takeScreenshot: 33-reminder-health
+- scroll
+- takeScreenshot: 34-reminder-health-scrolled

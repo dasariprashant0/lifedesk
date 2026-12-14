@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addLogEntry, updateItem } from './items';
+import { addLogEntry, lastAmount, undoLogEntry, updateItem } from './items';
 import { monthBounds, moneyMonth, shiftMonth } from './money';
 import { addFromTemplate, setup, TZ } from './test/fixtures';
 import { insertRow } from './write';
@@ -186,3 +186,23 @@ describe('deliveries', () => {
 function rentValues() {
   return { landlord: '0193a1b2-0000-7000-8000-000000000002', firstDue: '2026-11-05', amount: 2500000 };
 }
+
+describe('lastAmount', () => {
+  it('returns the latest logged payment with an amount, skipping undone and blank ones', () => {
+    const { db, ctx } = setup();
+    const bill = addFromTemplate(db, ctx, 'bills.electricity', {
+      board: 'City Power',
+      firstDue: '2026-10-05',
+    });
+    expect(lastAmount(db, bill.id, 'paid')).toBeNull();
+    log(db, ctx, bill.id, 'paid', '2026-10-05', 210000);
+    log(db, ctx, bill.id, 'paid', '2026-11-05', 245000);
+    const wrong = log(db, ctx, bill.id, 'paid', '2026-12-05', 999900);
+    log(db, ctx, bill.id, 'paid', '2026-12-06', null);
+    undoLogEntry(db, ctx, wrong.id);
+    expect(lastAmount(db, bill.id, 'paid')).toEqual({
+      amountPaise: 245000,
+      occurredAt: '2026-11-05T06:00:00.000Z',
+    });
+  });
+});

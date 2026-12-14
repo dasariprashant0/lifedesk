@@ -28,5 +28,5 @@
   "checkin": { "options": ["delivered", "skipped"] },
   "title": { "en": "Milk", "hi": "दूध" },
   "summary": { "en": "{rate:money} a packet", "hi": "{rate:money} प्रति पैकेट" },
-  "onboarding": { "chip": true, "order": 65 }
+  "onboarding": { "chip": true, "order": 65, "regions": ["IN"] }
 }

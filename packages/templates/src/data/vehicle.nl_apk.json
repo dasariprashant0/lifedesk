@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.nl_apk",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "APK (car inspection)",
+    "hi": "APK (गाड़ी की जाँच)"
+  },
+  "keywords": {
+    "en": ["apk", "apk keuring", "apk-keuring", "algemene periodieke keuring", "rdw", "car inspection"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB-123-C"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "APK expires on",
+        "hi": "APK की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "APK · {vehicle}",
+    "hi": "APK · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Petrol and electric cars: first at 4 years, then every 2 years twice, then yearly from 8 years. Diesel and LPG: first at 3 years, then yearly. You can test up to 2 months early.",
+    "hi": "{dueOn:date} तक। पेट्रोल और बिजली वाली कारें: पहली जाँच 4 साल पर, फिर दो बार हर 2 साल, 8 साल से हर साल। डीज़ल और गैस वाली: पहली 3 साल पर, फिर हर साल। 2 महीने पहले तक जाँच करा सकते हैं।"
+  },
+  "regions": ["NL"]
+}

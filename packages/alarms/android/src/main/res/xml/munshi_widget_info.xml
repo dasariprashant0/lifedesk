@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Updated by the app whenever Today changes; the 3-hour period only refreshes "Today / In 3 days". -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/munshi_widget_description"
+  android:initialLayout="@layout/munshi_widget"
+  android:minWidth="250dp"
+  android:minHeight="110dp"
+  android:previewLayout="@layout/munshi_widget"
+  android:resizeMode="horizontal|vertical"
+  android:targetCellWidth="4"
+  android:targetCellHeight="2"
+  android:updatePeriodMillis="10800000"
+  android:widgetCategory="home_screen" />

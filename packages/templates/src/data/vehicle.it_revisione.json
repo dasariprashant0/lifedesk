@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.it_revisione",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Car inspection (revisione)",
+    "hi": "गाड़ी की जाँच (revisione)"
+  },
+  "keywords": {
+    "en": ["revisione", "revisione auto", "motorizzazione", "car inspection", "mot"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB 123 CD"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Revisione · {vehicle}",
+    "hi": "Revisione · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. First revisione 4 years after first registration (by the month on the registration document), then every 2 years in the same month.",
+    "hi": "{dueOn:date} तक। पहली revisione पहले पंजीकरण के 4 साल बाद (पंजीकरण पत्र में लिखे महीने तक), फिर हर 2 साल उसी महीने में।"
+  },
+  "regions": ["IT"]
+}

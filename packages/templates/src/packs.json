@@ -75,7 +75,7 @@
     "id": "tax",
     "name": {
       "en": "Tax and money calendar",
-      "hi": "टैक्स और पैसों का कैलेंडर"
+      "hi": "कर और पैसों की तारीख़ें"
     },
     "order": 80,
     "ships": "1.0"

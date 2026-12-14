@@ -1,11 +1,11 @@
 {
   "id": "home_help.maid",
-  "version": 1,
+  "version": 2,
   "pack": "home_help",
-  "name": { "en": "Maid", "hi": "कामवाली" },
+  "name": { "en": "Maid", "hi": "घरेलू कर्मचारी" },
   "keywords": {
     "en": ["maid", "bai", "house help", "attendance", "salary"],
-    "hi": ["बाई", "कामवाली", "हाज़िरी", "तनख़्वाह"]
+    "hi": ["बाई", "कामवाली", "हाज़िरी", "तनख़्वाह", "वेतन", "घरेलू कर्मचारी"]
   },
   "fields": [
     {
@@ -18,7 +18,7 @@
     {
       "key": "salary",
       "type": "money",
-      "label": { "en": "Monthly salary", "hi": "महीने की तनख़्वाह" },
+      "label": { "en": "Monthly salary", "hi": "महीने का वेतन" },
       "required": true,
       "role": "amount"
     },
@@ -29,7 +29,7 @@
   "money": { "direction": "pay", "from": "salary" },
   "action": "checkin",
   "checkin": { "options": ["came", "half_day", "leave", "holiday"] },
-  "title": { "en": "Maid", "hi": "कामवाली" },
+  "title": { "en": "Maid", "hi": "घरेलू कर्मचारी" },
   "summary": { "en": "{salary:money} a month", "hi": "{salary:money} महीना" },
   "onboarding": { "chip": true, "order": 60 }
 }

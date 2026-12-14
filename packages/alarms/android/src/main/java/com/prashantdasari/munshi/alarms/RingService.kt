@@ -5,7 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
+import android.media.Ringtone
+import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -22,6 +26,9 @@ import androidx.core.app.ServiceCompat
  */
 class RingService : Service() {
   private var player: MediaPlayer? = null
+  private var ringtone: Ringtone? = null
+  /** The alarm volume to put back after ringing, when the ring had to raise it from zero. */
+  private var restoreVolume: Int? = null
   private var vibrator: Vibrator? = null
   private var wakeLock: PowerManager.WakeLock? = null
   private var current: Alarm? = null
@@ -69,23 +76,62 @@ class RingService : Service() {
     return START_NOT_STICKY
   }
 
-  private fun startSound() {
-    try {
-      player = MediaPlayer().apply {
-        setAudioAttributes(
-          AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ALARM)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build(),
-        )
-        setDataSource(this@RingService, Notifications.alarmSoundUri(this@RingService))
-        isLooping = true
-        prepare()
-        start()
-      }
+  private val alarmAttributes: AudioAttributes = AudioAttributes.Builder()
+    .setUsage(AudioAttributes.USAGE_ALARM)
+    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+    .build()
+
+  /**
+   * The phone's alarm tone first. Some skins (HyperOS, OriginOS) hand back a tone this app can't open,
+   * which used to leave only vibration, so it falls through to the system default, the tone bundled with
+   * the app, and finally the Ringtone API. A ring is never silent because one source failed.
+   */
+  private fun soundSources(): List<Uri> = listOfNotNull(
+    RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM),
+    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+    Uri.parse("android.resource://$packageName/${R.raw.munshi_alarm}"),
+    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE),
+  ).distinct()
+
+  private fun play(uri: Uri): MediaPlayer? {
+    val p = MediaPlayer()
+    return try {
+      p.setAudioAttributes(alarmAttributes)
+      p.setDataSource(this, uri)
+      p.isLooping = true
+      p.prepare()
+      p.start()
+      p
     } catch (_: Exception) {
-      player?.release()
-      player = null
+      p.release()
+      null
+    }
+  }
+
+  /** An alarm stream turned all the way down would make the ring silent; like a clock app, ring anyway. */
+  private fun raiseMutedAlarmVolume() {
+    val am = getSystemService(AudioManager::class.java)
+    if (am.getStreamVolume(AudioManager.STREAM_ALARM) > 0) return
+    try {
+      val max = am.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+      am.setStreamVolume(AudioManager.STREAM_ALARM, maxOf(1, max * 2 / 3), 0)
+      restoreVolume = 0
+    } catch (_: SecurityException) {
+      // Do Not Disturb without policy access refuses volume changes; the ring tries anyway.
+    }
+  }
+
+  private fun startSound() {
+    raiseMutedAlarmVolume()
+    player = soundSources().firstNotNullOfOrNull(::play)
+    if (player == null) {
+      ringtone = soundSources().firstNotNullOfOrNull { uri ->
+        RingtoneManager.getRingtone(this, uri)?.apply {
+          audioAttributes = alarmAttributes
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isLooping = true
+          play()
+        }
+      }
     }
     vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       getSystemService(VibratorManager::class.java).defaultVibrator
@@ -111,7 +157,16 @@ class RingService : Service() {
       release()
     }
     player = null
+    ringtone?.stop()
+    ringtone = null
     vibrator?.cancel()
+    restoreVolume?.let { volume ->
+      try {
+        getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_ALARM, volume, 0)
+      } catch (_: SecurityException) {
+      }
+    }
+    restoreVolume = null
   }
 
   private fun onTimeout() {

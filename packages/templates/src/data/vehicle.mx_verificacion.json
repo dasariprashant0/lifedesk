@@ -1,0 +1,78 @@
+{
+  "id": "vehicle.mx_verificacion",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle emissions check (verificación)",
+    "hi": "गाड़ी के धुएँ की जाँच (verificación)"
+  },
+  "keywords": {
+    "en": [
+      "verificación",
+      "verificacion",
+      "verificación vehicular",
+      "holograma",
+      "engomado",
+      "emissions",
+      "smog check"
+    ],
+    "hi": ["जाँच", "प्रदूषण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next check due by",
+        "hi": "अगली जाँच की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 6
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Verificación · {vehicle}",
+    "hi": "Verificación · {vehicle}"
+  },
+  "summary": {
+    "en": "Every six months in Mexico City; the two-month window depends on your sticker colour and last plate digit. Other states have their own rules",
+    "hi": "मेक्सिको सिटी में हर छह महीने; दो महीने की अवधि स्टिकर के रंग और नंबर प्लेट के आख़िरी अंक से तय होती है। दूसरे राज्यों के नियम अलग हैं"
+  },
+  "regions": ["MX"]
+}

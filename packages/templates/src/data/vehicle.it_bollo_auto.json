@@ -1,0 +1,83 @@
+{
+  "id": "vehicle.it_bollo_auto",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Car tax (bollo auto)",
+    "hi": "गाड़ी कर (bollo auto)"
+  },
+  "keywords": {
+    "en": ["bollo", "bollo auto", "tassa automobilistica", "car tax", "road tax"],
+    "hi": ["गाड़ी कर", "सड़क कर", "सालाना कर"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB 123 CD"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Pay by",
+        "hi": "कब तक भरना है"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "Bollo auto · {vehicle}",
+    "hi": "गाड़ी कर (bollo) · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date} every year. Covers 12 months; usually paid by the end of the month the car was registered in. Check your region's rules.",
+    "hi": "हर साल {dueOn:date} तक। 12 महीने के लिए होता है; आम तौर पर उस महीने के अंत तक भरा जाता है जिसमें गाड़ी का पंजीकरण हुआ था। अपने क्षेत्र (regione) के नियम जाँच लें।"
+  },
+  "regions": ["IT"]
+}

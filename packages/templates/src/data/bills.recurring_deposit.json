@@ -22,17 +22,8 @@
       "required": true,
       "role": "primaryDate"
     },
-    {
-      "key": "amount",
-      "type": "money",
-      "label": { "en": "Instalment", "hi": "किस्त" },
-      "role": "amount"
-    },
-    {
-      "key": "maturesOn",
-      "type": "date",
-      "label": { "en": "Last instalment", "hi": "आख़िरी किस्त" }
-    }
+    { "key": "amount", "type": "money", "label": { "en": "Instalment", "hi": "किस्त" }, "role": "amount" },
+    { "key": "maturesOn", "type": "date", "label": { "en": "Last instalment", "hi": "आख़िरी किस्त" } }
   ],
   "schedule": {
     "kind": "repeat",
@@ -41,14 +32,8 @@
     "untilFrom": "maturesOn"
   },
   "alerts": [
-    {
-      "offset": { "days": -2 },
-      "level": "notify"
-    },
-    {
-      "offset": {},
-      "level": "nag"
-    }
+    { "offset": { "days": -2 }, "level": "notify" },
+    { "offset": {}, "level": "nag" }
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",

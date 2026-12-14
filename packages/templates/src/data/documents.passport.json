@@ -27,22 +27,10 @@
   ],
   "schedule": { "kind": "expiry", "from": "expiresOn" },
   "alerts": [
-    {
-      "offset": { "days": -270 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -180 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -30 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -7 },
-      "level": "nag"
-    }
+    { "offset": { "days": -270 }, "level": "notify" },
+    { "offset": { "days": -180 }, "level": "notify" },
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "nag" }
   ],
   "money": null,
   "action": "renew",

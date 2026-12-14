@@ -1,0 +1,82 @@
+{
+  "id": "vehicle.ie_motor_tax",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Motor tax",
+    "hi": "मोटर कर"
+  },
+  "keywords": {
+    "en": ["motor tax", "road tax", "car tax", "tax disc", "motortax.ie"],
+    "hi": ["मोटर कर", "सड़क कर", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "251-D-12345"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Tax disc expires on",
+        "hi": "टैक्स डिस्क की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Motor tax · {vehicle}",
+    "hi": "मोटर कर · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Tax is paid for 3, 6 or 12 months; a reminder usually comes about a month before.",
+    "hi": "{expiresOn:date} को समाप्त। कर 3, 6 या 12 महीने के लिए भरा जाता है; स्मरण-पत्र आम तौर पर लगभग एक महीने पहले आता है।"
+  },
+  "regions": ["IE"]
+}

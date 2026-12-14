@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.gb_mot",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "MOT test",
+    "hi": "MOT जाँच"
+  },
+  "keywords": {
+    "en": ["mot", "mot test", "roadworthiness", "dvsa", "car test"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AB12 CDE"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "MOT expires on",
+        "hi": "MOT की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "MOT · {vehicle}",
+    "hi": "MOT · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. First MOT by the 3rd anniversary of registration, then every year. Test up to a month (minus a day) early and keep the same date.",
+    "hi": "{expiresOn:date} को समाप्त। पहली MOT पंजीकरण की तीसरी वर्षगाँठ तक, फिर हर साल। एक महीने (एक दिन कम) पहले तक जाँच कराने पर भी तारीख़ वही रहती है।"
+  },
+  "regions": ["GB"]
+}

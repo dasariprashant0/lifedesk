@@ -1,0 +1,69 @@
+{
+  "id": "tax.us_federal_return",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Federal tax return (IRS)",
+    "hi": "संघीय आयकर विवरणी (IRS)"
+  },
+  "keywords": {
+    "en": ["irs", "form 1040", "1040", "tax return", "tax day", "federal income tax", "filing"],
+    "hi": ["आयकर", "विवरणी", "कर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Federal tax return · {name}",
+    "hi": "संघीय आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Usually 15 April; moves to the next business day if that is a weekend or holiday. State returns have their own dates",
+    "hi": "आम तौर पर 15 अप्रैल; उस दिन छुट्टी या सप्ताहांत हो तो अगले कामकाजी दिन। राज्य की विवरणी की तारीख़ें अलग होती हैं"
+  },
+  "regions": ["US"]
+}

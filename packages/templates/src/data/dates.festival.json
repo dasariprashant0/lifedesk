@@ -25,18 +25,9 @@
   ],
   "schedule": { "kind": "once", "from": "on" },
   "alerts": [
-    {
-      "offset": { "days": -14 },
-      "level": "notify"
-    },
-    {
-      "offset": { "days": -3 },
-      "level": "notify"
-    },
-    {
-      "offset": {},
-      "level": "notify"
-    }
+    { "offset": { "days": -14 }, "level": "notify" },
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": {}, "level": "notify" }
   ],
   "money": null,
   "action": "none",

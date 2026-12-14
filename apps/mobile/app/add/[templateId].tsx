@@ -220,7 +220,10 @@ export default function ItemForm() {
       const item = await saveItem(db, ctx, template, draft, existing, ownNote ? undefined : notes);
       setLeaving(() => () => (back ? router.back() : router.dismissTo(`/item/${item.id}`)));
     } catch (e) {
-      Alert.alert(t('form.saveFailed'), String(e));
+      Alert.alert(
+        t('form.saveFailed'),
+        t('form.saveFailedBody', { detail: e instanceof Error ? e.message : String(e) }),
+      );
     } finally {
       inFlight.current = false;
       setSaving(false);

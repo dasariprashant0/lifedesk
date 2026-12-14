@@ -1,0 +1,69 @@
+{
+  "id": "tax.br_irpf",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Income tax return (IRPF)",
+    "hi": "आयकर विवरणी (IRPF)"
+  },
+  "keywords": {
+    "en": ["irpf", "imposto de renda", "declaração", "receita federal", "tax return", "leão"],
+    "hi": ["आयकर", "विवरणी", "कर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Due date this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "IRPF · {name}",
+    "hi": "IRPF · {name}"
+  },
+  "summary": {
+    "en": "Deadline is set each year by the Receita Federal, usually at the end of May",
+    "hi": "आख़िरी तारीख़ हर साल Receita Federal तय करता है, आम तौर पर मई के अंत में"
+  },
+  "regions": ["BR"]
+}

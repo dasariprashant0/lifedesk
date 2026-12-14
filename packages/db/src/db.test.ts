@@ -3,7 +3,7 @@ import { asc, eq, sql } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 
 import { migrate } from './client';
-import { answeredOccurrences, deleteItem, getItem, liveItems, updateItem } from './items';
+import { answeredOccurrences, deleteItem, getItem, liveItems, restoreItem, updateItem } from './items';
 import { journal, migrations } from './migrations.generated';
 import { changeLog, items, people } from './schema';
 import { addFromTemplate, setup } from './test/fixtures';
@@ -136,6 +136,9 @@ describe('items', () => {
     expect(liveItems(db)).toEqual([]);
     expect(getItem(db, item.id)?.deletedAt).toBe('2026-12-02T04:30:01.000Z');
     expect(db.select().from(items).all()).toHaveLength(1); // never hard-deleted
+
+    restoreItem(db, ctx, item.id);
+    expect(liveItems(db).map((i) => i.id)).toEqual([item.id]);
   });
 
   it('lists live items soonest first, by space', () => {

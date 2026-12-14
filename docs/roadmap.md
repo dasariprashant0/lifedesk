@@ -66,7 +66,7 @@ Exit: ≥ 85% of corpus phrases parse to the right template and date with no edi
 - [ ] Hindi copy written and reviewed by a native speaker.
 - [x] Salary plan: income, payday, parts by amount or percent, starter splits, quick expense per part, savings goals with a monthly amount (ADR 0018).
 - [x] Beyond India (ADR 0017), first part: currency setting (INR, USD, EUR, GBP, AED, SGD, CAD, AUD), UPI pay links only for INR.
-- [ ] Beyond India, rest: currency stored per space (now a device setting), region tags on template packs, money in template summaries.
+- [ ] Beyond India, rest: currency stored per space (now a device setting), money in template summaries. Region templates by phone country done (ADR 0020).
 
 Exit: everything in [spec v1 scope](product/spec.md#v1-scope-public-android-launch) works offline on both test phones.
 

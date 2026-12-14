@@ -1,0 +1,43 @@
+{
+  "id": "tax.za_income_tax_return",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "SARS income tax return (ITR12)", "hi": "SARS आयकर विवरणी (ITR12)" },
+  "keywords": {
+    "en": [
+      "ITR12",
+      "SARS",
+      "eFiling",
+      "filing season",
+      "tax season",
+      "auto-assessment",
+      "tax return",
+      "South Africa"
+    ],
+    "hi": ["कर", "विवरणी", "आयकर"]
+  },
+  "fields": [
+    { "key": "name", "type": "text", "label": { "en": "Whose return", "hi": "किसकी विवरणी" } },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Deadline this year", "hi": "इस साल की आख़िरी तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "dueOn" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "ITR12 · {name}", "hi": "ITR12 · {name}" },
+  "summary": {
+    "en": "Due {dueOn:date}. SARS sets the dates each year: usually October, or January for provisional taxpayers",
+    "hi": "{dueOn:date} तक। SARS हर साल तारीख़ें तय करता है: आम तौर पर अक्टूबर, अनंतिम करदाताओं के लिए जनवरी"
+  },
+  "regions": ["ZA"]
+}

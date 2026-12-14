@@ -1,0 +1,99 @@
+{
+  "id": "vehicle.au_rego",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Car registration (rego)",
+    "hi": "गाड़ी पंजीकरण (rego)"
+  },
+  "keywords": {
+    "en": [
+      "rego",
+      "registration",
+      "car registration",
+      "renewal",
+      "ctp",
+      "green slip",
+      "vicroads",
+      "service nsw"
+    ],
+    "hi": ["पंजीकरण", "नवीनीकरण", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "state",
+      "type": "text",
+      "label": {
+        "en": "State or territory",
+        "hi": "राज्य या क्षेत्र"
+      },
+      "placeholder": "NSW"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Expires on",
+        "hi": "समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "Rego · {vehicle}",
+    "hi": "Rego · {vehicle}"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Terms and rules vary by state or territory",
+    "hi": "{expiresOn:date} को समाप्त। अवधि और नियम हर राज्य या क्षेत्र में अलग हैं"
+  },
+  "regions": ["AU"]
+}

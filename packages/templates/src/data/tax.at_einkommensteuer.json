@@ -1,0 +1,76 @@
+{
+  "id": "tax.at_einkommensteuer",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Austrian income tax return (Einkommensteuererklärung)",
+    "hi": "ऑस्ट्रियाई आयकर विवरणी (Einkommensteuererklärung)"
+  },
+  "keywords": {
+    "en": [
+      "Einkommensteuererklärung",
+      "Steuererklärung",
+      "FinanzOnline",
+      "Finanzamt",
+      "tax return",
+      "Austria"
+    ],
+    "hi": ["आयकर", "विवरणी", "कर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Deadline this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Income tax return · {name}",
+    "hi": "आयकर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Usually 30 June via FinanzOnline, or 30 April on paper",
+    "hi": "{dueOn:date} तक। आम तौर पर FinanzOnline से 30 जून, या काग़ज़ पर 30 अप्रैल"
+  },
+  "regions": ["AT"]
+}

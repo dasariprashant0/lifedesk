@@ -34,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: v.name,
   slug: 'munshi',
   owner: process.env.EXPO_OWNER || 'dasariprashant0',
-  version: '1.0.0',
+  version: '1.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: v.scheme,
@@ -43,6 +43,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   runtimeVersion: { policy: 'fingerprint' },
   android: {
     package: `${PACKAGE_ID}${v.packageSuffix}`,
+    // Set by .github/workflows/release.yml so each GitHub release installs over the last. EAS builds use
+    // the remote version code instead (eas.json appVersionSource).
+    ...(process.env.ANDROID_VERSION_CODE ? { versionCode: Number(process.env.ANDROID_VERSION_CODE) } : {}),
     adaptiveIcon: {
       backgroundColor: '#16120E',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -54,7 +57,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     allowBackup: true,
     // Alarm permissions, receivers, the ring service and activity come from packages/alarms'
     // AndroidManifest.xml through manifest merging (docs/architecture/alarms.md#permissions).
-    permissions: [],
+    // INTERNET is used only to ask GitHub for a newer release and download it, and installing it needs
+    // REQUEST_INSTALL_PACKAGES (ADR 0022). Nothing else goes online (ADR 0003, ADR 0013).
+    permissions: ['android.permission.INTERNET', 'android.permission.REQUEST_INSTALL_PACKAGES'],
+    // Libraries declare old storage permissions that nothing here uses.
+    blockedPermissions:
+      VARIANT === 'development'
+        ? []
+        : ['android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
   },
   plugins: [
     'expo-router',
@@ -90,6 +100,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     variant: VARIANT,
+    // The GitHub release tag this build is published as (set by .github/workflows/release.yml). Only builds
+    // with one check for updates.
+    releaseTag: process.env.RELEASE_TAG || undefined,
     eas: { projectId: EAS_PROJECT_ID },
   },
 });

@@ -21,10 +21,11 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
-import { setKv, type AppDb } from '@/db';
+import { getKv, setKv, type AppDb } from '@/db';
+import i18n from '@/i18n';
 import { applySettings, deviceTimeZone } from '@/lib/format';
 
-import { replan } from './planner';
+import { lastAlarmError, replan } from './planner';
 
 function backupJson({ db, ctx }: AppDb, now: number): string {
   const backup = exportBackup(db, { spaceId: ctx.spaceId, ownerId: ctx.ownerId }, now);
@@ -32,22 +33,63 @@ function backupJson({ db, ctx }: AppDb, now: number): string {
 }
 
 /**
- * Writes the backup to the cache and opens the share sheet. The copy left in the cache is removed after.
- * With a passphrase the file is encrypted (ADR 0019) and can't be restored without it.
+ * Shared files stay in the cache until the next share: on Android the share sheet returns before the
+ * chosen app (Drive, Files, WhatsApp) has finished reading, so deleting straight away could hand it a
+ * missing file. Older copies are cleared here, at the start of the next share.
+ */
+export function clearShared(prefix: string): void {
+  try {
+    for (const entry of Paths.cache.list()) {
+      if (entry instanceof File && entry.name.startsWith(prefix)) entry.delete();
+    }
+  } catch {
+    // A file another app still holds open: it goes with the next cache clear.
+  }
+}
+
+/**
+ * Writes the backup to the cache and opens the share sheet. With a passphrase the file is encrypted
+ * (ADR 0019) and can't be restored without it.
  */
 export async function shareBackup(appDb: AppDb, passphrase?: string): Promise<void> {
+  clearShared('lifedesk-backup-');
   const now = Date.now();
   const stamp = new Date(now).toISOString().slice(0, 10);
   const file = new File(Paths.cache, `lifedesk-backup-${stamp}.json`);
-  if (file.exists) file.delete();
   file.create();
-  try {
-    const json = backupJson(appDb, now);
-    await file.write(passphrase ? await lockBackup(json, passphrase, (n) => getRandomBytes(n)) : json);
-    await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
-  } finally {
-    if (file.exists) file.delete();
-  }
+  const json = backupJson(appDb, now);
+  await file.write(passphrase ? await lockBackup(json, passphrase, (n) => getRandomBytes(n)) : json);
+  await Sharing.shareAsync(file.uri, {
+    mimeType: 'application/json',
+    dialogTitle: i18n.t('you:backup.shareTitle'),
+  });
+  // The share sheet can't tell us where the file went, so a finished share counts as a backup.
+  setKv(appDb.db, 'backup.lastAt', new Date(now).toISOString());
+}
+
+const DAY = 86_400_000;
+export const BACKUP_EVERY_DAYS = 30;
+
+export function lastBackupAt(appDb: AppDb): string | null {
+  return getKv<string>(appDb.db, 'backup.lastAt') ?? null;
+}
+
+/**
+ * Everything lives on this phone, so Today asks for a backup once there is something to lose:
+ * a month after the last one, or a week after the first item if there has never been one.
+ * "Later" quiets it for a week.
+ */
+export function backupDue(appDb: AppDb, now: number, firstItemAt: string | null): boolean {
+  if (!firstItemAt) return false;
+  const quietUntil = getKv<string>(appDb.db, 'backup.quietUntil');
+  if (quietUntil && Date.parse(quietUntil) > now) return false;
+  const last = lastBackupAt(appDb);
+  const since = last ? Date.parse(last) : Date.parse(firstItemAt);
+  return now - since > (last ? BACKUP_EVERY_DAYS : 7) * DAY;
+}
+
+export function quietBackupNudge(appDb: AppDb, now: number) {
+  setKv(appDb.db, 'backup.quietUntil', new Date(now + 7 * DAY).toISOString());
 }
 
 // Before Delete everything or a restore, the app keeps one copy of what was there, so a wrong tap or the
@@ -97,12 +139,12 @@ async function applyBackup(appDb: AppDb, backup: Backup, snapshot: boolean): Pro
 /** Everything logged as a spreadsheet file, for Sheets or Excel. */
 export async function shareCsv({ db }: AppDb): Promise<void> {
   const stamp = new Date().toISOString().slice(0, 10);
+  clearShared('lifedesk-history-');
   const file = new File(Paths.cache, `lifedesk-history-${stamp}.csv`);
-  if (file.exists) file.delete();
   file.create();
   // The byte order mark tells Excel the file is UTF-8, so Hindi and ₹ don't turn into junk.
   await file.write('\uFEFF' + exportCsv(db, deviceTimeZone()));
-  await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: 'Lifedesk history' });
+  await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: i18n.t('you:backup.csvTitle') });
 }
 
 export type PickedBackup =
@@ -156,4 +198,5 @@ export async function deleteEverything(appDb: AppDb): Promise<void> {
   deleteAllData(appDb.db);
   applySettings(getSettings(appDb.db));
   await replan(appDb.db);
+  if (lastAlarmError) throw new Error(lastAlarmError.message);
 }

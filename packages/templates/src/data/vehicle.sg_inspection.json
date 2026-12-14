@@ -1,0 +1,70 @@
+{
+  "id": "vehicle.sg_inspection",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Periodic vehicle inspection (LTA)",
+    "hi": "गाड़ी की नियमित जाँच (LTA)"
+  },
+  "keywords": {
+    "en": ["inspection", "vehicle inspection", "periodic inspection", "lta", "vicom", "sts"],
+    "hi": ["जाँच", "गाड़ी", "निरीक्षण"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Number plate",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Next inspection due",
+        "hi": "अगली जाँच की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 24
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -60
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -14
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -3
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "Inspection · {vehicle}",
+    "hi": "जाँच · {vehicle}"
+  },
+  "summary": {
+    "en": "Cars 3 to 10 years old: every 2 years; over 10 years: every year; motorcycles over 3 years: every year. Can be done up to 3 months early",
+    "hi": "3 से 10 साल पुरानी कारें: हर 2 साल; 10 साल से पुरानी: हर साल; 3 साल से पुरानी मोटरसाइकिलें: हर साल। 3 महीने पहले तक कराई जा सकती है"
+  },
+  "regions": ["SG"]
+}

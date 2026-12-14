@@ -1,6 +1,6 @@
 import { onboardingChips } from '@munshi/templates';
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -9,7 +9,7 @@ import { Screen } from '@/components/Screen';
 import { setKv, useDb } from '@/db';
 import { useItems } from '@/db/hooks';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
-import { locale } from '@/lib/format';
+import { deviceRegion, locale } from '@/lib/format';
 import { nativeAlarms, requestAlarmPermission } from '@/services/alarms';
 import { Button, Chip, ChipGroup, Row, Text, useTheme } from '@munshi/ui';
 
@@ -23,10 +23,12 @@ export default function Onboarding() {
   const { db } = useDb();
   const items = useItems();
   const health = useAlarmHealth();
-  const [step, setStep] = useState<Step>('welcome');
+  // After a restore from the welcome screen the data is back, but this phone still needs its permissions.
+  const { step: startAt } = useLocalSearchParams<{ step?: string }>();
+  const [step, setStep] = useState<Step>(startAt === 'reliability' ? 'reliability' : 'welcome');
   const [picked, setPicked] = useState<string[]>([]);
   const lang = locale();
-  const chips = onboardingChips();
+  const chips = onboardingChips(deviceRegion());
 
   const added = useMemo(() => new Set(items.map((i) => i.templateId)), [items]);
   const ready = picked.filter((id) => added.has(id)).length;
@@ -38,6 +40,16 @@ export default function Onboarding() {
     await health.reload();
     setStep('reliability');
   };
+
+  useEffect(() => {
+    if (startAt === 'reliability')
+      void requestAlarmPermission().then(
+        () => health.reload(),
+        () => undefined,
+      );
+    // Once, on arrival from a restore.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const finish = () => {
     setKv(db, 'onboarded', true);
@@ -155,13 +167,16 @@ export default function Onboarding() {
       }>
       <Text>
         {health.oem
-          ? t('onboarding.phoneFound', { brand: health.oem.brand, count: health.fixes })
+          ? t('onboarding.phoneFound', {
+              brand: health.oem.brand.charAt(0).toUpperCase() + health.oem.brand.slice(1),
+              count: health.fixes,
+            })
           : t('onboarding.reliableHint')}
       </Text>
       {nativeAlarms ? (
         <>
+          <TestRing onBooked={() => void health.reload()} />
           <PermissionList health={health} />
-          <TestRing />
         </>
       ) : null}
     </Screen>

@@ -1,0 +1,71 @@
+{
+  "id": "vehicle.ie_nct",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "NCT (National Car Test)",
+    "hi": "NCT (राष्ट्रीय कार जाँच)"
+  },
+  "keywords": {
+    "en": ["nct", "national car test", "car test", "roadworthiness", "ncts"],
+    "hi": ["गाड़ी की जाँच", "तकनीकी जाँच", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "251-D-12345"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "NCT due by",
+        "hi": "NCT की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "dueOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": {
+    "en": "NCT · {vehicle}",
+    "hi": "NCT · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Cars 4 to 9 years old are tested every 2 years; 10 years and older, every year.",
+    "hi": "{dueOn:date} तक। 4 से 9 साल पुरानी कारों की जाँच हर 2 साल, 10 साल और उससे पुरानी कारों की हर साल।"
+  },
+  "regions": ["IE"]
+}

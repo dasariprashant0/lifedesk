@@ -1,0 +1,15 @@
+/* TEAM */
+Design and code: Prashant Dasari
+Site: https://www.prashantdasari.com/
+GitHub: dasariprashant0
+
+/* THANKS */
+Everyone who tests the preview builds and reports what breaks.
+
+/* SITE */
+Last update: 2026-12-07
+Language: English, Hindi
+Standards: HTML, CSS, a little JavaScript
+Components: Space Mono, DM Mono, Noto Sans Devanagari
+Software: React Native and Expo (app), Cloudflare Workers (this site)
+Source: https://github.com/dasariprashant0/lifedesk

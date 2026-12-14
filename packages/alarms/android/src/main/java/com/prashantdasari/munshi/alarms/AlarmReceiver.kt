@@ -33,7 +33,8 @@ class AlarmReceiver : BroadcastReceiver() {
         val alarm = intent.getStringExtra(EXTRA_ALARM)?.let { Alarm.fromJson(JSONObject(it)) } ?: return
         RingService.stop(context, code)
         Notifications.cancel(context, code)
-        snooze(context, store, alarm, now)
+        val until = intent.getLongExtra(EXTRA_SNOOZE_UNTIL, 0L)
+        snooze(context, store, alarm, now, if (until > now) until else now + SNOOZE_MINUTES * 60_000L)
       }
     }
   }
@@ -50,18 +51,22 @@ class AlarmReceiver : BroadcastReceiver() {
   companion object {
     const val ACTION_SNOOZE = "com.prashantdasari.munshi.alarms.SNOOZE"
     const val EXTRA_ALARM = "alarm"
+    /** Epoch ms the snooze rings again; absent means the default 10 minutes. */
+    const val EXTRA_SNOOZE_UNTIL = "snoozeUntil"
     const val SNOOZE_MINUTES = 10
     /** Snoozes use the test prefix so the planner never cancels them as unknown. */
     const val SNOOZE_PREFIX = "${Alarm.TEST_PREFIX}snooze:"
 
-    fun snooze(context: Context, store: AlarmStore, alarm: Alarm, now: Long) {
+    fun snooze(context: Context, store: AlarmStore, alarm: Alarm, now: Long, until: Long = now + SNOOZE_MINUTES * 60_000L) {
       val again = alarm.copy(
         key = if (alarm.key.startsWith(SNOOZE_PREFIX)) alarm.key else SNOOZE_PREFIX + alarm.key,
         // One snooze per alarm. Planner codes are never negative, so these can't collide with them.
         requestCode = if (alarm.requestCode < 0) alarm.requestCode else -1 - alarm.requestCode,
         fireAt = "",
-        fireAtMs = now + SNOOZE_MINUTES * 60_000L,
+        fireAtMs = until,
         level = Alarm.LEVEL_RING,
+        // A snooze is a span from now, not a wall-clock time, so a zone change must not move it.
+        tz = null,
       )
       store.put(again)
       Scheduler.schedule(context, again)

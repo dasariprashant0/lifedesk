@@ -1,17 +1,17 @@
 {
   "id": "home.pest_control",
-  "version": 2,
+  "version": 3,
   "pack": "home",
-  "name": { "en": "Pest control", "hi": "पेस्ट कंट्रोल" },
+  "name": { "en": "Pest control", "hi": "कीट नियंत्रण" },
   "keywords": {
     "en": ["pest control", "cockroach", "termite", "spray"],
-    "hi": ["पेस्ट कंट्रोल", "कॉकरोच", "दीमक"]
+    "hi": ["पेस्ट कंट्रोल", "कॉकरोच", "दीमक", "कीट नियंत्रण", "कीड़े"]
   },
   "fields": [
     {
       "key": "nextOn",
       "type": "date",
-      "label": { "en": "Next service", "hi": "अगली सर्विस" },
+      "label": { "en": "Next service", "hi": "अगली बार" },
       "required": true,
       "role": "primaryDate"
     },
@@ -20,28 +20,16 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=3",
-          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=4",
-          "label": { "en": "Every 4 months", "hi": "हर 4 महीने" }
-        },
-        {
-          "value": "FREQ=MONTHLY;INTERVAL=6",
-          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
-        },
-        {
-          "value": "FREQ=YEARLY",
-          "label": { "en": "Every year", "hi": "हर साल" }
-        }
+        { "value": "FREQ=MONTHLY;INTERVAL=3", "label": { "en": "Every 3 months", "hi": "हर 3 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=4", "label": { "en": "Every 4 months", "hi": "हर 4 महीने" } },
+        { "value": "FREQ=MONTHLY;INTERVAL=6", "label": { "en": "Every 6 months", "hi": "हर 6 महीने" } },
+        { "value": "FREQ=YEARLY", "label": { "en": "Every year", "hi": "हर साल" } }
       ]
     },
     {
       "key": "technician",
       "type": "phone",
-      "label": { "en": "Pest control number", "hi": "पेस्ट कंट्रोल नंबर" }
+      "label": { "en": "Pest control number", "hi": "कीट नियंत्रण वाले का नंबर" }
     }
   ],
   "schedule": {
@@ -50,14 +38,9 @@
     "rruleFrom": "often",
     "startFrom": "nextOn"
   },
-  "alerts": [
-    {
-      "offset": { "days": -3 },
-      "level": "notify"
-    }
-  ],
+  "alerts": [{ "offset": { "days": -3 }, "level": "notify" }],
   "money": null,
   "action": "done",
-  "title": { "en": "Pest control", "hi": "पेस्ट कंट्रोल" },
+  "title": { "en": "Pest control", "hi": "कीट नियंत्रण" },
   "summary": { "en": "{often}", "hi": "{often}" }
 }

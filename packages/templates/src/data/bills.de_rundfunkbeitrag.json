@@ -1,0 +1,109 @@
+{
+  "id": "bills.de_rundfunkbeitrag",
+  "version": 1,
+  "pack": "bills",
+  "name": {
+    "en": "Broadcasting fee (Rundfunkbeitrag)",
+    "hi": "प्रसारण शुल्क (Rundfunkbeitrag)"
+  },
+  "keywords": {
+    "en": ["rundfunkbeitrag", "gez", "beitragsservice", "broadcasting fee", "tv licence"],
+    "hi": ["प्रसारण शुल्क", "टीवी शुल्क", "किस्त"]
+  },
+  "fields": [
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": {
+        "en": "Next payment due",
+        "hi": "अगली किस्त की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": {
+        "en": "How often",
+        "hi": "कितनी बार"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": {
+            "en": "Every 3 months",
+            "hi": "हर 3 महीने"
+          }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": {
+            "en": "Every 6 months",
+            "hi": "हर 6 महीने"
+          }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": {
+            "en": "Every year",
+            "hi": "हर साल"
+          }
+        }
+      ]
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    },
+    {
+      "key": "contributionNumber",
+      "type": "text",
+      "label": {
+        "en": "Contribution number (Beitragsnummer)",
+        "hi": "शुल्क संख्या (Beitragsnummer)"
+      },
+      "role": "reference"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY;INTERVAL=3",
+    "rruleFrom": "often",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "Rundfunkbeitrag",
+    "hi": "प्रसारण शुल्क (Rundfunkbeitrag)"
+  },
+  "summary": {
+    "en": "Next due {nextOn:date}. One fee per home; by default due every 3 months in the middle of the period, or paid in advance for 3, 6 or 12 months.",
+    "hi": "अगली किस्त {nextOn:date} को। हर घर पर एक शुल्क; सामान्यतः हर 3 महीने, अवधि के बीच में देय, या 3, 6 या 12 महीने का पहले से भुगतान।"
+  },
+  "regions": ["DE"]
+}

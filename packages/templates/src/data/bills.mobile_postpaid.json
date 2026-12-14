@@ -1,8 +1,8 @@
 {
   "id": "bills.mobile_postpaid",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
-  "name": { "en": "Mobile postpaid bill", "hi": "मोबाइल पोस्टपेड बिल" },
+  "name": { "en": "Mobile postpaid bill", "hi": "मोबाइल का मासिक बिल" },
   "keywords": {
     "en": ["mobile", "postpaid", "phone bill", "jio", "airtel", "vi"],
     "hi": ["मोबाइल", "पोस्टपेड", "फ़ोन बिल"]
@@ -15,7 +15,12 @@
       "required": true,
       "role": "reference"
     },
-    { "key": "operator", "type": "text", "label": { "en": "Operator", "hi": "ऑपरेटर" }, "placeholder": "Jio" },
+    {
+      "key": "operator",
+      "type": "text",
+      "label": { "en": "Operator", "hi": "कंपनी" },
+      "placeholder": "Vodafone"
+    },
     {
       "key": "firstDue",
       "type": "date",

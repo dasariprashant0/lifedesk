@@ -1,0 +1,90 @@
+{
+  "id": "vehicle.pt_iuc",
+  "version": 1,
+  "pack": "vehicle",
+  "name": {
+    "en": "Vehicle tax (IUC)",
+    "hi": "गाड़ी कर (IUC)"
+  },
+  "keywords": {
+    "en": [
+      "iuc",
+      "imposto único de circulação",
+      "imposto unico de circulacao",
+      "selo do carro",
+      "road tax",
+      "car tax"
+    ],
+    "hi": ["गाड़ी कर", "सड़क कर", "सालाना कर"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": {
+        "en": "Vehicle registration",
+        "hi": "गाड़ी नंबर"
+      },
+      "required": true,
+      "placeholder": "AA-00-AA"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Pay by (in the registration month)",
+        "hi": "कब तक भरना है (पंजीकरण वाले महीने में)"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Amount",
+        "hi": "राशि"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "IUC · {vehicle}",
+    "hi": "गाड़ी कर (IUC) · {vehicle}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date} every year, during the month the vehicle was registered.",
+    "hi": "हर साल {dueOn:date} तक, उसी महीने में जिसमें गाड़ी का पंजीकरण हुआ था।"
+  },
+  "regions": ["PT"]
+}

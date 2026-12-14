@@ -1,0 +1,82 @@
+{
+  "id": "bills.gb_tv_licence",
+  "version": 1,
+  "pack": "bills",
+  "name": {
+    "en": "TV Licence",
+    "hi": "टीवी लाइसेंस"
+  },
+  "keywords": {
+    "en": ["tv licence", "tv license", "tv licensing", "bbc", "iplayer", "licence fee"],
+    "hi": ["टीवी लाइसेंस", "लाइसेंस शुल्क", "नवीनीकरण"]
+  },
+  "fields": [
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Licence expires on",
+        "hi": "लाइसेंस की समाप्ति तिथि"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Licence fee",
+        "hi": "लाइसेंस शुल्क"
+      },
+      "role": "amount"
+    },
+    {
+      "key": "licenceNumber",
+      "type": "text",
+      "label": {
+        "en": "Licence number",
+        "hi": "लाइसेंस नंबर"
+      },
+      "role": "reference"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn",
+    "renewEveryMonths": 12
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "renew",
+  "title": {
+    "en": "TV Licence",
+    "hi": "टीवी लाइसेंस"
+  },
+  "summary": {
+    "en": "Expires {expiresOn:date}. Lasts up to a year and always ends on the same date; you can renew from the 1st of the month it expires.",
+    "hi": "{expiresOn:date} को समाप्त। लाइसेंस अधिकतम एक साल चलता है और हर साल एक ही तारीख़ को समाप्त होता है; समाप्ति वाले महीने की 1 तारीख़ से नवीनीकरण हो सकता है।"
+  },
+  "regions": ["GB"]
+}

@@ -12,18 +12,8 @@
       "required": true,
       "placeholder": "Metformin 500"
     },
-    {
-      "key": "forWhom",
-      "type": "text",
-      "label": { "en": "For", "hi": "किसके लिए" },
-      "placeholder": "Amma"
-    },
-    {
-      "key": "at",
-      "type": "time",
-      "label": { "en": "Time", "hi": "समय" },
-      "required": true
-    },
+    { "key": "forWhom", "type": "text", "label": { "en": "For", "hi": "किसके लिए" }, "placeholder": "Amma" },
+    { "key": "at", "type": "time", "label": { "en": "Time", "hi": "समय" }, "required": true },
     {
       "key": "startOn",
       "type": "date",
@@ -36,18 +26,9 @@
       "type": "select",
       "label": { "en": "How often", "hi": "कितनी बार" },
       "options": [
-        {
-          "value": "FREQ=DAILY",
-          "label": { "en": "Every day", "hi": "रोज़" }
-        },
-        {
-          "value": "FREQ=DAILY;INTERVAL=2",
-          "label": { "en": "Every 2 days", "hi": "हर 2 दिन" }
-        },
-        {
-          "value": "FREQ=WEEKLY",
-          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
-        }
+        { "value": "FREQ=DAILY", "label": { "en": "Every day", "hi": "रोज़" } },
+        { "value": "FREQ=DAILY;INTERVAL=2", "label": { "en": "Every 2 days", "hi": "हर 2 दिन" } },
+        { "value": "FREQ=WEEKLY", "label": { "en": "Every week", "hi": "हर हफ़्ते" } }
       ]
     },
     {
@@ -64,14 +45,7 @@
     "atFrom": "at",
     "untilFrom": "endOn"
   },
-  "alerts": [
-    {
-      "offset": {},
-      "level": "nag",
-      "nagEveryMinutes": 15,
-      "nagUntil": "23:45"
-    }
-  ],
+  "alerts": [{ "offset": {}, "level": "nag", "nagEveryMinutes": 15, "nagUntil": "23:45" }],
   "money": null,
   "action": "done",
   "title": { "en": "{medicine}", "hi": "{medicine}" },

@@ -1,0 +1,76 @@
+{
+  "id": "tax.ch_steuererklaerung",
+  "version": 1,
+  "pack": "tax",
+  "name": {
+    "en": "Swiss tax return (Steuererklärung)",
+    "hi": "स्विस कर विवरणी (Steuererklärung)"
+  },
+  "keywords": {
+    "en": [
+      "Steuererklärung",
+      "déclaration d'impôt",
+      "dichiarazione d'imposta",
+      "tax return",
+      "canton",
+      "Switzerland"
+    ],
+    "hi": ["कर", "विवरणी", "आयकर"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "Whose return",
+        "hi": "किसकी विवरणी"
+      }
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": {
+        "en": "Deadline this year",
+        "hi": "इस साल की आख़िरी तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "dueOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -7
+      },
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "Tax return · {name}",
+    "hi": "कर विवरणी · {name}"
+  },
+  "summary": {
+    "en": "Due {dueOn:date}. Your canton sets the deadline (for example 31 March); extensions are usually possible",
+    "hi": "{dueOn:date} तक। आख़िरी तारीख़ आपका कैंटन तय करता है (जैसे 31 मार्च); आम तौर पर समय बढ़वाया जा सकता है"
+  },
+  "regions": ["CH"]
+}
