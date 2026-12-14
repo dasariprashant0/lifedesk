@@ -1,0 +1,165 @@
+---
+// 01 The list. Paperwork lies on a desk; as you scroll, each piece files itself into its line in
+// the ledger (src/scripts/landing/drawer-sort.ts). Ticking a line strikes it through and the
+// totals are worked out again (src/scripts/landing/ledger.ts).
+import '../../styles/landing/drawer.css';
+import SectionHeader from './SectionHeader.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { drawer } = t;
+const { rows } = drawer.ledger;
+
+// Paper on the desk. x, y and width are percentages of the desk; the sprite id is #paper-<sprite>.
+const deskItems = [
+  { key: 'passport', sprite: 'passport', viewBox: '0 0 170 214', x: 4, y: 8, width: 24, rotation: -8 },
+  { key: 'renewal', sprite: 'renewal-notice', viewBox: '0 0 180 240', x: 25, y: 5, width: 26, rotation: 5 },
+  { key: 'bill', sprite: 'electricity-bill', viewBox: '0 0 140 232', x: 51, y: 11, width: 19, rotation: -3 },
+  { key: 'sticky', sprite: 'sticky-note', viewBox: '0 0 130 130', x: 73, y: 6, width: 21, rotation: 9 },
+  { key: 'envelope', sprite: 'pay-envelope', viewBox: '0 0 230 140', x: 3, y: 47, width: 37, rotation: 3 },
+  { key: 'tablets', sprite: 'tablet-pack', viewBox: '0 0 210 104', x: 31, y: 66, width: 34, rotation: -6 },
+  { key: 'clock', sprite: 'alarm-clock', viewBox: '0 0 150 160', x: 71, y: 38, width: 20, rotation: -4 },
+  { key: 'iou', sprite: 'iou-slip', viewBox: '0 0 170 96', x: 63, y: 74, width: 28, rotation: 7 },
+] as const;
+
+type DeskKey = (typeof deskItems)[number]['key'];
+const spriteFor = (key: DeskKey) => deskItems.find((item) => item.key === key)!;
+
+// This month's lines. `kind` decides which total an amount counts towards.
+const monthRows = [
+  { paper: 'bill', day: '05', row: rows.electricity, amount: 184, shown: '184.00', kind: 'due' },
+  { paper: 'sticky', day: '08', row: rows.birthday, amount: 0, shown: '', kind: 'none' },
+  { paper: null, day: '12', row: rows.carLoan, amount: 420, shown: '420.00', kind: 'due' },
+  { paper: 'tablets', day: rows.tablet.day, row: rows.tablet, amount: 0, shown: '', kind: 'none' },
+  { paper: 'envelope', day: '28', row: rows.nannyPay, amount: 2400, shown: '2,400.00', kind: 'due' },
+  { paper: 'iou', day: '30', row: rows.loanToSam, amount: 300, shown: '+300.00', kind: 'owed' },
+] as const;
+
+const laterRows = [
+  { paper: 'renewal', row: rows.insurance },
+  { paper: 'clock', row: rows.flightAlarm },
+  { paper: 'passport', row: rows.passport },
+] as const;
+---
+
+<section class="drawer section" id="list" aria-labelledby="drawer-title">
+  <div class="page-grid">
+    <SectionHeader id="drawer-title" number={drawer.number} name={drawer.name} lines={drawer.title} />
+    <p class="body-text column-side" data-reveal="print">
+      {drawer.intro}
+    </p>
+    <p class="drawer__how-to body-text muted-text column-main" data-reveal="print">
+      {drawer.howTo}
+    </p>
+  </div>
+
+  <div class="drawer-stage page-grid">
+    <div class="drawer-stage__bar">
+      <p class="drawer-stage__caption">
+        <span class="drawer-stage__figure">{t.common.figure} 1</span>
+        {drawer.figureCaption}
+      </p>
+      <p class="drawer-stage__counts" aria-hidden="true">
+        <span>
+          <span class="hide-on-phone">{drawer.countPrefix}</span>
+          {drawer.onDesk}
+          <b data-count="desk">8</b>
+        </span>
+        <span>
+          <span class="hide-on-phone">{drawer.countPrefix}</span>
+          {drawer.onList}
+          <b data-count="list">8</b>
+        </span>
+      </p>
+    </div>
+
+    <div class="desk">
+      {deskItems.map((item) => (
+        <figure
+          class="desk__paper"
+          data-paper={item.key}
+          style={`--x:${item.x};--y:${item.y};--width:${item.width};--rotation:${item.rotation}deg`}>
+          <svg viewBox={item.viewBox} role="img" aria-label={drawer.items[item.key]}>
+            <use href={`#paper-${item.sprite}`} />
+          </svg>
+        </figure>
+      ))}
+      <p class="desk__empty-note" aria-hidden="true">
+        {drawer.emptyNote[0]}
+        <br />
+        {drawer.emptyNote[1]}
+      </p>
+    </div>
+
+    <div class="ledger" data-undo-label={drawer.ledger.undo}>
+      <div class="ledger__header" aria-hidden="true">
+        <span>{drawer.ledger.columns.day}</span>
+        <span></span>
+        <span>{drawer.ledger.columns.month}</span>
+        <span class="align-end">{drawer.ledger.columns.amount}</span>
+        <span></span>
+      </div>
+
+      <ol class="ledger__rows">
+        {monthRows.map(({ paper, day, row, amount, shown, kind }) => (
+          <li class="ledger__row" data-paper={paper} data-amount={amount} data-kind={kind}>
+            <span class:list={['ledger__day', { 'ledger__day--text': !/^\d+$/.test(day) }]}>{day}</span>
+            {paper ? (
+              <span class="ledger__thumbnail">
+                <svg viewBox={spriteFor(paper).viewBox} aria-hidden="true">
+                  <use href={`#paper-${spriteFor(paper).sprite}`} />
+                </svg>
+              </span>
+            ) : (
+              <span class="ledger__thumbnail ledger__thumbnail--empty" aria-hidden="true" />
+            )}
+            <span class="ledger__title">
+              {row.title}
+              <small>{row.note}</small>
+            </span>
+            <span class="ledger__amount align-end">{shown}</span>
+            <button type="button" class="ledger__settle" aria-label={row.actionLabel} aria-pressed="false">
+              {row.action}
+            </button>
+            <i class="ledger__strike" aria-hidden="true" />
+          </li>
+        ))}
+        <li class="ledger__group-label" aria-hidden="true">
+          <span>{drawer.ledger.laterGroup}</span>
+        </li>
+        {laterRows.map(({ paper, row }) => (
+          <li class="ledger__row ledger__row--later" data-paper={paper}>
+            <span class="ledger__day ledger__day--text">{row.day}</span>
+            <span class="ledger__thumbnail">
+              <svg viewBox={spriteFor(paper).viewBox} aria-hidden="true">
+                <use href={`#paper-${spriteFor(paper).sprite}`} />
+              </svg>
+            </span>
+            <span class="ledger__title">
+              {row.title}
+              <small>{row.note}</small>
+            </span>
+            <span class="ledger__amount align-end" />
+            <span />
+          </li>
+        ))}
+      </ol>
+
+      <div class="ledger__totals" aria-live="polite">
+        <span class="ledger__total-label">{drawer.ledger.stillDue}</span>
+        <span class="ledger__sum" data-total="due">
+          3,004.00
+        </span>
+        <span class="ledger__total-label">{drawer.ledger.owedToYou}</span>
+        <span class="ledger__sum ledger__sum--small" data-total="owed">
+          300.00
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

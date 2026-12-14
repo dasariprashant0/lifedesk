@@ -1,0 +1,78 @@
+/* 05 Privacy: Accounts 0, Servers 0, Ads 0, Analytics 0. */
+
+.zero-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--column-gap);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .zero-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.zero-counts > div {
+  position: relative;
+  padding-top: 10px;
+  border-top: 2px solid var(--color-rule);
+}
+
+.zero-counts dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+:lang(hi) .zero-counts dt {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.zero-counts dd {
+  margin-top: var(--space-2);
+  font: 700 clamp(132px, 19vw, 300px)/0.8 var(--font-display);
+  letter-spacing: -0.06em;
+}
+
+.paper-figure--backup svg {
+  width: 128px;
+  height: auto;
+  transform: rotate(-4deg);
+}
+
+@media (min-width: 900px) {
+  .paper-figure--backup svg {
+    width: 168px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the rule over each zero is drawn from the right, one after another */
+  .has-js .zero-counts > div::before {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto 0;
+    height: 2px;
+    background: var(--color-page);
+    transform-origin: right;
+  }
+
+  .has-js .zero-counts.is-revealed > div::before {
+    transform: scaleX(0);
+    transition: transform 900ms var(--ease-draw);
+  }
+
+  .has-js .zero-counts.is-revealed > div:nth-child(2)::before {
+    transition-delay: 100ms;
+  }
+
+  .has-js .zero-counts.is-revealed > div:nth-child(3)::before {
+    transition-delay: 200ms;
+  }
+
+  .has-js .zero-counts.is-revealed > div:nth-child(4)::before {
+    transition-delay: 300ms;
+  }
+}

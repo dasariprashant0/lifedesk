@@ -1,0 +1,488 @@
+/* 03 Loudness: four rows, each name larger than the last. Ring fills with orange. */
+
+.loudness-scale {
+  border-top: 2px solid var(--color-rule);
+}
+
+.loudness-level {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.loudness-level__number {
+  font: 700 13px var(--font-figures);
+}
+
+.loudness-level__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.loudness-level__description,
+.loudness-level__timeline {
+  grid-column: 2;
+}
+
+.loudness-level__description {
+  max-width: 34ch;
+  font-size: 14px;
+}
+
+/* when the reminder fires: a small square per alert, filled when it went off */
+.loudness-level__timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font: 400 12px var(--font-figures);
+  color: var(--color-ink-muted);
+}
+
+/* inline-flex, so the square and the time sit 6px apart whatever whitespace the markup has */
+.timeline-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-mark::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+}
+
+.timeline-mark--fired {
+  color: var(--color-ink);
+}
+
+.timeline-mark--fired::before {
+  background: currentColor;
+}
+
+.timeline-mark--ticked {
+  font-weight: 700;
+  color: var(--color-signal-text);
+}
+
+.timeline-mark--ticked::before {
+  display: none;
+}
+
+.loudness-level--quiet .loudness-level__name {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-muted);
+}
+
+.loudness-level--notify .loudness-level__name {
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+
+.loudness-level--nag .loudness-level__name {
+  font-size: clamp(56px, 8vw, 120px);
+}
+
+.loudness-level--ring {
+  padding-block: var(--space-3);
+  border-bottom: 0;
+  color: var(--color-on-signal);
+}
+
+.loudness-level--ring .loudness-level__name {
+  padding-bottom: 0.16em;
+  font-size: clamp(96px, 19vw, 300px);
+  line-height: 0.9;
+}
+
+.loudness-level--ring .loudness-level__timeline {
+  color: var(--color-on-signal);
+}
+
+.loudness-level--ring > *:not(.loudness-level__fill) {
+  position: relative;
+  z-index: 1;
+}
+
+/* the orange band behind Ring, bleeding to the page edges */
+.loudness-level__fill {
+  position: absolute;
+  inset: 0 calc(var(--page-margin) * -1);
+  z-index: 0;
+  background: var(--color-signal);
+  transform-origin: bottom;
+}
+
+@media (min-width: 900px) {
+  .loudness-level {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    padding: var(--space-3) 0;
+  }
+
+  .loudness-level__number {
+    grid-column: 1;
+  }
+
+  .loudness-level__name {
+    grid-column: 2 / span 6;
+  }
+
+  .loudness-level__description {
+    grid-column: 8 / span 3;
+  }
+
+  .loudness-level__timeline {
+    grid-column: 11 / -1;
+    justify-content: flex-end;
+  }
+
+  .loudness-level--nag .loudness-level__description {
+    grid-column: 8 / -1;
+  }
+
+  .loudness-level--nag .loudness-level__timeline {
+    grid-column: 8 / -1;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+
+  .loudness-level--ring .loudness-level__name {
+    grid-column: 2 / span 7;
+    grid-row: 1;
+  }
+
+  .loudness-level--ring .loudness-level__description {
+    grid-column: 2 / span 4;
+    grid-row: 2;
+  }
+
+  .loudness-level--ring .loudness-level__timeline {
+    grid-column: 6 / span 2;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .loudness-level--ring .ringing-clock {
+    grid-column: 9 / -1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+/* Devanagari: no tracking, and room for the marks above and below the line.
+   Kept after the size rules above so it wins over them. */
+:lang(hi) .loudness-level__name {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* ---------- Fig. 2: the clock that rings, sitting in the Ring row ---------- */
+
+.ringing-clock {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  margin: var(--space-3) 0 0;
+}
+
+.ringing-clock__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 20vw, 290px);
+  aspect-ratio: 1;
+}
+
+.ringing-clock__clock {
+  --object-paper: #fafaf5;
+  --clock-pin: var(--object-ink);
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  height: auto;
+  overflow: visible;
+}
+
+.ringing-clock__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ringing-clock__waves circle {
+  fill: none;
+  stroke: var(--object-ink);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.ringing-clock figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ringing-clock .figure-caption__label {
+  color: inherit;
+}
+
+@media (max-width: 899px) {
+  .loudness-level--ring .ringing-clock {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0 -8px;
+  }
+
+  .loudness-level--ring .ringing-clock__art {
+    width: 120px;
+  }
+
+  .loudness-level--ring .ringing-clock figcaption {
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* ---------- Alarm check ---------- */
+
+.alarm-check {
+  display: grid;
+  align-items: end;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .alarm-check {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
+
+  .alarm-check__text {
+    grid-column: 6 / span 4;
+    grid-row: 1;
+  }
+
+  .app-screenshot {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+}
+
+.permission-list {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.permission-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-rule-soft);
+  font-size: 14px;
+}
+
+.permission-list b {
+  font: 700 13px var(--font-figures);
+}
+
+.permission-list__item--needs-fix b {
+  color: var(--color-signal-text);
+}
+
+.permission-list__item--needs-fix span {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px;
+}
+
+.app-screenshot img {
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid var(--color-rule);
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-screenshot img {
+    filter: brightness(0.86);
+  }
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* names rise one after another; Ring last, after its band has filled */
+  .has-js .loudness-scale .loudness-level__name {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level__name {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 800ms var(--ease-settle),
+      opacity 400ms;
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level--notify .loudness-level__name {
+    transition-delay: 120ms;
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level--nag .loudness-level__name {
+    transition-delay: 240ms;
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level--ring .loudness-level__name {
+    transition-delay: 1500ms;
+  }
+
+  /* Nag's alerts appear one by one */
+  .has-js .loudness-scale .loudness-level--nag .timeline-mark {
+    opacity: 0;
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level--nag .timeline-mark {
+    opacity: 1;
+    transition: opacity 200ms;
+    transition-delay: calc(500ms + var(--mark-index) * 220ms);
+  }
+
+  /* the orange band rises behind Ring */
+  .has-js .loudness-scale .loudness-level__fill {
+    transform: scaleY(0);
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level__fill {
+    transform: none;
+    transition: transform 700ms var(--ease-draw) 1300ms;
+  }
+
+  .has-js .loudness-scale .loudness-level--ring {
+    color: var(--color-ink);
+    transition: color 300ms 1400ms;
+  }
+
+  .has-js .loudness-scale .loudness-level--ring .loudness-level__timeline {
+    color: var(--color-ink-muted);
+    transition: color 300ms 1400ms;
+  }
+
+  .has-js .loudness-scale.is-revealed .loudness-level--ring,
+  .has-js .loudness-scale.is-revealed .loudness-level--ring .loudness-level__timeline {
+    color: var(--color-on-signal);
+  }
+
+  .has-js .loudness-scale .ringing-clock {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .has-js .loudness-scale.is-revealed .ringing-clock {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 400ms 1700ms,
+      transform 700ms var(--ease-settle) 1700ms;
+  }
+
+  /* the clock rings only while the Ring row is on screen */
+  .has-js .loudness-scale.is-ringing .ringing-clock__clock {
+    transform-origin: 50% 62%;
+    animation: clock-ring 3.2s linear 2s infinite;
+  }
+
+  .has-js .loudness-scale.is-ringing .ringing-clock__waves circle {
+    animation: clock-sound-wave 3.2s var(--ease-settle) 2s infinite;
+  }
+
+  .has-js .loudness-scale.is-ringing .ringing-clock__waves circle:nth-child(2) {
+    animation-delay: 2.3s;
+  }
+
+  .has-js .loudness-scale.is-ringing .ringing-clock__waves circle:nth-child(3) {
+    animation-delay: 2.6s;
+  }
+
+  @keyframes clock-ring {
+    0% {
+      transform: none;
+    }
+    4% {
+      transform: rotate(-11deg) translateY(-2px);
+    }
+    8% {
+      transform: rotate(10deg) translateY(-3px);
+    }
+    12% {
+      transform: rotate(-10deg) translateY(-2px);
+    }
+    16% {
+      transform: rotate(9deg) translateY(-3px);
+    }
+    20% {
+      transform: rotate(-8deg) translateY(-2px);
+    }
+    24% {
+      transform: rotate(8deg);
+    }
+    28% {
+      transform: rotate(-6deg);
+    }
+    32% {
+      transform: rotate(5deg);
+    }
+    36%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes clock-sound-wave {
+    0% {
+      r: 44px;
+      opacity: 0.9;
+      stroke-width: 3;
+    }
+    40% {
+      r: 96px;
+      opacity: 0;
+      stroke-width: 1;
+    }
+    100% {
+      r: 96px;
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the OK marks are stamped once their row is written */
+  .has-js .permission-list b {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+
+  .has-js .permission-list.is-revealed b {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 120ms;
+    transition-delay: calc(var(--reveal-index, 0) * 70ms + 650ms);
+  }
+}

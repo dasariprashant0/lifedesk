@@ -1,0 +1,47 @@
+---
+// The home page, in either language. src/pages/index.astro and index-hi.astro only pick the language.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/site/odometer.css';
+import PaperSprite from '../landing/PaperSprite.astro';
+import HeroSection from '../landing/HeroSection.astro';
+import DrawerSection from '../landing/DrawerSection.astro';
+import QuickAddSection from '../landing/QuickAddSection.astro';
+import LoudnessSection from '../landing/LoudnessSection.astro';
+import MoneySection from '../landing/MoneySection.astro';
+import PrivacySection from '../landing/PrivacySection.astro';
+import FaqSection from '../landing/FaqSection.astro';
+import ClosingSection from '../landing/ClosingSection.astro';
+import { useTranslations, type Lang } from '../../i18n';
+import { homeStructuredData } from '../../lib/structured-data';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="home"
+  title={t.meta.title}
+  description={t.meta.description}
+  structuredData={homeStructuredData(lang)}
+  sectionLinks>
+  <PaperSprite lang={lang} />
+  <main id="main">
+    <HeroSection lang={lang} />
+    <DrawerSection lang={lang} />
+    <QuickAddSection lang={lang} />
+    <LoudnessSection lang={lang} />
+    <MoneySection lang={lang} />
+    <PrivacySection lang={lang} />
+    <FaqSection lang={lang} />
+    <ClosingSection lang={lang} />
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/landing';
+</script>

@@ -1,0 +1,35 @@
+---
+// Humans / Robots. Without JavaScript, Robots is a plain link to the page's Markdown copy.
+// With JavaScript it swaps the page for that Markdown in place (src/scripts/view-mode.ts).
+import '../../styles/site/view-mode.css';
+import { markdownPath, pagePath, useTranslations, type Lang, type PageKey } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div
+  class="view-mode-switch"
+  role="group"
+  aria-label={t.viewMode.label}
+  data-note={t.viewMode.note}
+  data-copy={t.viewMode.copy}
+  data-copied={t.viewMode.copied}
+  data-open-file={t.viewMode.openFile}>
+  <a href={pagePath(page, lang)} aria-current="true" data-view="humans">
+    {t.viewMode.humans}
+  </a>
+  <a href={markdownPath(page, lang)} type="text/markdown" data-view="robots">
+    {t.viewMode.robots}
+  </a>
+</div>
+
+<script>
+  import { setUpViewModeSwitch } from '../../scripts/view-mode';
+  setUpViewModeSwitch();
+</script>

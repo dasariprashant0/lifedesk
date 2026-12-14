@@ -1,0 +1,32 @@
+---
+// The privacy policy or the terms, in either language, from src/content/legal/<page>.<lang>.md.
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/legal.css';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  page: 'privacy' | 'terms';
+  lang: Lang;
+}
+
+const { page, lang } = Astro.props;
+const entry = await getEntry('legal', `${page}.${lang}`);
+if (!entry) throw new Error(`Missing src/content/legal/${page}.${lang}.md`);
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  title={`${entry.data.title} · Lifedesk`}
+  description={entry.data.description}
+  ogType="article">
+  <main id="main" class="legal-page page-grid">
+    <article class="legal-document">
+      <h1 class="legal-document__title display-heading">{entry.data.title}</h1>
+      <p class="legal-document__effective">{entry.data.effective}</p>
+      <Content />
+    </article>
+  </main>
+</BaseLayout>

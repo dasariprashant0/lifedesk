@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+package-lock.json
+# design concept previews (source and published copy), kept as they were shipped
+public/concepts
+concepts

@@ -1,0 +1,54 @@
+---
+// 02 Quick add. A typed sentence is read into the What / When / Repeats form
+// (src/scripts/landing/quick-add.ts). Visitors can pick any example line.
+import '../../styles/landing/quick-add.css';
+import SectionHeader from './SectionHeader.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { quickAdd } = useTranslations(lang);
+const [first] = quickAdd.examples;
+const sentence = (parts: (typeof first)['parts']) =>
+  parts.map((part) => (typeof part === 'string' ? part : part[0])).join('');
+---
+
+<section class="section page-grid" id="quick-add" aria-labelledby="quick-add-title">
+  <SectionHeader id="quick-add-title" number={quickAdd.number} name={quickAdd.name} lines={quickAdd.title} />
+
+  <div class="column-side">
+    <p class="body-text" data-reveal="print">
+      {quickAdd.intro}
+    </p>
+    <div class="example-lines" role="group" aria-label={quickAdd.examplesLabel} data-reveal="rows">
+      {quickAdd.examples.map((example, i) => (
+        <button type="button" class="example-lines__button" aria-pressed={i === 0 ? 'true' : 'false'}>
+          {sentence(example.parts)}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="quick-add column-main" data-reveal="manual" data-examples={JSON.stringify(quickAdd.examples)}>
+    {/* The opening quote mark must sit right against the sentence, so the formatter leaves this alone. */}
+    <!-- prettier-ignore -->
+    <p class="quick-add__sentence" aria-live="polite"><span class="quick-add__typed">{sentence(first.parts)}</span><i class="quick-add__caret" aria-hidden="true"></i></p>
+    <dl class="quick-add__fields" data-reveal="rows">
+      <div>
+        <dt>{quickAdd.fields.what}</dt>
+        <dd data-field="what">{first.fields[0]}</dd>
+      </div>
+      <div>
+        <dt>{quickAdd.fields.when}</dt>
+        <dd data-field="when">{first.fields[1]}</dd>
+      </div>
+      <div>
+        <dt>{quickAdd.fields.repeats}</dt>
+        <dd data-field="repeats">{first.fields[2]}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

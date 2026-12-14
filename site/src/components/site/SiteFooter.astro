@@ -1,0 +1,27 @@
+---
+import '../../styles/site/site-footer.css';
+import { otherLang, pagePath, useTranslations, type Lang } from '../../i18n';
+import { links } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other = otherLang(lang);
+---
+
+<footer class="site-footer page-grid">
+  <p class="column-half" data-reveal="print">
+    {t.footer.madeBy}
+  </p>
+  <nav class="site-footer__nav column-half" aria-label={t.footer.navLabel} data-reveal="print">
+    <a href={pagePath('privacy', lang)}>{t.footer.privacy}</a>
+    <a href={pagePath('terms', lang)}>{t.footer.terms}</a>
+    <a href={links.source}>{t.footer.source}</a>
+    <a href={pagePath('home', other)} lang={other} hreflang={other}>
+      {t.common.otherLanguageName}
+    </a>
+  </nav>
+</footer>

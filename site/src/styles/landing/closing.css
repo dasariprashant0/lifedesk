@@ -1,0 +1,34 @@
+.closing {
+  padding-top: var(--section-gap);
+  padding-bottom: var(--space-12);
+}
+
+.closing__title {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-rule);
+  font-size: clamp(52px, 11vw, 184px);
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the button slides in under the last line */
+  .has-js .closing__actions .button {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .has-js .closing__actions.is-revealed .button {
+    clip-path: inset(0);
+    transition: clip-path 800ms var(--ease-draw) 450ms;
+  }
+
+  .has-js .closing__actions.is-reveal-done .button {
+    clip-path: none;
+  }
+}

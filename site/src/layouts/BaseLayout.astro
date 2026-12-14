@@ -1,0 +1,104 @@
+---
+// The document shell every page uses: <head> (SEO, social cards, language alternates, icons),
+// the site header and footer, and the global styles.
+// Global styles are imported before any component, so components override them, not the reverse.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/motion.css';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { languages, markdownPath, pagePath, useTranslations, type Lang, type PageKey } from '../i18n';
+import { absoluteUrl } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  /** The page in the language map; leave out for pages that exist once, like the 404 page. */
+  page?: PageKey;
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  /** schema.org JSON-LD for this page. */
+  structuredData?: object;
+  noindex?: boolean;
+  /** Show the section links (List, Loudness, Money, Privacy) in the header. Home page only. */
+  sectionLinks?: boolean;
+}
+
+const {
+  lang,
+  page,
+  title,
+  description,
+  ogType = 'website',
+  structuredData,
+  noindex = false,
+  sectionLinks = false,
+} = Astro.props;
+const t = useTranslations(lang);
+const canonical = page ? absoluteUrl(pagePath(page, lang)) : undefined;
+const ogImage = absoluteUrl('/og.png');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+
+    {canonical && <link rel="canonical" href={canonical} />}
+    {page &&
+      languages.map((alternate) => (
+        <link rel="alternate" hreflang={alternate} href={absoluteUrl(pagePath(page, alternate))} />
+      ))}
+    {page && <link rel="alternate" hreflang="x-default" href={absoluteUrl(pagePath(page, 'en'))} />}
+    {page && <link rel="alternate" type="text/markdown" href={markdownPath(page, lang)} title="Markdown" />}
+
+    {canonical && (
+      <>
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content="Lifedesk" />
+        <meta property="og:title" content={title} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_GB'} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1024" />
+        <meta property="og:image:height" content="500" />
+        <meta property="og:image:alt" content="Lifedesk" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAFAF5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16120E" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script is:inline>
+      document.documentElement.classList.add('has-js');
+    </script>
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t.common.skipToContent}
+    </a>
+    <SiteHeader lang={lang} page={page} sectionLinks={sectionLinks} />
+    <slot />
+    <SiteFooter lang={lang} />
+
+    <script>
+      import { setUpReveals } from '../scripts/reveal';
+      setUpReveals();
+    </script>
+  </body>
+</html>

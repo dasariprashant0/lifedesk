@@ -1,0 +1,165 @@
+---
+// 04 Money. Tap days off on the calendar and the nanny's pay is worked out again, down to the
+// envelope (src/scripts/landing/payroll.ts). Then the income plan bar.
+import '../../styles/landing/money.css';
+import SectionHeader from './SectionHeader.astro';
+import { format, useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { money, paper } = t;
+
+const payroll = { monthlyPay: 3100, advance: 500, daysInMonth: 31, firstWeekday: 1, daysOff: [8, 21] };
+const days = Array.from({ length: payroll.daysInMonth }, (_, i) => i + 1);
+// Income plan: amount and share of 9,000.00
+const planParts = [
+  { amount: '3,200.00', share: 35.56 },
+  { amount: '2,400.00', share: 26.67 },
+  { amount: '1,800.00', share: 20 },
+  { amount: '1,600.00', share: 17.78 },
+];
+---
+
+<section class="section page-grid" id="money" aria-labelledby="money-title">
+  <SectionHeader id="money-title" number={money.number} name={money.name} lines={money.title} />
+
+  <div class="money__side column-side">
+    <p class="body-text" data-reveal="print">
+      {money.intro}
+    </p>
+    <p class="body-text fine-print" data-reveal="print">
+      {money.tapHint}
+    </p>
+    <figure class="paper-figure paper-figure--envelope" aria-hidden="true" data-reveal="set-down">
+      <svg viewBox="0 0 230 140">
+        <rect
+          x="1"
+          y="1"
+          width="228"
+          height="138"
+          fill="var(--object-paper)"
+          stroke="var(--object-ink)"
+          stroke-width="1.5"></rect>
+        <path
+          d="M1 1L115 62L229 1Z"
+          fill="var(--object-foil)"
+          stroke="var(--object-ink)"
+          stroke-width="1.5"
+          stroke-linejoin="bevel"></path>
+        <text
+          x="14"
+          y="98"
+          font-family="Space Mono,monospace"
+          font-weight="700"
+          font-size="8.5"
+          letter-spacing="1.5"
+          fill="var(--object-ink)">
+          {paper.payEnvelopeLabel}
+        </text>
+        <text
+          x="14"
+          y="126"
+          font-family="Space Mono,monospace"
+          font-weight="700"
+          font-size="22"
+          fill="var(--object-ink)"
+          data-envelope-amount>
+          2,400.00
+        </text>
+        <rect x="176" y="96" width="40" height="30" fill="var(--object-orange)"></rect>
+        <text
+          x="196"
+          y="116"
+          text-anchor="middle"
+          font-family="Space Mono,monospace"
+          font-weight="700"
+          font-size="12"
+          fill="var(--object-ink)">
+          {paper.envelopeDay}
+        </text>
+      </svg>
+      <figcaption class="figure-caption">
+        <span class="figure-caption__label">{t.common.figure} 4</span>
+        {money.envelopeCaption}
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="payroll column-main">
+    <div
+      class="attendance-calendar"
+      role="group"
+      aria-label={money.calendar.label}
+      data-monthly-pay={payroll.monthlyPay}
+      data-advance={payroll.advance}
+      data-days-in-month={payroll.daysInMonth}
+      data-reveal="manual">
+      <p class="attendance-calendar__caption">
+        <span>{money.calendar.month}</span>
+        <span>{money.calendar.person}</span>
+      </p>
+      <div class="attendance-calendar__days">
+        {money.calendar.weekdayInitials.map((day) => (
+          <span class="attendance-calendar__weekday" aria-hidden="true">
+            {day}
+          </span>
+        ))}
+        {Array.from({ length: payroll.firstWeekday }, () => (
+          <span class="attendance-calendar__spacer" />
+        ))}
+        {days.map((day) => (
+          <button
+            type="button"
+            class="attendance-calendar__day"
+            aria-pressed={payroll.daysOff.includes(day) ? 'true' : 'false'}
+            aria-label={format(money.calendar.dayOffLabel, { day })}>
+            {day}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <dl class="pay-calculation" aria-live="polite" data-reveal="rows">
+      <dt>{money.calculation.monthlyPay}</dt>
+      <dd>3,100.00</dd>
+      <dt>
+        {money.calculation.daysOff}
+        <span class="pay-calculation__count">
+          &times; <span data-days-off>2</span>
+        </span>
+      </dt>
+      <dd class="pay-calculation__deduction">
+        <span data-deduction>200.00</span>
+      </dd>
+      <dt>{money.calculation.advance}</dt>
+      <dd class="pay-calculation__deduction">500.00</dd>
+      <dt class="pay-calculation__total">{money.calculation.toPay}</dt>
+      <dd class="pay-calculation__total">
+        <span data-net-pay>2,400.00</span>
+      </dd>
+    </dl>
+  </div>
+
+  <div class="income-plan" data-reveal>
+    <div class="income-plan__text">
+      <h3 class="subheading" data-reveal="print">
+        {money.plan.title}
+      </h3>
+      <p class="body-text" data-reveal="print">
+        {money.plan.text}
+      </p>
+    </div>
+    <div class="income-plan__bar" role="img" aria-label={money.plan.label}>
+      {planParts.map((part, i) => (
+        <div class="income-plan__part" style={`--share:${part.share}`}>
+          <b>{part.amount}</b>
+          <span>{money.plan.parts[i]}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
