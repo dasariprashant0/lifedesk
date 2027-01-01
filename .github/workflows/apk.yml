@@ -35,7 +35,7 @@ jobs:
       - name: Gradle assembleRelease
         working-directory: apps/mobile/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a -Dorg.gradle.jvmargs=-Xmx4g
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: lifedesk-preview-apk
           path: apps/mobile/android/app/build/outputs/apk/release/*.apk
