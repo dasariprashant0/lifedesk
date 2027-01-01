@@ -26,7 +26,7 @@ jobs:
       CERT_SHA256: cca5c1761ace075b03d979446ce6bc614c971b13b475ea6da96d6d20b14195cf
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
