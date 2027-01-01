@@ -52,7 +52,7 @@ jobs:
             adb logcat -d > logcat.txt
             grep -E -A30 "FATAL EXCEPTION|ReactNativeJS.*Error" logcat.txt | head -80 || true
             adb shell pidof com.prashantdasari.munshi
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: logcat
